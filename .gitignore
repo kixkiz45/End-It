@@ -1,0 +1,10 @@
+private/subscribers.json
+private/resources.geojson
+private/trusted_app/
+data/state/
+data/outbox/
+*.session
+__pycache__/
+private/resources_osm.geojson
+private/community_reports.json
+private/alerts.env
