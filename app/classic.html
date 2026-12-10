@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BADbandit · Classic 2D map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<style>
+  :root { --bg:#14161a; --panel:#1d2026; --line:#2c313a; --text:#e8e9ec; --muted:#9aa1ad;
+          --low:#3b6e8f; --elev:#d9a43a; --high:#e0662f; --vhigh:#c62828; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); display:flex; height:100vh; }
+  #side { width:360px; min-width:300px; overflow-y:auto; background:var(--panel); border-right:1px solid var(--line); padding:14px 16px 24px; }
+  #map { flex:1; }
+  h1 { font-size:20px; margin:0 0 2px; letter-spacing:.3px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin:18px 0 8px; font-weight:600; }
+  .sub { color:var(--muted); font-size:12px; }
+  .warn { background:#2a1f12; border:1px solid #5a4020; color:#f0c987; border-radius:6px; padding:8px 10px; font-size:12px; margin-top:10px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .stat { background:#23272e; border-radius:6px; padding:8px; }
+  .stat b { display:block; font-size:18px; }
+  .stat span { color:var(--muted); font-size:11px; }
+  label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
+  select, input[type=range] { width:100%; }
+  button { flex:1; background:#2c313a; color:var(--text); border:1px solid #3a404b; border-radius:5px; padding:6px; cursor:pointer; font:inherit; font-size:12.5px; }
+  button:hover { background:#353b46; }
+  a { color:#8ab4f8; }
+  input[list] { width:100%; background:#23272e; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:5px; }
+  select { background:#23272e; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:5px; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  td, th { padding:5px 4px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  tr.click { cursor:pointer; } tr.click:hover { background:#262a31; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; color:#fff; }
+  .lv-low{background:var(--low)} .lv-elevated{background:var(--elev);color:#222} .lv-high{background:var(--high)} .lv-very{background:var(--vhigh)}
+  #chart svg { width:100%; height:70px; display:block; }
+  .legend { background:rgba(29,32,38,.92); color:var(--text); padding:8px 10px; border-radius:6px; font-size:12px; line-height:1.6; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  .leaflet-popup-content { font-size:13px; max-width:300px; }
+  .leaflet-popup-content .t { max-height:160px; overflow:auto; white-space:pre-wrap; margin-top:6px; }
+  .trusted-badge { background:#123d2a; border:1px solid #1f6b48; color:#9fe0bf; padding:6px 10px; border-radius:6px; font-size:12px; margin-top:8px; }
+  @media (max-width:800px){ body{flex-direction:column} #side{width:100%;height:45vh} #map{height:55vh} }
+</style>
+<link rel="stylesheet" href="endit.css">
+</head>
+<body>
+<div id="side">
+  <h1>BADbandit</h1>
+  <div class="sub">Attacks reported in northern Nigeria and West Africa, and where risk looks highest next.</div>
+  <div class="warn">Reports come from unverified social media. Risk levels are estimates, not certainties. No reports for an area does <b>not</b> mean it is safe.</div>
+  <div id="trusted"></div>
+
+  <h2>Overview</h2>
+  <div class="stats" id="stats"></div>
+
+  <h2>Filters</h2>
+  <div class="row">
+    <div><label>Attack type</label><select id="fType"><option value="">All</option></select></div>
+    <div><label>Group</label><select id="fActor"><option value="">All</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>State</label><select id="fState"><option value="">All states</option></select></div>
+    <div><label>Verification</label><select id="fVer"><option value="">All reports</option><option value="multi">Reported more than once</option><option value="corroborated">Several sources</option></select></div>
+  </div>
+  <label>Find an LGA</label><input id="fFind" list="lgaList" placeholder="Type an LGA name, e.g. Tsafe" autocomplete="off"><datalist id="lgaList"></datalist>
+  <label>Show reports from the last <b id="daysLbl"></b></label>
+  <input type="range" id="fDays" min="7" max="500" step="1" value="500">
+  <div class="row" style="margin-top:8px">
+    <button id="bPlay" title="Replay attacks over time, two weeks at a time">▶ Replay over time</button>
+    <button id="bCsv" title="Download the reports currently shown">⬇ Download CSV</button>
+  </div>
+  <div class="sub" id="playLbl"></div>
+  <p style="margin:10px 0 0"><a href="reports/sitrep_latest.html" target="_blank">📄 Weekly situation report</a> · <a href="index.html">3D map</a></p>
+
+  <h2>Reports per week</h2>
+  <div id="chart"></div>
+
+  <h2>Map tools</h2>
+  <div class="sub">Click anywhere on the map to see recent attacks nearby (and, in the private version, the nearest police, clinic and water). Turn on <b>Hotspots</b> for where attacks cluster and <b>Danger zones</b> for the last week. Layer switcher is top right.</div>
+
+  <h2>Highest risk LGAs (next few weeks)</h2>
+  <table id="watch"><thead><tr><th>#</th><th>LGA</th><th>State</th><th>Risk</th><th title="Chance of a reported attack in the next 14 days">Chance</th></tr></thead><tbody></tbody></table>
+  <div class="sub" id="modelNote" style="margin-top:8px"></div>
+</div>
+<div id="map"></div>
+
+<script>
+const D = window.BB_DATA;
+if (!D) { document.body.innerHTML = '<p style="padding:20px">data.js missing. Run <code>python3 run_pipeline.py</code> first.</p>'; }
+const TYPE_COLORS = { killing:'#e53935', bombing:'#8e24aa', kidnapping:'#fb8c00', attack:'#fdd835', arson:'#ff7043',
+  gunfire:'#f06292', cattle_rustling:'#8d6e63', displacement:'#4fc3f7', military_op:'#66bb6a', report:'#90a4ae' };
+const LEVEL = { 'very high':'var(--vhigh)', high:'var(--high)', elevated:'var(--elev)', low:'var(--low)' };
+const LEVEL_HEX = { 'very high':'#c62828', high:'#e0662f', elevated:'#d9a43a', low:'#3b6e8f' };
+const pretty = s => (s||'').replace(/_/g,' ');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const feats = D.incidents.features.map(f => ({ ...f.properties, lat:f.geometry.coordinates[1], lon:f.geometry.coordinates[0], t:new Date(f.properties.date) }));
+const latest = new Date(Math.max(...feats.map(f => f.t)));
+
+// ---- map
+const map = L.map('map', { preferCanvas:true }).setView([10.6, 7.8], 6);
+// Basemaps that allow this kind of use (OpenStreetMap's own servers block pages opened from disk)
+const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+// Basemaps that need no API key. (OpenStreetMap's and CARTO's servers refuse this kind of use.)
+const ESRI = n => `https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
+const basemaps = {
+  'Streets': L.tileLayer(ESRI('World_Street_Map'), { maxZoom:19, attribution:'Tiles &copy; Esri, HERE, Garmin, ' + OSM_ATTR }),
+  'Colourful (National Geographic)': L.tileLayer(ESRI('NatGeo_World_Map'), { maxZoom:16, attribution:'Tiles &copy; Esri, National Geographic' }),
+  'Terrain': L.tileLayer(ESRI('World_Topo_Map'), { maxZoom:19, attribution:'Tiles &copy; Esri' }),
+  'Satellite': L.tileLayer(ESRI('World_Imagery'), { maxZoom:19, attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics' }),
+  'Topographic (OpenTopoMap)': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom:17, subdomains:'abc', attribution: OSM_ATTR + ', SRTM | &copy; OpenTopoMap (CC-BY-SA)' }),
+};
+basemaps['Streets'].addTo(map);
+const incLayer = L.layerGroup().addTo(map);
+const riskLayer = L.layerGroup().addTo(map);
+const stateLayer = L.layerGroup();
+const heatLayer = L.layerGroup();
+const dangerLayer = L.layerGroup();
+const overlays = { 'Reported incidents':incLayer, 'LGA risk':riskLayer, 'Hotspots (heat)':heatLayer,
+  'Danger zones (25 km, last 7 days)':dangerLayer, 'State risk':stateLayer };
+
+// jitter points that share a location (state/LGA centre) so they don't stack
+function jitter(f, i) {
+  const r = f.precision === 'state' ? 0.35 : f.precision === 'lga' ? 0.08 : 0.02;
+  const a = (i * 137.5) * Math.PI / 180, d = r * Math.sqrt((i % 50) / 50);
+  return [f.lat + d * Math.sin(a), f.lon + d * Math.cos(a)];
+}
+
+function popup(f) {
+  const cas = [f.killed ? `${f.killed} killed` : '', f.kidnapped ? `${f.kidnapped} kidnapped` : ''].filter(Boolean).join(', ');
+  return `<b>${esc(pretty(f.attack_type))}</b> · ${esc(f.t.toLocaleDateString())}<br>
+    ${esc([f.lga, f.state].filter(Boolean).join(', '))} <span class="sub">(${esc(f.precision)}-level location)</span>
+    ${f.actors ? `<br>Group: ${esc(f.actors.split('|').map(pretty).join(', '))}` : ''}
+    ${cas ? `<br>${esc(cas)}` : ''}
+    <br><span class="pill ${f.verification === 'corroborated' ? 'lv-low' : 'lv-elevated'}">${esc(f.verification)}</span>
+    <span class="sub">${f.n_reports} report(s) from ${f.n_sources} source(s)</span>
+    <div class="t">${esc(f.text)}</div><div class="sub">Source: ${esc((f.sources || '').split('|').join(', '))}${
+      f.urls ? ' · ' + f.urls.split('|').slice(0, 3).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">link ${i + 1}</a>`).join(' ') : ''}</div>`;
+}
+
+let playEnd = null;   // during playback: end of the moving 14-day window
+function filtered() {
+  const ty = fType.value, ac = fActor.value, st = fState.value, days = +fDays.value, vf = fVer.value;
+  const end = playEnd || latest, since = new Date(end - (playEnd ? 14 : days) * 864e5);
+  return feats.filter(f => (!ty || f.attack_type === ty) && (!ac || (f.actors||'').split('|').includes(ac))
+    && (!st || f.state === st) && (!vf || (vf === 'multi' ? f.n_reports > 1 : f.verification === vf)) && f.t >= since && f.t <= end);
+}
+
+function drawIncidents() {
+  incLayer.clearLayers();
+  const fs = filtered();
+  fs.forEach((f, i) => {
+    L.circleMarker(jitter(f, i), { radius: f.precision === 'state' ? 4 : 6, weight:1, color:'#111',
+      fillColor: TYPE_COLORS[f.attack_type] || '#999', fillOpacity: f.precision === 'state' ? .55 : .9 })
+      .bindPopup(popup(f)).addTo(incLayer);
+  });
+  drawStats(fs); drawChart(fs);
+}
+
+function riskPopup(l) {
+  return `<b>${esc(l.lga)} LGA, ${esc(l.state)}</b><br>Risk: <b>${esc(l.level)}</b> (score ${l.score}/100, rank ${l.rank})<br>
+        Chance of a reported attack in the next 14 days: <b>${Math.round(l.prob_14d * 100)}%</b><br>
+        Attacks: ${l.incidents_7d} in 7 days · ${l.incidents_30d} in 30 · ${l.incidents_90d} in 90<br>
+        Trend: ${esc(l.trend)}${l.last_incident ? `<br>Last report: ${new Date(l.last_incident).toLocaleDateString()}` : ''}`;
+}
+const RISK_BY = {}; D.risk.lgas.forEach(l => RISK_BY[l.lga + '|' + l.state] = l);
+
+function drawRisk() {
+  riskLayer.clearLayers();
+  if (D.boundaries && D.boundaries.lga) {
+    // Choropleth: each official LGA boundary coloured by its risk level
+    L.geoJSON(D.boundaries.lga, {
+      style: f => { const l = RISK_BY[f.properties.lga + '|' + f.properties.state];
+        const lv = l && l.score > 0 ? l.level : null;
+        return { color:'#555', weight:.5, fillColor: lv ? LEVEL_HEX[lv] : '#000', fillOpacity: lv ? (lv === 'low' ? .12 : .5) : 0 }; },
+      onEachFeature: (f, layer) => { const l = RISK_BY[f.properties.lga + '|' + f.properties.state];
+        layer.bindPopup(l ? riskPopup(l) : `<b>${esc(f.properties.lga)} LGA, ${esc(f.properties.state || '')}</b><br>No reports in the data yet. That does not mean it is safe.`); },
+    }).addTo(riskLayer);
+    if (D.boundaries.states) L.geoJSON(D.boundaries.states, { style:{ color:'#222', weight:1.6, fill:false }, interactive:false }).addTo(riskLayer);
+  } else D.risk.lgas.filter(l => l.score > 0).forEach(l => {
+    L.circle([l.lat, l.lon], { radius: 6000 + l.score * 250, color: LEVEL_HEX[l.level], weight:1,
+      fillColor: LEVEL_HEX[l.level], fillOpacity: .18 + l.score / 300 })
+      .bindPopup(riskPopup(l)).addTo(riskLayer);
+  });
+  // Hotspot surface (kernel density computed in pipeline/risk.py)
+  const hs = D.risk.hotspots, half = hs.cell_deg / 2;
+  hs.cells.forEach(([lat, lon, v]) => L.rectangle([[lat - half, lon - half], [lat + half, lon + half]],
+    { stroke:false, fillColor: v > .6 ? '#b71c1c' : v > .3 ? '#e65100' : v > .12 ? '#f9a825' : '#fff176', fillOpacity: .25 + .5 * v, interactive:false }).addTo(heatLayer));
+  // Danger zones: 25 km around precisely located reports from the last 7 days
+  feats.filter(f => f.precision !== 'state' && latest - f.t <= 7 * 864e5).forEach(f =>
+    L.circle([f.lat, f.lon], { radius:25000, color:'#c62828', weight:1.5, dashArray:'5 5', fillOpacity:.08 })
+      .bindPopup(`Danger zone around a ${esc(pretty(f.attack_type))} reported ${esc(f.t.toLocaleDateString())} in ${esc(f.lga || f.state)}`).addTo(dangerLayer));
+  D.risk.states.forEach(s => {
+    L.circle([s.lat, s.lon], { radius: 20000 + s.score * 900, color:'#c62828', weight:1, fillOpacity: s.score / 250 })
+      .bindPopup(`<b>${esc(s.state)} State</b><br>Relative risk ${s.score}/100<br>${s.incidents_30d} reports in 30 days`).addTo(stateLayer);
+  });
+}
+
+function drawStats(fs) {
+  const killed = fs.reduce((a, f) => a + (+f.killed || 0), 0), kid = fs.reduce((a, f) => a + (+f.kidnapped || 0), 0);
+  stats.innerHTML = [[fs.length,'attacks shown'],[killed,'killed (stated)'],[kid,'kidnapped (stated)']]
+    .map(([n, l]) => `<div class="stat"><b>${n.toLocaleString()}</b><span>${l}</span></div>`).join('');
+}
+
+function drawChart(fs) {
+  const wk = {}; fs.forEach(f => { const k = Math.floor((latest - f.t) / (7 * 864e5)); wk[k] = (wk[k] || 0) + 1; });
+  const n = Math.max(...Object.keys(wk).map(Number), 0) + 1, mx = Math.max(...Object.values(wk), 1);
+  const bw = 100 / n;
+  let bars = '';
+  for (let k = 0; k < n; k++) { const v = wk[k] || 0, h = 64 * v / mx;
+    bars += `<rect x="${100 - (k + 1) * bw}%" y="${68 - h}" width="${Math.max(bw - .3, .3)}%" height="${h}" fill="#e0662f"><title>${v} reports, ${k} weeks ago</title></rect>`; }
+  chart.innerHTML = `<svg>${bars}<line x1="0" x2="100%" y1="68" y2="68" stroke="#2c313a"/></svg><div class="sub">Oldest left, latest right. Hover a bar for counts.</div>`;
+}
+
+function drawWatch() {
+  const tb = document.querySelector('#watch tbody');
+  tb.innerHTML = D.risk.lgas.slice(0, 15).map(l => `<tr class="click" data-lat="${l.lat}" data-lon="${l.lon}">
+    <td>${l.rank}</td><td>${esc(l.lga)}</td><td>${esc(l.state)}</td>
+    <td><span class="pill lv-${l.level.split(' ')[0]}">${esc(l.level)}</span></td><td>${Math.round(l.prob_14d * 100)}%</td></tr>`).join('');
+  tb.querySelectorAll('tr').forEach(tr => tr.onclick = () => map.setView([+tr.dataset.lat, +tr.dataset.lon], 10));
+  const b = D.backtest.runs.find(r => r.tau_days === D.backtest.chosen_tau);
+  const c = D.backtest.calibration;
+  modelNote.innerHTML = `"Chance" is the estimated chance that at least one attack is reported in that LGA in the next 14 days
+    (the average LGA: ${(c.base_rate * 100).toFixed(1)}%). Levels: very high ≥40%, high ≥20%, elevated ≥8%.<br><br>How good is this? Tested on the past 6 months: the top ${D.backtest.top_k} LGAs on this list caught
+    <b>${Math.round(b.hit_rate_top_k * 100)}%</b> of the attacks reported in the following ${D.backtest.horizon_days} days
+    (random picks would catch ${Math.round(b.random_top_k * 100)}%). Data up to ${new Date(D.risk.generated_from_data_up_to).toLocaleString()}.`;
+}
+
+const RES_ICON = { police:'🚓', military:'🪖', water:'💧', sanctuary:'⛪', clinic:'🏥', hiding:'🛖', shelter:'🏠' };
+const RES_COLOR = { police:'#1565c0', military:'#2e7d32', water:'#00acc1', sanctuary:'#8e24aa', clinic:'#d81b60', hiding:'#6d4c41', shelter:'#ef6c00' };
+
+// ---- "What's near here?": click anywhere on the map
+function kmBetween(a, b, c, d) { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); }
+function bearing(a, b, c, d) { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r);
+  return ['N','NE','E','SE','S','SW','W','NW'][Math.round(((Math.atan2(y, x) / r + 360) % 360) / 45) % 8]; }
+map.on('click', e => {
+  const { lat, lng } = e.latlng;
+  const near = feats.filter(f => f.precision !== 'state' && latest - f.t <= 30 * 864e5)
+    .map(f => ({ f, d: kmBetween(lat, lng, f.lat, f.lon) })).filter(x => x.d <= 50).sort((a, b) => a.d - b.d);
+  const lga = D.risk.lgas.reduce((b, l) => { const d = kmBetween(lat, lng, l.lat, l.lon); return !b || d < b.d ? { l, d } : b; }, null);
+  let html = `<b>Around this spot</b><br>${near.length} report(s) within 50 km in the last 30 days`;
+  if (near[0]) html += `<br>Closest: ${esc(pretty(near[0].f.attack_type))}, ${near[0].d.toFixed(0)} km ${bearing(lat, lng, near[0].f.lat, near[0].f.lon)}, ${esc(near[0].f.t.toLocaleDateString())}`;
+  if (lga) html += `<br>Nearest LGA centre: ${esc(lga.l.lga)} (${esc(lga.l.level)} risk)`;
+  if (D.trusted && D.resources) {
+    const best = {};
+    D.resources.features.forEach(f => { const k = f.properties.kind, [lo, la] = f.geometry.coordinates, d = kmBetween(lat, lng, la, lo);
+      if (!best[k] || d < best[k].d) best[k] = { d, f, la, lo }; });
+    html += '<br><br><b>Nearest help (trusted)</b>' + Object.entries(best).sort((a, b) => a[1].d - b[1].d).map(([k, b]) =>
+      `<br>${RES_ICON[k] || '📍'} ${esc(pretty(k))}: ${esc(b.f.properties.name)}, ${b.d.toFixed(1)} km ${bearing(lat, lng, b.la, b.lo)}`).join('');
+  }
+  L.popup().setLatLng(e.latlng).setContent(html).openOn(map);
+});
+
+// ---- trusted-only resource layers (police, water, safe places). Never in the public build.
+function drawResources() {
+  if (!D.trusted) return;
+  trusted.innerHTML = '<div class="trusted-badge">Trusted build: includes sensitive resource layers. Do not share publicly.</div>';
+  if (!D.resources) return;
+  const groups = {};
+  D.resources.features.forEach(f => {
+    const k = f.properties.kind || 'other';
+    groups[k] = groups[k] || L.layerGroup();
+    const [lon, lat] = f.geometry.coordinates;
+    L.circleMarker([lat, lon], { radius:4, weight:1, color:'#fff', fillColor: RES_COLOR[k] || '#777', fillOpacity:.9 })
+      .bindPopup(`${RES_ICON[k] || '📍'} <b>${esc(f.properties.name)}</b><br>${esc(pretty(k))}${f.properties.notes ? `<br>${esc(f.properties.notes)}` : ''}`).addTo(groups[k]);
+  });
+  Object.entries(groups).forEach(([k, g]) => { overlays[`🔒 ${RES_ICON[k] || ''} ${pretty(k)}`] = g; if (k !== 'sanctuary' && k !== 'water') g.addTo(map); });
+}
+
+// ---- controls
+const types = [...new Set(feats.map(f => f.attack_type))].sort();
+types.forEach(t => fType.add(new Option(pretty(t), t)));
+[...new Set(feats.flatMap(f => (f.actors || '').split('|')).filter(Boolean))].sort().forEach(a => fActor.add(new Option(pretty(a), a)));
+[...new Set(feats.map(f => f.state))].sort().forEach(s => fState.add(new Option(s, s)));
+const span = Math.ceil((latest - Math.min(...feats.map(f => f.t))) / 864e5) + 1;
+fDays.max = span; fDays.value = span;
+const updDays = () => { daysLbl.textContent = fDays.value >= span ? 'all time' : `${fDays.value} days`; };
+[fType, fActor, fState, fVer].forEach(el => el.onchange = drawIncidents);
+D.risk.lgas.slice().sort((a, b) => a.lga.localeCompare(b.lga)).forEach(l => { const o = document.createElement('option'); o.value = `${l.lga} (${l.state})`; lgaList.appendChild(o); });
+fFind.onchange = () => { const l = D.risk.lgas.find(x => `${x.lga} (${x.state})` === fFind.value || x.lga.toLowerCase() === fFind.value.toLowerCase());
+  if (l) { map.setView([l.lat, l.lon], 10); L.popup().setLatLng([l.lat, l.lon]).setContent(riskPopup(l)).openOn(map); } };
+// Replay: step a 14-day window from the first report to the latest, one week per frame
+let timer = null;
+bPlay.onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; playEnd = null; bPlay.textContent = '▶ Replay over time'; playLbl.textContent = ''; drawIncidents(); return; }
+  const first = Math.min(...feats.map(f => f.t)); playEnd = new Date(first + 14 * 864e5); bPlay.textContent = '■ Stop';
+  timer = setInterval(() => {
+    if (!playEnd) return;
+    playLbl.textContent = `Showing ${new Date(playEnd - 14 * 864e5).toLocaleDateString()} to ${playEnd.toLocaleDateString()}`;
+    drawIncidents();
+    playEnd = new Date(+playEnd + 7 * 864e5);
+    if (playEnd > latest) { clearInterval(timer); timer = null; playEnd = null; bPlay.textContent = '▶ Replay over time'; playLbl.textContent = ''; drawIncidents(); }
+  }, 700);
+};
+bCsv.onclick = () => {
+  const cols = ['event_id','date','attack_type','actors','killed','kidnapped','state','lga','villages','lat','lon','precision','n_reports','n_sources','verification','sources','text'];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [cols.join(',')].concat(filtered().map(f => cols.map(c => q(f[c])).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
+  a.download = `badbandit_events_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+};
+fDays.oninput = () => { updDays(); drawIncidents(); };
+fState.addEventListener('change', () => {
+  const s = D.risk.states.find(x => x.state === fState.value);
+  if (s) map.setView([s.lat, s.lon], 8);
+});
+
+drawResources();
+L.control.layers(basemaps, overlays, { collapsed: window.innerWidth < 1100 }).addTo(map);
+L.control.scale({ imperial:false }).addTo(map);
+const legend = L.control({ position:'bottomright' });
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = '<b>Incident type</b><br>' + types.map(t => `<i style="background:${TYPE_COLORS[t]}"></i>${pretty(t)}`).join('<br>')
+    + '<br><b>LGA risk (chance in 14 days)</b><br>' + Object.entries(LEVEL_HEX).map(([k, c]) => `<i style="background:${c}"></i>${k} ${({ 'very high':'≥40%', high:'≥20%', elevated:'≥8%', low:'<8%' })[k]}`).join('<br>'); return d; };
+legend.addTo(map);
+updDays(); drawRisk(); drawIncidents(); drawWatch();
+</script>
+<script src="endit.js"></script>
+</body>
+</html>
