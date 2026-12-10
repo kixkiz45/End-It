@@ -1,0 +1,13 @@
+{
+  "name": "BADbandit early warning",
+  "short_name": "BADbandit",
+  "description": "Map of bandit attacks and risk forecast for northern Nigeria and West Africa",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1720",
+  "theme_color": "#b3261e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
