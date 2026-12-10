@@ -1,0 +1,659 @@
+{
+ "_readme": [
+  "Every source BADbandit reads, in one place. Edit freely: add a feed, a search or a Telegram channel and the next run picks it up.",
+  "Set \"enabled\": false on any entry (or section) to turn it off. \"verified\": true means the URL/channel was confirmed to exist when added; false means it is a best guess.",
+  "Feeds: RSS 2.0, RSS 1.0/RDF and Atom all work. lang 'fr' / 'ha' reports get an English keyword gloss so the rule-based filter understands them.",
+  "Run: python3 agents/news_agent.py --no-llm   (add --max-seconds 120 for a longer budget)"
+ ],
+ "settings": {
+  "timeout_seconds": 20,
+  "min_seconds_between_requests_per_host": 1.0,
+  "max_items_per_feed": 60
+ },
+ "rss_feeds": [
+  {
+   "name": "Zagazola Makama (counter-insurgency reporter)",
+   "url": "https://zagazola.org/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false,
+   "note": "WordPress feed path assumed"
+  },
+  {
+   "name": "HumAngle (conflict & humanitarian)",
+   "url": "https://humanglemedia.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria / Lake Chad",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "ICIR Nigeria",
+   "url": "https://www.icirnigeria.org/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Daily Trust",
+   "url": "https://dailytrust.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria (north)",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Premium Times",
+   "url": "https://www.premiumtimesng.com/feed",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Sahara Reporters",
+   "url": "https://saharareporters.com/feeds/news/feed",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true,
+   "note": "URL from Feedspot listing"
+  },
+  {
+   "name": "The Cable",
+   "url": "https://www.thecable.ng/feed",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Punch",
+   "url": "https://punchng.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Vanguard",
+   "url": "https://www.vanguardngr.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Leadership",
+   "url": "https://leadership.ng/feed/",
+   "kind": "rss",
+   "region": "Nigeria (north)",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Channels TV",
+   "url": "https://www.channelstv.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "The Guardian Nigeria",
+   "url": "https://guardian.ng/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Daily Post",
+   "url": "https://dailypost.ng/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Arise News",
+   "url": "https://www.arise.tv/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Daily Nigerian",
+   "url": "https://dailynigerian.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria (north)",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Tribune Online",
+   "url": "https://tribuneonline.ng/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "The Nation",
+   "url": "https://thenationonlineng.net/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false,
+   "note": "politics feed verified; main feed path assumed"
+  },
+  {
+   "name": "P.M. News",
+   "url": "https://pmnewsnigeria.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Ripples Nigeria",
+   "url": "https://www.ripplesnigeria.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "THEWILL",
+   "url": "https://thewillnews.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "African Examiner",
+   "url": "https://www.africanexaminer.com/feed/",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "BBC News Hausa",
+   "url": "https://feeds.bbci.co.uk/hausa/rss.xml",
+   "kind": "rss",
+   "region": "Nigeria / Niger (Hausa)",
+   "lang": "ha",
+   "verified": false,
+   "note": "Hausa; glossed to English keywords"
+  },
+  {
+   "name": "BBC News Africa",
+   "url": "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+   "kind": "rss",
+   "region": "Africa",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Al Jazeera (all news)",
+   "url": "https://www.aljazeera.com/xml/rss/all.xml",
+   "kind": "rss",
+   "region": "World",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "Africanews",
+   "url": "https://www.africanews.com/feed/rss?themes=news",
+   "kind": "rss",
+   "region": "Africa",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "The Africa Report",
+   "url": "https://www.theafricareport.com/feed/",
+   "kind": "rss",
+   "region": "Africa",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "France 24 Africa (English)",
+   "url": "https://www.france24.com/en/africa/rss",
+   "kind": "rss",
+   "region": "Africa",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "RFI English Africa",
+   "url": "https://www.rfi.fr/en/africa/rss",
+   "kind": "rss",
+   "region": "Africa",
+   "lang": "en",
+   "verified": false
+  },
+  {
+   "name": "allAfrica Nigeria",
+   "url": "https://allafrica.com/tools/headlines/rdf/nigeria/headlines.rdf",
+   "kind": "rss",
+   "region": "Nigeria",
+   "lang": "en",
+   "verified": false,
+   "note": "same pattern as verified Niger/Africa feeds (RSS 1.0/RDF)"
+  },
+  {
+   "name": "RFI Afrique",
+   "url": "https://www.rfi.fr/fr/afrique/rss",
+   "kind": "rss",
+   "region": "Afrique",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "France 24 Afrique",
+   "url": "https://www.france24.com/fr/afrique/rss",
+   "kind": "rss",
+   "region": "Afrique",
+   "lang": "fr",
+   "verified": false
+  },
+  {
+   "name": "allAfrica Niger",
+   "url": "https://allafrica.com/tools/headlines/rdf/niger/headlines.rdf",
+   "kind": "rss",
+   "region": "Niger",
+   "lang": "en",
+   "verified": true
+  },
+  {
+   "name": "Studio Kalangou (Niger)",
+   "url": "https://www.studiokalangou.org/feed/",
+   "kind": "rss",
+   "region": "Niger",
+   "lang": "fr",
+   "verified": false
+  },
+  {
+   "name": "Journal du Niger",
+   "url": "https://www.journalduniger.com/feed/",
+   "kind": "rss",
+   "region": "Niger",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "Le Sahel (ONEP, Niger)",
+   "url": "https://www.lesahel.org/feed/",
+   "kind": "rss",
+   "region": "Niger",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "Aïr Info (Agadez)",
+   "url": "https://airinfoagadez.com/feed/",
+   "kind": "rss",
+   "region": "Niger",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "ActuNiger",
+   "url": "https://www.actuniger.com/feed/",
+   "kind": "rss",
+   "region": "Niger",
+   "lang": "fr",
+   "verified": false
+  },
+  {
+   "name": "Studio Tamani (Mali)",
+   "url": "https://www.studiotamani.org/feed/",
+   "kind": "rss",
+   "region": "Mali",
+   "lang": "fr",
+   "verified": false
+  },
+  {
+   "name": "Journal du Mali",
+   "url": "https://www.journaldumali.com/feed/",
+   "kind": "rss",
+   "region": "Mali",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "maliweb.net",
+   "url": "https://www.maliweb.net/feed",
+   "kind": "rss",
+   "region": "Mali",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "Bamada.net",
+   "url": "https://bamada.net/feed",
+   "kind": "rss",
+   "region": "Mali",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "Malizine",
+   "url": "https://malizine.com/feed/",
+   "kind": "rss",
+   "region": "Mali",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "leFaso.net",
+   "url": "https://lefaso.net/spip.php?page=backend",
+   "kind": "rss",
+   "region": "Burkina Faso",
+   "lang": "fr",
+   "verified": false,
+   "note": "SPIP backend path assumed"
+  },
+  {
+   "name": "Burkina24",
+   "url": "https://burkina24.com/feed/",
+   "kind": "rss",
+   "region": "Burkina Faso",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "Sidwaya",
+   "url": "https://www.sidwaya.info/feed",
+   "kind": "rss",
+   "region": "Burkina Faso",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "Le Pays (Burkina)",
+   "url": "https://lepays.bf/feed",
+   "kind": "rss",
+   "region": "Burkina Faso",
+   "lang": "fr",
+   "verified": true
+  },
+  {
+   "name": "La Nouvelle Tribune (Bénin)",
+   "url": "https://lanouvelletribune.info/feed/",
+   "kind": "rss",
+   "region": "Benin",
+   "lang": "fr",
+   "verified": false
+  },
+  {
+   "name": "Banouto (Bénin)",
+   "url": "https://www.banouto.bj/feed/",
+   "kind": "rss",
+   "region": "Benin",
+   "lang": "fr",
+   "verified": false
+  },
+  {
+   "name": "Mimi Mefo Info (Cameroon)",
+   "url": "https://mimimefoinfos.com/feed/",
+   "kind": "rss",
+   "region": "Cameroon",
+   "lang": "en",
+   "verified": false,
+   "note": "English/French"
+  },
+  {
+   "name": "Tchadinfos (Chad)",
+   "url": "https://tchadinfos.com/feed/",
+   "kind": "rss",
+   "region": "Chad",
+   "lang": "fr",
+   "verified": false
+  }
+ ],
+ "google_news": {
+  "enabled": true,
+  "when": "7d",
+  "editions": {
+   "en": {
+    "hl": "en-NG",
+    "gl": "NG",
+    "ceid": "NG:en"
+   },
+   "fr": {
+    "hl": "fr",
+    "gl": "FR",
+    "ceid": "FR:fr"
+   }
+  },
+  "queries": [
+   {
+    "q": "bandits attack village (Zamfara OR Katsina OR Sokoto)",
+    "lang": "en"
+   },
+   {
+    "q": "bandits (Kebbi OR Kaduna OR \"Niger State\") attack",
+    "lang": "en"
+   },
+   {
+    "q": "bandits kidnap (Zamfara OR Katsina OR Kaduna OR Kogi OR Kwara)",
+    "lang": "en"
+   },
+   {
+    "q": "Boko Haram OR ISWAP attack (Borno OR Yobe OR Adamawa)",
+    "lang": "en"
+   },
+   {
+    "q": "Lakurawa attack",
+    "lang": "en"
+   },
+   {
+    "q": "gunmen kill (Plateau OR Benue OR \"Southern Kaduna\")",
+    "lang": "en"
+   },
+   {
+    "q": "kidnapped abducted gunmen Nigeria village",
+    "lang": "en"
+   },
+   {
+    "q": "troops neutralise bandits terrorists Nigeria",
+    "lang": "en"
+   },
+   {
+    "q": "JNIM attack (Burkina Faso OR Mali)",
+    "lang": "en"
+   },
+   {
+    "q": "Niger soldiers killed attack (Tillaberi OR Tahoua OR Diffa)",
+    "lang": "en"
+   },
+   {
+    "q": "jihadists attack (northern Benin OR Togo Savanes)",
+    "lang": "en"
+   },
+   {
+    "q": "Boko Haram Cameroon Far North attack",
+    "lang": "en"
+   },
+   {
+    "q": "Lake Chad Boko Haram Chad army attack",
+    "lang": "en"
+   },
+   {
+    "q": "attaque terroriste Burkina Faso",
+    "lang": "fr"
+   },
+   {
+    "q": "attaque jihadiste Mali",
+    "lang": "fr"
+   },
+   {
+    "q": "enlèvement Niger",
+    "lang": "fr"
+   },
+   {
+    "q": "attaque Niger soldats tués Tillabéri",
+    "lang": "fr"
+   },
+   {
+    "q": "attaque nord Bénin jihadistes",
+    "lang": "fr"
+   },
+   {
+    "q": "attaque Savanes Togo",
+    "lang": "fr"
+   },
+   {
+    "q": "Boko Haram Extrême-Nord Cameroun",
+    "lang": "fr"
+   },
+   {
+    "q": "attaque Boko Haram lac Tchad",
+    "lang": "fr"
+   },
+   {
+    "q": "hommes armés tués village Burkina",
+    "lang": "fr"
+   },
+   {
+    "q": "JNIM attaque",
+    "lang": "fr"
+   }
+  ]
+ },
+ "reddit": {
+  "enabled": false,
+  "note": "Reddit switched off public RSS/JSON on 13 Nov 2026. Leave off unless feeds come back.",
+  "subreddits": [
+   "Nigeria",
+   "Africa",
+   "Sahel",
+   "worldnews"
+  ],
+  "queries": [
+   "bandits",
+   "Boko Haram OR ISWAP",
+   "kidnapped Nigeria",
+   "Burkina OR Mali OR Niger attack"
+  ],
+  "period": "week"
+ },
+ "nairaland": {
+  "enabled": true,
+  "verified": false,
+  "note": "Forum: titles are unverified leads. If searches return nothing, fix search_url_template ({q} = search words).",
+  "search_url_template": "https://www.nairaland.com/search?q={q}&board=0",
+  "searches": [
+   "bandits attack",
+   "kidnapped",
+   "Boko Haram",
+   "gunmen killed"
+  ],
+  "boards": [
+   "politics",
+   "crime"
+  ],
+  "days_back": 7
+ },
+ "reliefweb": {
+  "enabled": true,
+  "appname": "",
+  "note": "UN OCHA reports. Needs a free pre-approved appname: https://apidoc.reliefweb.int/#appname (or set RELIEFWEB_APPNAME).",
+  "countries": [
+   "Nigeria",
+   "Niger",
+   "Mali",
+   "Burkina Faso",
+   "Benin",
+   "Togo",
+   "Cameroon",
+   "Chad"
+  ],
+  "days_back": 14,
+  "limit": 100,
+  "query": "attack OR killed OR abducted OR kidnapped OR armed OR displaced"
+ },
+ "acled": {
+  "note": "Needs ACLED_EMAIL and ACLED_PASSWORD (free account at acleddata.com).",
+  "countries": [
+   "Nigeria",
+   "Niger",
+   "Burkina Faso",
+   "Mali",
+   "Benin",
+   "Togo",
+   "Cameroon",
+   "Chad"
+  ],
+  "days_back": 30
+ },
+ "telegram_web_preview": {
+  "enabled": true,
+  "note": "Reads public channels from https://t.me/s/<username> with no account. TELEGRAM_API_ID/HASH + telethon gives more history."
+ },
+ "telegram_channels": [
+  {
+   "username": "HumAngleMedia",
+   "name": "HumAngle",
+   "verified": true,
+   "note": "Public preview confirmed (t.me/s/HumAngleMedia). Conflict & humanitarian news, NE/NW Nigeria."
+  },
+  {
+   "username": "sahelintel2",
+   "name": "Sahel Intel",
+   "verified": true,
+   "note": "Channel exists (t.me/s/sahelintel2); OSINT on Sahel conflict - unvetted, check reliability."
+  },
+  {
+   "username": "BellumActaNews",
+   "name": "Bellum Acta",
+   "verified": true,
+   "note": "Channel exists; global conflict OSINT with #Niger/#Nigeria tags - unvetted, lots of non-African news."
+  },
+  {
+   "username": "zagazolamakama",
+   "name": "Zagazola Makama",
+   "verified": false,
+   "note": "Username guessed; counter-insurgency reporter (zagazola.org). Fix if wrong."
+  },
+  {
+   "username": "dailytrustng",
+   "name": "Daily Trust",
+   "verified": false,
+   "note": "Username guessed."
+  },
+  {
+   "username": "PremiumTimesNG",
+   "name": "Premium Times",
+   "verified": false,
+   "note": "Username guessed."
+  },
+  {
+   "username": "channelstv",
+   "name": "Channels TV",
+   "verified": false,
+   "note": "Username guessed."
+  },
+  {
+   "username": "SaharaReporters",
+   "name": "Sahara Reporters",
+   "verified": false,
+   "note": "Username guessed."
+  },
+  {
+   "username": "",
+   "name": "D English Alhaji",
+   "verified": false,
+   "enabled": false,
+   "note": "The channel our original export came from. Username not found publicly - open the channel in Telegram, copy the @username here and remove \"enabled\": false."
+  }
+ ]
+}
