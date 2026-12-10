@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bb.theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BADbandit · West Africa attack tracker and risk map</title>
+<!-- MapLibre: local copy first (works offline, saved by pipeline/get_assets.py), internet copy as fallback -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#b3261e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<script src="vendor/maplibre-gl.js"></script>
+<script>window.maplibregl || document.write('<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"><\/script>')</script>
+<script src="data.js"></script>
+<style>
+  :root { color-scheme:dark;
+    --bg:#0a0d12; --surface:#11151c; --surface-2:#171c25; --surface-3:#1f2531; --hover:#252c3a;
+    --border:rgba(255,255,255,.07); --border-2:rgba(255,255,255,.13);
+    --text:#eef1f6; --text-2:#a6afbd; --text-3:#6f7989;
+    --brand:#ff6a3d; --brand-2:#ff8a5f; --brand-ink:#1d0d05; --brand-soft:rgba(255,106,61,.13);
+    --danger:#e5484d; --danger-2:#f05b60; --success:#3dd68c; --success-soft:rgba(61,214,140,.10);
+    --violet:#a78bfa; --violet-soft:rgba(167,139,250,.10); --link:#8cb8ff;
+    --warn-bg:rgba(242,177,52,.08); --warn-border:rgba(242,177,52,.28); --warn-text:#f1cd84;
+    --glass:rgba(15,19,26,.74); --shadow:0 10px 32px rgba(0,0,0,.38); --shadow-sm:0 2px 10px rgba(0,0,0,.28);
+    --low:#4c78a8; --elev:#f2b134; --high:#f26b38; --vhigh:#e5484d;
+    --r-sm:8px; --r-md:12px; --r-lg:16px; --ease:cubic-bezier(.2,.7,.2,1);
+    --font:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  :root[data-theme=light] { color-scheme:light;
+    --bg:#eef1f5; --surface:#ffffff; --surface-2:#f5f7fa; --surface-3:#eaeef3; --hover:#e3e8ef;
+    --border:rgba(15,23,42,.08); --border-2:rgba(15,23,42,.15);
+    --text:#121826; --text-2:#4a5466; --text-3:#8a93a3;
+    --brand:#e9531f; --brand-2:#f26a3a; --brand-ink:#ffffff; --brand-soft:rgba(233,83,31,.10);
+    --success:#16a34a; --success-soft:rgba(22,163,74,.08); --violet:#7c3aed; --violet-soft:rgba(124,58,237,.07); --link:#1d5fd1;
+    --warn-bg:#fff8e8; --warn-border:#f3d58f; --warn-text:#7a5300;
+    --glass:rgba(255,255,255,.82); --shadow:0 10px 30px rgba(15,23,42,.14); --shadow-sm:0 2px 8px rgba(15,23,42,.10); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:14px/1.5 var(--font); background:var(--bg); color:var(--text); display:flex; height:100vh; overflow:hidden;
+         -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01"; transition:background .25s, color .25s; }
+  ::selection { background:var(--brand-soft); }
+  #side { width:400px; min-width:320px; overflow-y:auto; background:var(--surface); border-right:1px solid var(--border); padding:0 18px 32px;
+          scrollbar-width:thin; scrollbar-color:var(--surface-3) transparent; }
+  #mapwrap { flex:1; position:relative; }
+  #map { position:absolute; inset:0; }
+  .brand { position:sticky; top:0; z-index:4; display:flex; align-items:center; gap:10px; margin:0 -18px 12px; padding:14px 18px 12px;
+           background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .brand .logo { width:34px; height:34px; border-radius:10px; box-shadow:var(--shadow-sm); }
+  .brand .grow { flex:1; min-width:0; }
+  h1 { font-size:19px; margin:0; letter-spacing:-.2px; font-weight:750; line-height:1.15; } h1 span { color:var(--brand); }
+  .tag { font-size:11.5px; color:var(--text-3); letter-spacing:.2px; }
+  h2 { font-size:11.5px; text-transform:uppercase; letter-spacing:1.1px; color:var(--text-3); margin:26px 0 10px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  h2::after { content:""; flex:1; height:1px; background:var(--border); }
+  h3 { font-size:12.5px; margin:12px 0 4px; color:var(--text-2); font-weight:650; }
+  .sub { color:var(--text-2); font-size:12.5px; }
+  .lead-text { color:var(--text-2); font-size:13px; margin:0 0 10px; }
+  .warn { display:flex; gap:9px; background:var(--warn-bg); border:1px solid var(--warn-border); color:var(--warn-text); border-radius:var(--r-md); padding:9px 11px; font-size:12px; line-height:1.45; }
+  .warn::before { content:"⚠"; font-size:14px; line-height:1.2; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stat { background:var(--surface-2); border-radius:var(--r-md); padding:11px 12px; border:1px solid var(--border); }
+  .stat b { display:block; font-size:22px; font-weight:750; letter-spacing:-.4px; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat span { color:var(--text-3); font-size:11px; }
+  label { display:block; margin:10px 0 4px; color:var(--text-2); font-size:12px; font-weight:550; }
+  label.ck { display:flex; align-items:center; gap:9px; margin:2px 0; padding:6px 8px; border-radius:var(--r-sm); color:var(--text); font-size:13px; cursor:pointer; font-weight:450; transition:background .15s; }
+  label.ck:hover { background:var(--surface-2); }
+  input[type=checkbox] { accent-color:var(--brand); width:16px; height:16px; }
+  input[type=range] { width:100%; accent-color:var(--brand); }
+  select, input[list], input[type=search] { width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border-2); border-radius:var(--r-sm);
+    padding:8px 10px; font:inherit; font-size:13px; transition:border-color .15s, box-shadow .15s; }
+  select:focus, input:focus, textarea:focus { outline:none; border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-soft); }
+  .search { position:relative; margin-top:12px; }
+  .search input { padding-left:34px; height:40px; border-radius:var(--r-md); font-size:13.5px; }
+  .search::before { content:""; position:absolute; left:12px; top:50%; width:16px; height:16px; transform:translateY(-50%); pointer-events:none; opacity:.8;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; min-width:0; } .row > button { flex:1; }
+  button { background:var(--surface-3); color:var(--text); border:1px solid var(--border); border-radius:var(--r-sm); padding:8px 10px; cursor:pointer; font:inherit;
+           font-size:12.5px; font-weight:550; transition:background .15s, border-color .15s, transform .12s, box-shadow .15s; }
+  button:hover { background:var(--hover); } button:active { transform:scale(.97); }
+  button:focus-visible, a:focus-visible, .card:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  button.on { background:var(--brand); border-color:var(--brand); color:var(--brand-ink); font-weight:700; }
+  a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
+  .pillbtn { flex:none; height:32px; min-width:32px; padding:0 11px; font-size:12px; border-radius:999px; background:var(--surface-2); border:1px solid var(--border-2); color:var(--text); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  td, th { padding:7px 6px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--text-3); font-weight:550; }
+  tr.click, .card { cursor:pointer; } tr.click { transition:background .15s; } tr.click:hover { background:var(--surface-2); }
+  tr.click td:last-child { font-weight:650; }
+  .win { display:flex; gap:2px; margin:0 0 10px; padding:3px; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-md); }
+  .win button { flex:1; padding:7px 0; font-size:12.5px; background:transparent; border:0; color:var(--text-2); border-radius:9px; }
+  .win button:hover { background:var(--surface-3); color:var(--text); }
+  .win button.on { background:var(--brand); color:var(--brand-ink); box-shadow:var(--shadow-sm); }
+  .card { --c:var(--vhigh); position:relative; display:flex; align-items:center; gap:12px; background:var(--surface-2); border:1px solid var(--border);
+          border-radius:var(--r-md); padding:10px 12px; margin-bottom:8px; overflow:hidden; transition:transform .18s var(--ease), border-color .18s, box-shadow .18s, background .18s;
+          animation:rise .45s var(--ease) both; }
+  .card:hover { transform:translateY(-1px); border-color:var(--border-2); box-shadow:var(--shadow-sm); background:var(--surface-3); }
+  .card .rank { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:750;
+                background:color-mix(in srgb, var(--c) 18%, transparent); color:var(--c); }
+  .card .body { flex:1; min-width:0; }
+  .card .line { display:flex; align-items:baseline; gap:6px; }
+  .card .line b { font-size:14px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card .line .st { color:var(--text-3); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; }
+  .card .pct { font-size:19px; font-weight:780; letter-spacing:-.4px; color:var(--c); font-variant-numeric:tabular-nums; }
+  .card .bar { height:4px; border-radius:4px; background:var(--surface-3); margin:6px 0 5px; overflow:hidden; }
+  .card .bar i { display:block; height:100%; border-radius:4px; background:var(--c); transform-origin:left; animation:grow .8s var(--ease) both; }
+  .card .who { font-size:11.5px; color:var(--text-3); }
+  .card:nth-child(2){animation-delay:.04s} .card:nth-child(3){animation-delay:.08s} .card:nth-child(4){animation-delay:.12s} .card:nth-child(5){animation-delay:.16s}
+  @keyframes rise { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  details.fold { margin-top:10px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface-2); }
+  details.fold > summary { cursor:pointer; list-style:none; padding:10px 12px; font-size:12.5px; font-weight:600; color:var(--text-2); display:flex; align-items:center; gap:8px; }
+  details.fold > summary::-webkit-details-marker { display:none; }
+  details.fold > summary::after { content:"›"; margin-left:auto; font-size:16px; transition:transform .2s var(--ease); }
+  details.fold[open] > summary::after { transform:rotate(90deg); }
+  details.fold > .in { padding:0 12px 12px; }
+  details.big { margin-top:26px; } details.big > summary { font-size:11.5px; text-transform:uppercase; letter-spacing:1.1px; color:var(--text-3); font-weight:700; padding:12px; }
+  .story, .missing { border:1px solid var(--border); border-left:3px solid var(--success); background:var(--success-soft); border-radius:var(--r-sm); padding:8px 10px; margin-bottom:6px;
+                     font-size:12.5px; cursor:pointer; transition:transform .15s var(--ease), background .15s; }
+  .story:hover, .missing:hover { transform:translateX(2px); }
+  .story .d, .missing .d { color:var(--text-3); font-size:11.5px; margin-top:2px; }
+  .missing { border-left-color:var(--violet); background:var(--violet-soft); }
+  .memorial { background:radial-gradient(120% 90% at 50% 0%, #2a2416 0%, #15140f 55%, #0f0f0c 100%); border:1px solid #5d4e28; border-radius:var(--r-lg); padding:18px 16px 14px; margin-top:26px; color:#ddd5c0;
+              box-shadow:inset 0 1px 0 rgba(255,235,180,.06); }
+  .memorial h3 { margin:0 0 6px; color:#d9b765; font-family:Georgia,'Times New Roman',serif; font-weight:normal; font-size:19px; letter-spacing:.6px; text-align:center; }
+  .memorial .lead { text-align:center; color:#cfc6ae; font-style:italic; font-family:Georgia,serif; font-size:13px; margin:0 auto 10px; max-width:300px; }
+  .memorial .big { text-align:center; font-size:34px; color:#eadcae; font-family:Georgia,serif; line-height:1.1; }
+  .memorial .sub { color:#a89d7e; }
+  .memorial .hero { border-top:1px solid rgba(217,183,101,.16); padding:8px 2px; font-size:12.5px; color:#ddd5c0; cursor:pointer; transition:background .15s; }
+  .memorial .hero:hover { background:rgba(217,183,101,.05); }
+  .memorial .hero b { color:#eadcae; font-weight:600; } .memorial .hero .d { color:#9a9070; font-size:11px; }
+  .mini { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:4px 0 10px; }
+  .mini div { background:var(--success-soft); border:1px solid var(--border); border-radius:var(--r-sm); padding:8px 4px; text-align:center; font-size:10.5px; color:var(--text-2); line-height:1.25; }
+  .mini b { display:block; font-size:18px; color:var(--success); font-weight:750; font-variant-numeric:tabular-nums; margin-bottom:2px; }
+  .bigbtn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:12px; padding:12px; font-size:14.5px; font-weight:700; color:#fff; border:0; border-radius:var(--r-md);
+            background:linear-gradient(180deg, var(--danger-2), var(--danger)); box-shadow:0 6px 18px rgba(229,72,77,.28); }
+  .bigbtn:hover { background:linear-gradient(180deg, #f46b70, var(--danger-2)); box-shadow:0 8px 22px rgba(229,72,77,.36); }
+  .acc { font-size:12.5px; line-height:1.55; color:var(--text-2); } .acc b { color:var(--text); }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; color:#fff; white-space:nowrap; }
+  .lv-low{background:var(--low)} .lv-elevated{background:var(--elev);color:#231a05} .lv-high{background:var(--high)} .lv-very{background:var(--vhigh)}
+  .v-corroborated{background:#2e7d32} .v-repeated{background:#5c6bc0} .v-single{background:#6d6d6d}
+  #chart svg { width:100%; height:72px; display:block; } #chart rect { fill:var(--brand); opacity:.85; transition:opacity .15s; } #chart rect:hover { opacity:1; }
+  .glass { background:var(--glass); backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4); border:1px solid var(--border-2); box-shadow:var(--shadow); }
+  .legend { position:absolute; right:12px; bottom:34px; color:var(--text); padding:10px 12px; border-radius:var(--r-md); font-size:12px; line-height:1.6; max-width:220px; z-index:2;
+            background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--border-2); box-shadow:var(--shadow); transition:opacity .2s; }
+  .legend .lh { display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:700; cursor:pointer; user-select:none; }
+  .legend .lh::after { content:"–"; color:var(--text-3); } .legend.min .lh::after { content:"+"; } .legend.min .lb { display:none; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; vertical-align:middle; box-shadow:0 0 0 2px color-mix(in srgb, var(--text) 10%, transparent); }
+  .legend .ramp { height:8px; border-radius:4px; background:linear-gradient(90deg,#ffffb2,#fecc5c,#fd8d3c,#f03b20,#bd0026); margin:4px 0 1px; }
+  .maplibregl-popup-content { background:var(--surface); color:var(--text); font:13px/1.5 var(--font); border:1px solid var(--border-2); border-radius:var(--r-md); padding:13px 15px; box-shadow:var(--shadow); }
+  .maplibregl-popup-tip { border-top-color:var(--surface) !important; border-bottom-color:var(--surface) !important; }
+  .maplibregl-popup-close-button { color:var(--text-3); font-size:18px; right:4px; top:2px; } .maplibregl-popup-close-button:hover { background:none; color:var(--text); }
+  .maplibregl-popup-content .t { max-height:150px; overflow:auto; white-space:pre-wrap; margin-top:8px; color:var(--text-2); font-size:12.5px; }
+  .maplibregl-ctrl-group { border-radius:var(--r-md) !important; overflow:hidden; box-shadow:var(--shadow-sm) !important; }
+  .maplibregl-ctrl-attrib { border-radius:8px 0 0 0; font-size:10.5px; }
+  .trusted-badge { background:rgba(61,214,140,.08); border:1px solid rgba(61,214,140,.3); color:var(--success); padding:8px 11px; border-radius:var(--r-md); font-size:12px; margin-top:10px; }
+  .mapbtns { position:absolute; left:12px; top:12px; display:flex; gap:2px; z-index:2; padding:3px; border-radius:var(--r-md);
+             background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--border-2); box-shadow:var(--shadow); }
+  .mapbtns button { flex:none; background:transparent; border:0; padding:7px 12px; border-radius:9px; }
+  .mapbtns button:hover { background:var(--surface-3); }
+  .mapbtns button.on { background:var(--brand); color:var(--brand-ink); }
+  #status { position:absolute; left:50%; bottom:44px; transform:translateX(-50%); background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+            border:1px solid var(--border-2); box-shadow:var(--shadow); padding:8px 14px; border-radius:999px; font-size:12px; display:none; z-index:3; max-width:min(70%, 520px); text-align:center; animation:rise .3s var(--ease); }
+  .foot { margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--text-3); }
+  #mnav { display:none; }
+  @media (max-width:820px){
+    body{flex-direction:column;overflow:auto;height:auto}
+    #side{width:100%;min-width:0;order:2;padding:0 16px 96px;border-right:0;overflow:visible}
+    .brand{position:static;margin:0 -16px 12px;padding:14px 16px 12px}
+    #mapwrap{height:60vh;min-height:360px;flex:none;order:1}
+    .legend{bottom:28px;right:8px;font-size:11px;max-width:170px;padding:8px 10px}
+    #mnav{display:flex;position:fixed;left:8px;right:8px;bottom:max(8px, env(safe-area-inset-bottom));z-index:12;padding:4px;border-radius:18px;
+          background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--border-2);box-shadow:var(--shadow)}
+    #mnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;color:var(--text-2);text-decoration:none;font-size:10px;font-weight:600;border-radius:14px;white-space:nowrap}
+    #mnav a i{font-style:normal;font-size:18px;line-height:1.2}
+    #mnav a:active{background:var(--surface-3)} #mnav a.rep{color:var(--danger)}
+    .win button{padding:9px 0;font-size:13px} h2{scroll-margin-top:12px}
+    .mapbtns button{padding:7px 10px;font-size:12px}
+    #status{bottom:36px;max-width:86%} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important} html{scroll-behavior:auto} }
+</style>
+<link rel="stylesheet" href="endit.css">
+</head>
+<body>
+<nav id="mnav"><a href="#mapwrap" data-ha="<i>🗺</i>Taswira"><i>🗺</i>Map</a><a href="#topTitle" data-ha="<i>⚠️</i>Haɗari"><i>⚠️</i>Risk</a><a href="#" class="report-btn rep" data-ha="<i>📣</i>Rahoto"><i>📣</i>Report</a><a href="#successH" data-ha="<i>🕊️</i>Labari"><i>🕊️</i>Good news</a><a href="#missingH" data-ha="<i>🔎</i>Ɓatattu"><i>🔎</i>Missing</a><a href="#fallenBox" data-ha="<i>🕯️</i>Jarumai"><i>🕯️</i>Fallen</a><a href="#" id="mnavAsk" data-ha="<i>💬</i>Tambaya"><i>💬</i>Ask</a></nav>
+<div id="side">
+  <header class="brand">
+    <img class="logo" src="icon.svg" alt="">
+    <div class="grow"><h1>BAD<span>bandit</span></h1><div class="tag" data-ha="Gargaɗin wuri · Yammacin Afirka">Early warning · West Africa</div></div>
+    <button id="bTheme" class="pillbtn" title="Light / dark" aria-label="Switch light or dark">🌙</button>
+    <button id="bLang" class="pillbtn" title="Hausa / English">Hausa</button>
+  </header>
+  <p class="lead-text" data-ha="Hare-haren da aka ba da rahoto a Yammacin Afirka, farawa da Arewacin Najeriya, da wuraren da haɗari ya fi yawa nan gaba.">Attacks reported across West Africa, starting with northern Nigeria, and where risk looks highest next.</p>
+  <div class="warn"><span data-ha="Rahotanni daga kafafen sada zumunta da labarai ne, ba a tabbatar da su ba. Matakan haɗari ƙiyasi ne, ba tabbaci ba. Rashin rahoto a wani wuri <b>ba ya nufin</b> akwai lafiya.">Reports come from unverified social media and news. Risk levels are estimates, not certainties. No reports for an area does <b>not</b> mean it is safe.</span></div>
+  <div id="trusted"></div>
+  <button class="report-btn bigbtn" data-ha="📣 Kai rahoton hari">📣 Report an attack</button>
+  <div id="reviewNote"></div>
+  <div class="search"><input id="fFind" list="lgaList" type="search" placeholder="Find a place, e.g. Tsafe" autocomplete="off" aria-label="Find an LGA"><datalist id="lgaList"></datalist></div>
+
+  <h2 id="topTitle">Most likely in the next 7 days</h2>
+  <div class="win" id="win" role="tablist">
+    <button data-h="1" data-ha="Yau">Today</button><button data-h="2" data-ha="Kwana 2">2 days</button><button data-h="3" data-ha="Kwana 3">3 days</button><button data-h="7" class="on" data-ha="Kwana 7">7 days</button><button data-h="14" data-ha="Kwana 14">14 days</button>
+  </div>
+  <div id="top5"></div>
+  <div class="sub" id="topNote"></div>
+  <details class="fold"><summary data-ha="Yaya daidai wannan yake?">How accurate is this?</summary><div class="in"><div class="acc" id="acc"></div></div></details>
+
+  <h2 data-ha="Taƙaitawa">Overview</h2>
+  <div class="stats" id="stats"></div>
+  <div style="margin-top:12px"><div class="sub" style="margin-bottom:4px" data-ha="Hare-hare a kowane mako">Attacks per week</div><div id="chart"></div></div>
+  <div class="sub" id="sourcesNote" style="margin-top:4px;font-size:11.5px;color:var(--text-3)"></div>
+
+  <h2 id="successH" data-ha="🕊️ Labarai masu daɗi">🕊️ Success stories</h2>
+  <div class="sub" style="margin-bottom:8px" data-ha="Waɗanda aka ceto daga hannun masu garkuwa, hare-haren da aka daƙile, da waɗanda aka kama. Ɗigo kore a taswira.">Kidnap victims rescued or freed, attacks foiled, suspects arrested. Green dots on the map.</div>
+  <div id="success"></div>
+
+  <h2 id="missingH" data-ha="Har yanzu ba a sako su ba">Still missing</h2>
+  <div class="sub" id="missingNote" style="margin-bottom:8px"></div>
+  <div id="missing"></div>
+
+  <div class="memorial" id="fallenBox"></div>
+
+  <h2 id="watchTitle">Watch list (next 7 days)</h2>
+  <div class="sub" data-ha="Sauran ƙananan hukumomi da ke da yiwuwar hari, bisa yanki. Ƙungiyoyi daban-daban ne, ba runduna ɗaya ba.">Other LGAs with an elevated chance of attack, by region. These are separate groups acting independently, not one force.</div>
+  <div id="watch"></div>
+  <details class="fold"><summary data-ha="Yadda ake lissafa wannan">How these are worked out</summary><div class="in"><div class="sub" id="modelNote"></div></div></details>
+
+  <h2 id="abroadTitle">Outside Nigeria</h2>
+  <div class="sub" data-ha="Yankunan wasu ƙasashe da aka ambata a rahotanni. Rahotanni kaɗan ne ke zuwa daga can, don haka yiwuwar na iya zama ƙasa da gaskiya.">Regions of other countries named in the reports. Fewer reports reach us from there, so chances are likely too low.</div>
+  <div id="abroad"></div>
+
+  <details class="fold big" id="filtersBox"><summary data-ha="Tacewa da taswira">Filters and map layers</summary><div class="in">
+    <div class="row">
+      <div><label>Country</label><select id="fCountry"></select></div>
+      <div><label>State / region</label><select id="fState"><option value="">All</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>Attack type</label><select id="fType"><option value="">All</option></select></div>
+      <div><label>Group</label><select id="fActor"><option value="">All</option></select></div>
+    </div>
+    <label>Verification</label><select id="fVer"><option value="">All reports</option><option value="multi">Reported more than once</option><option value="corroborated">Several sources</option></select>
+    <label>Show attacks from the last <b id="daysLbl"></b></label>
+    <input type="range" id="fDays" min="7" max="500" step="1" value="500">
+    <div class="row" style="margin-top:10px">
+      <button id="bPlay" title="Replay attacks over time, two weeks at a time">▶ Replay over time</button>
+      <button id="bCsv" title="Download the attacks currently shown">⬇ Download CSV</button>
+    </div>
+    <div class="sub" id="playLbl"></div>
+    <label>Background map</label>
+    <select id="fBase">
+      <option value="natgeo">Colourful (National Geographic)</option>
+      <option value="street">Streets</option>
+      <option value="topo">Terrain</option>
+      <option value="imagery">Satellite</option>
+      <option value="none">None (works offline)</option>
+    </select>
+    <label data-ha="Abubuwan da ke kan taswira">Show on the map</label>
+    <div id="layerChecks"></div>
+  </div></details>
+
+  <div class="foot">
+    <p style="margin:0 0 8px"><a href="reports/sitrep_latest.html" target="_blank">📄 Weekly situation report</a> · <a href="classic.html">Classic 2D map</a></p>
+    <div data-ha="Ja don motsawa. Matsa ko zura yatsu biyu don girmamawa. Danna hari don cikakken bayani.">Drag to move. Scroll or pinch to zoom. <b>Right-drag</b> (or Ctrl + drag) to tilt and turn the 3D view.
+    Click an attack for details; click anywhere else to see what has happened nearby.</div>
+  </div>
+</div>
+<div id="mapwrap">
+  <div id="map"></div>
+  <div class="mapbtns">
+    <button id="b3d" class="on" title="Switch between 3D and flat 2D">3D</button>
+    <button id="bWA" title="Show all of West Africa">🌍 West Africa</button>
+    <button id="bNG" title="Zoom to Nigeria">Nigeria</button>
+  </div>
+  <div id="status"></div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<script>
+const D = window.BB_DATA;
+const LANG = (() => { try { return localStorage.getItem('bb.lang') || 'en'; } catch (e) { return 'en'; } })();
+const T = (en, ha) => LANG === 'ha' && ha ? ha : en;   // Hausa wording: please have a native speaker review
+if (LANG === 'ha') { document.documentElement.lang = 'ha'; document.querySelectorAll('[data-ha]').forEach(el => el.innerHTML = el.dataset.ha); }
+if (!window.maplibregl || !D) location.replace('classic.html');   // no 3D engine: classic 2D map
+const TYPE_COLORS = { killing:'#e53935', bombing:'#8e24aa', kidnapping:'#fb8c00', attack:'#fdd835', arson:'#ff7043',
+  gunfire:'#f06292', cattle_rustling:'#8d6e63', displacement:'#4fc3f7', military_op:'#66bb6a', report:'#b0bec5' };
+const TYPE_WEIGHT = { killing:1.5, bombing:1.5, kidnapping:1.3, attack:1.2, arson:1, gunfire:1, cattle_rustling:.8, displacement:.8, report:.5, military_op:.4 };
+const RES_ICON = { police:'🚓', military:'🪖', water:'💧', sanctuary:'⛪', clinic:'🏥', hiding:'🛖', shelter:'🏠' };
+const RES_COLOR = { police:'#1e88e5', military:'#43a047', water:'#00bcd4', sanctuary:'#ab47bc', clinic:'#ec407a', hiding:'#8d6e63', shelter:'#ffa726' };
+const GROUP_NAME = { bandits:'bandits', boko_haram_iswap:'Boko Haram / ISWAP', lakurawa:'Lakurawa', herders:'armed herders', terrorists:'terrorists', ansaru:'Ansaru', gunmen:'gunmen' };
+// West Africa (plus Cameroon and Chad, which share the Lake Chad and border conflict zones). [name, [west, south, east, north]]
+const COUNTRIES = {
+  NGA:['Nigeria',[2.67,4.27,14.68,13.89]], NER:['Niger',[0.16,11.69,15.99,23.52]], MLI:['Mali',[-12.24,10.16,4.27,25.0]],
+  BFA:['Burkina Faso',[-5.52,9.4,2.41,15.08]], BEN:['Benin',[0.77,6.14,3.85,12.41]], TGO:['Togo',[-0.15,6.1,1.81,11.14]],
+  GHA:['Ghana',[-3.26,4.74,1.2,11.17]], CIV:["Côte d'Ivoire",[-8.6,4.36,-2.49,10.74]], LBR:['Liberia',[-11.5,4.35,-7.37,8.55]],
+  SLE:['Sierra Leone',[-13.3,6.92,-10.27,10.0]], GIN:['Guinea',[-15.08,7.19,-7.64,12.68]], GNB:['Guinea-Bissau',[-16.71,10.92,-13.64,12.69]],
+  SEN:['Senegal',[-17.54,12.31,-11.35,16.69]], GMB:['Gambia',[-16.82,13.06,-13.8,13.83]], MRT:['Mauritania',[-17.07,14.72,-4.83,27.3]],
+  CPV:['Cabo Verde',[-25.36,14.8,-22.67,17.2]], CMR:['Cameroon',[8.49,1.65,16.19,13.08]], TCD:['Chad',[13.47,7.44,24.0,23.45]],
+};
+const WEST_AFRICA = [-19, 3.5, 17, 25];
+const PALETTE = ['#f4a259','#8cb369','#bc4b51','#6a8eae','#f4e285','#c08497','#7fb7be','#d4a373','#9d8189','#83c5be',
+  '#e5989b','#a3b18a','#ffb4a2','#90be6d','#f9c74f','#577590','#b8a1d9','#e9c46a'];
+const pretty = s => (s || '').replace(/_/g, ' ');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const pct = p => p >= .995 ? '>99%' : p < .01 ? '<1%' : Math.round(p * 100) + '%';
+
+const feats = D.incidents.features.map((f, i) => ({ ...f.properties, _i:i, country: f.properties.country || 'NGA',
+  lat:f.geometry.coordinates[1], lon:f.geometry.coordinates[0], t:new Date(f.properties.date) }));
+const latest = new Date(Math.max(...feats.map(f => f.t)));
+const RISK_BY = {}; D.risk.lgas.forEach(l => RISK_BY[l.lga + '|' + l.state] = l);
+// regions outside Nigeria (Mali, Niger, Chad...) behave like LGAs on the map
+const REGIONS = (D.risk.regions || []).map(r => ({ ...r, kind:'region', lga:r.region, state:(COUNTRIES[r.country] || [r.country])[0], iso:r.country,
+  incidents_7d:r.incidents_7d || 0, trend:r.trend || '', region:(COUNTRIES[r.country] || [r.country])[0] }));
+REGIONS.forEach(r => RISK_BY[r.lga + '|' + r.state] = r);
+const normName = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const REGION_ALIAS = { lakechad:'lac', timbuktu:'tombouctou', tillabery:'tillaberi', segou:'segou' };
+
+// ---------- map data ----------
+function jitter(f) {   // spread reports that share an LGA/state centre so they don't stack
+  const r = { country:.9, state:.3, lga:.06, town:.015, exact:0 }[f.precision] ?? .05;
+  const a = f._i * 2.39996, d = r * Math.sqrt(((f._i * 7919) % 97) / 97);
+  return [f.lon + d * Math.cos(a), f.lat + d * Math.sin(a)];
+}
+const OC = D.outcomes || { success:[], captivity:[], fallen:[], summary:null };
+function pointsGeoJSON(list) {   // outcome records -> map points (country-only records are left off the map)
+  return { type:'FeatureCollection', features: (list || []).map((x, i) => ({ x, i })).filter(({ x }) => x.lat && x.precision !== 'country')
+    .map(({ x, i }) => ({ type:'Feature', geometry:{ type:'Point', coordinates:[x.lon + ((i * 7) % 5 - 2) * .01, x.lat + ((i * 3) % 5 - 2) * .01] }, properties:{ i } })) };
+}
+function vagueGeoJSON(fs) {   // reports that only name a country: one ring per country, not fake points in the desert
+  const by = {}; fs.filter(f => f.precision === 'country').forEach(f => (by[f.country] = by[f.country] || []).push(f));
+  return { type:'FeatureCollection', features: Object.entries(by).map(([iso, l]) => ({ type:'Feature',
+    geometry:{ type:'Point', coordinates:[l[0].lon, l[0].lat] }, properties:{ iso, n:l.length } })) };
+}
+function eventsGeoJSON(fs) {
+  fs = fs.filter(f => f.precision !== 'country');
+  return { type:'FeatureCollection', features: fs.map(f => ({ type:'Feature', geometry:{ type:'Point', coordinates: jitter(f) },
+    properties:{ i:f._i, type:f.attack_type, vague: f.precision === 'state' || f.precision === 'country' ? 1 : 0,
+      w: (TYPE_WEIGHT[f.attack_type] || .5) * Math.exp(-(latest - f.t) / 864e5 / 60) * (f.precision === 'state' ? .25 : 1) } })) };
+}
+function circlePoly(lon, lat, km, n = 48) {
+  const pts = []; for (let k = 0; k <= n; k++) { const a = 2 * Math.PI * k / n;
+    pts.push([lon + km / (111.32 * Math.cos(lat * Math.PI / 180)) * Math.cos(a), lat + km / 110.57 * Math.sin(a)]); }
+  return pts;
+}
+const dangerGeoJSON = () => ({ type:'FeatureCollection', features: feats.filter(f => !['state','country'].includes(f.precision) && latest - f.t <= 7 * 864e5)
+  .map(f => ({ type:'Feature', properties:{ i:f._i }, geometry:{ type:'Polygon', coordinates:[circlePoly(f.lon, f.lat, 25)] } })) });
+const MODEL_NAME = { hawkes:'attack-spread model', ml:'machine-learning model', ensemble:'machine learning + attack-spread model combined' };
+let H = '7';   // forecast window in days: '1','2','3','7','14'
+const WIN_NAME = { '1':'today (next 24 hours)', '2':'the next 2 days', '3':'the next 3 days', '7':'the next 7 days', '14':'the next 14 days' };
+const P = (l, h = H) => l ? ((l.prob && l.prob[h] != null) ? l.prob[h] : (h === '14' ? l.prob_14d : l.prob_7d)) : 0;
+const maxP = h => Math.max(...D.risk.lgas.map(l => P(l, h)), 1e-6);
+// colour/height use a 14-day-equivalent scale so short windows don't all look pale; popups show the true chance
+const scaleP = (l, h = H) => P(l, h) * maxP('14') / maxP(h);
+function regionFeatures() {
+  const b = D.boundaries && D.boundaries.wa_regions, out = [];
+  REGIONS.forEach(r => {
+    const key = REGION_ALIAS[normName(r.lga)] || normName(r.lga);
+    const polys = b ? b.features.filter(f => f.properties.iso === r.iso && normName(f.properties.name) === key) : [];
+    const props = { lga:r.lga, state:r.state, prob:scaleP(r), p:P(r), kind:'region' };
+    if (polys.length) polys.forEach(f => out.push({ type:'Feature', geometry:f.geometry, properties:props }));
+    else out.push({ type:'Feature', geometry:{ type:'Polygon', coordinates:[circlePoly(r.lon, r.lat, 45, 24)] }, properties:props });
+  });
+  return out;
+}
+function lgaGeoJSON() {
+  const g = lgaGeoJSONNigeria(); g.features = g.features.concat(regionFeatures()); return g;
+}
+function lgaGeoJSONNigeria() {
+  const b = D.boundaries && D.boundaries.lga;
+  if (!b) return { type:'FeatureCollection', features: D.risk.lgas.filter(l => scaleP(l) >= .02).map(l => ({ type:'Feature',
+    geometry:{ type:'Polygon', coordinates:[circlePoly(l.lon, l.lat, 9, 12)] }, properties:{ lga:l.lga, state:l.state, prob:scaleP(l), p:P(l) } })) };
+  return { type:'FeatureCollection', features: b.features.map(f => { const l = RISK_BY[f.properties.lga + '|' + f.properties.state];
+    return { type:'Feature', geometry:f.geometry, properties:{ lga:f.properties.lga, state:f.properties.state, prob: l ? scaleP(l) : 0, p: P(l) } }; }) };
+}
+function countriesGeoJSON() {
+  const b = D.boundaries && D.boundaries.countries; if (!b) return null;
+  b.features.forEach((f, i) => { f.properties.color = f.properties.iso === 'NGA' ? '#2a9d8f' : PALETTE[i % PALETTE.length]; });
+  return b;
+}
+
+// ---------- map ----------
+const ESRI = n => [`https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`];
+const BASES = { natgeo:['NatGeo_World_Map', 16, 'Esri, National Geographic'], street:['World_Street_Map', 19, 'Esri, HERE, Garmin, OpenStreetMap contributors'],
+  topo:['World_Topo_Map', 19, 'Esri'], imagery:['World_Imagery', 19, 'Esri, Maxar, Earthstar Geographics'] };
+const DEM = ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'];
+const sources = {
+  terrain: { type:'raster-dem', tiles:DEM, encoding:'terrarium', tileSize:256, maxzoom:13, attribution:'Terrain: Mapzen / AWS Terrain Tiles' },
+  hillshade: { type:'raster-dem', tiles:DEM, encoding:'terrarium', tileSize:256, maxzoom:13 },
+  events: { type:'geojson', data: eventsGeoJSON(feats) },
+  vague: { type:'geojson', data: vagueGeoJSON(feats) },
+  success: { type:'geojson', data: pointsGeoJSON(OC.success) },
+  captive: { type:'geojson', data: pointsGeoJSON(OC.captivity) },
+  fallen: { type:'geojson', data: pointsGeoJSON(OC.fallen) },
+  danger: { type:'geojson', data: dangerGeoJSON() },
+  lgas: { type:'geojson', data: lgaGeoJSON() },
+};
+for (const [k, [n, mz, at]] of Object.entries(BASES)) sources['base_' + k] = { type:'raster', tiles:ESRI(n), tileSize:256, maxzoom:mz, attribution:'Tiles &copy; ' + at };
+if (countriesGeoJSON()) sources.countries = { type:'geojson', data: countriesGeoJSON() };
+if (D.boundaries && D.boundaries.states) sources.states = { type:'geojson', data: D.boundaries.states };
+if (D.trusted && D.resources) sources.resources = { type:'geojson', data: D.resources };
+
+const PROB_COLOR = ['interpolate', ['linear'], ['get', 'prob'], .02, '#ffffb2', .05, '#fecc5c', .1, '#fd8d3c', .2, '#f03b20', .4, '#bd0026', .8, '#67000d'];
+const layers = [
+  { id:'bg', type:'background', paint:{ 'background-color':'#a9cfe0' } },
+  ...Object.keys(BASES).map(k => ({ id:'base_' + k, type:'raster', source:'base_' + k, layout:{ visibility: k === 'natgeo' ? 'visible' : 'none' } })),
+  { id:'hillshade', type:'hillshade', source:'hillshade', paint:{ 'hillshade-exaggeration':.3, 'hillshade-shadow-color':'#3b2f2f' } },
+];
+if (sources.countries) layers.push(
+  { id:'country-fill', type:'fill', source:'countries', paint:{ 'fill-color':['get', 'color'],
+    'fill-opacity':['interpolate', ['linear'], ['zoom'], 3, .62, 5.5, .3, 7, .05] } },
+  { id:'country-line', type:'line', source:'countries', paint:{ 'line-color':'#2b2b2b', 'line-width':['interpolate', ['linear'], ['zoom'], 3, .8, 8, 2.2] } });
+layers.push(
+  { id:'lga-flat', type:'fill', source:'lgas', layout:{ visibility:'none' }, filter:['>=', ['get', 'prob'], .02], paint:{ 'fill-color':PROB_COLOR, 'fill-opacity':.62 } },
+  { id:'lga-3d', type:'fill-extrusion', source:'lgas', filter:['>=', ['get', 'prob'], .02],
+    paint:{ 'fill-extrusion-color':PROB_COLOR, 'fill-extrusion-height':['*', ['get', 'prob'], 200000], 'fill-extrusion-opacity':.85 } },
+  { id:'lga-line', type:'line', source:'lgas', minzoom:6, paint:{ 'line-color':'#444', 'line-width':.4, 'line-opacity':.6 } });
+if (sources.states) layers.push({ id:'state-line', type:'line', source:'states', minzoom:4.5, paint:{ 'line-color':'#1d1d1d', 'line-width':1.2, 'line-opacity':.7 } });
+layers.push(
+  { id:'heat', type:'heatmap', source:'events', maxzoom:11, layout:{ visibility:'none' },
+    paint:{ 'heatmap-weight':['get', 'w'], 'heatmap-intensity':['interpolate', ['linear'], ['zoom'], 3, .6, 9, 2.2],
+      'heatmap-radius':['interpolate', ['linear'], ['zoom'], 3, 10, 6, 22, 9, 40],
+      'heatmap-color':['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', .15, '#fff3b0', .35, '#ffd166', .55, '#f8961e', .75, '#f3722c', 1, '#9d0208'],
+      'heatmap-opacity':.8 } },
+  { id:'danger', type:'fill', source:'danger', layout:{ visibility:'none' }, paint:{ 'fill-color':'#d62839', 'fill-opacity':.12 } },
+  { id:'danger-line', type:'line', source:'danger', layout:{ visibility:'none' }, paint:{ 'line-color':'#d62839', 'line-width':1.4, 'line-dasharray':[3, 2] } },
+  { id:'vague', type:'circle', source:'vague', paint:{ 'circle-color':'rgba(255,122,69,.08)', 'circle-stroke-color':'#ff7a45',
+    'circle-stroke-width':2, 'circle-radius':['interpolate', ['linear'], ['get', 'n'], 1, 14, 20, 34] } },
+  { id:'events', type:'circle', source:'events', paint:{
+    'circle-color':['match', ['get', 'type'], ...Object.entries(TYPE_COLORS).flat(), '#999'],
+    'circle-radius':['interpolate', ['linear'], ['zoom'], 3, 2.2, 6, 4.5, 10, 8],
+    'circle-stroke-color':'#111', 'circle-stroke-width':['interpolate', ['linear'], ['zoom'], 3, .3, 8, 1],
+    'circle-opacity':['case', ['==', ['get', 'vague'], 1], .55, .95] } });
+layers.push(
+  { id:'captive', type:'circle', source:'captive', layout:{ visibility:'none' }, paint:{ 'circle-color':'rgba(155,89,182,.15)', 'circle-stroke-color':'#b07cc6',
+    'circle-stroke-width':2, 'circle-radius':['interpolate', ['linear'], ['zoom'], 3, 4, 8, 9] } },
+  { id:'success', type:'circle', source:'success', paint:{ 'circle-color':'#2ecc71', 'circle-stroke-color':'#eafff1', 'circle-stroke-width':1,
+    'circle-radius':['interpolate', ['linear'], ['zoom'], 3, 2, 6, 3.5, 10, 7] } },
+  { id:'fallen', type:'circle', source:'fallen', layout:{ visibility:'none' }, paint:{ 'circle-color':'#d4b46a', 'circle-stroke-color':'#3a3424',
+    'circle-stroke-width':1.5, 'circle-radius':['interpolate', ['linear'], ['zoom'], 3, 4, 8, 8] } });
+if (sources.resources) layers.push({ id:'resources', type:'circle', source:'resources', minzoom:5, paint:{
+  'circle-color':['match', ['get', 'kind'], ...Object.entries(RES_COLOR).flat(), '#777'],
+  'circle-radius':['interpolate', ['linear'], ['zoom'], 5, 2, 10, 6], 'circle-stroke-color':'#fff', 'circle-stroke-width':1 } });
+
+const map = new maplibregl.Map({
+  container:'map', maxPitch:75, attributionControl:{ compact:true },
+  style:{ version:8, projection:{ type:'globe' }, sources, layers },
+  bounds: innerWidth < 820 ? [-6, 4, 15, 16] : WEST_AFRICA, fitBoundsOptions:{ padding:10 }, pitch: innerWidth < 820 ? 20 : 40, bearing:-6,
+});
+map.addControl(new maplibregl.NavigationControl({ visualizePitch:true }), 'top-right');
+map.addControl(new maplibregl.FullscreenControl(), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit:'metric' }), 'bottom-left');
+
+let is3D = true;
+const setStatus = (msg, ms) => { $('status').textContent = msg; $('status').style.display = msg ? 'block' : 'none'; if (ms) setTimeout(() => setStatus(''), ms); };
+let baseErr = false;
+map.on('error', e => { if (!baseErr && e && e.sourceId && e.sourceId.startsWith('base_')) { baseErr = true; setStatus('Background map could not load (offline?). Your data layers still work.', 8000); } });
+map.on('load', () => {
+  map.setTerrain({ source:'terrain', exaggeration:1.6 });
+  if (map.setSky) try { map.setSky({ 'sky-color':'#6fb3e0', 'horizon-color':'#d7ecf7', 'fog-color':'#e8f1f6', 'sky-horizon-blend':.6, 'atmosphere-blend':['interpolate', ['linear'], ['zoom'], 0, 1, 7, 0] }); } catch (e) {}
+  if (!sources.countries) setStatus('Country colours appear after the launcher downloads the borders (needs internet once).', 8000);
+});
+
+// ---------- 2D / 3D and views ----------
+$('b3d').onclick = () => {
+  is3D = !is3D; $('b3d').classList.toggle('on', is3D); $('b3d').textContent = is3D ? '3D' : '2D';
+  map.setLayoutProperty('lga-3d', 'visibility', is3D && chk.risk.checked ? 'visible' : 'none');
+  map.setLayoutProperty('lga-flat', 'visibility', !is3D && chk.risk.checked ? 'visible' : 'none');
+  map.setTerrain(is3D && chk.terrain.checked ? { source:'terrain', exaggeration:1.6 } : null);
+  map.easeTo({ pitch: is3D ? 50 : 0, bearing: is3D ? -6 : 0, duration:900 });
+};
+const fit = bb => map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding:30, pitch: is3D ? 40 : 0, duration:1400 });
+$('bWA').onclick = () => { $('fCountry').value = ''; fillStates(); redraw(); fit(WEST_AFRICA); };
+$('bNG').onclick = () => { $('fCountry').value = 'NGA'; fillStates(); redraw(); fit(COUNTRIES.NGA[1]); };
+
+// ---------- layer checkboxes ----------
+const chk = {};
+const LAYERS = [
+  ['events', 'Attacks', ['events', 'vague'], true], ['risk', 'Risk by LGA / region (taller = more likely)', null, true],
+  ['heat', 'Hotspots (heat map)', ['heat'], false], ['danger', 'Danger zones (25 km, last 7 days)', ['danger', 'danger-line'], false],
+  ['countries', 'Country colours', ['country-fill'], true], ['terrain', '3D terrain and hill shading', null, true],
+];
+LAYERS.push(['success', '🕊️ Success stories', ['success'], true], ['captive', 'Still missing (kidnapped, no release reported)', ['captive'], false],
+  ['fallen', 'Fallen defenders', ['fallen'], false]);
+if (sources.resources) LAYERS.push(['resources', '🔒 Police, clinics, water, safe places', ['resources'], true]);
+LAYERS.forEach(([key, label, ids, on]) => {
+  const l = document.createElement('label'); l.className = 'ck';
+  l.innerHTML = `<input type="checkbox" ${on ? 'checked' : ''}> ${label}`; $('layerChecks').appendChild(l);
+  const box = chk[key] = l.querySelector('input');
+  box.onchange = () => {
+    const vis = box.checked ? 'visible' : 'none';
+    if (key === 'risk') return map.setLayoutProperty(is3D ? 'lga-3d' : 'lga-flat', 'visibility', vis);
+    if (key === 'terrain') { map.setTerrain(box.checked && is3D ? { source:'terrain', exaggeration:1.6 } : null); return map.setLayoutProperty('hillshade', 'visibility', vis); }
+    ids.forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', vis));
+  };
+});
+$('fBase').onchange = () => Object.keys(BASES).forEach(k => map.setLayoutProperty('base_' + k, 'visibility', $('fBase').value === k ? 'visible' : 'none'));
+
+// ---------- popups ----------
+function eventPopup(f) {
+  const cas = [f.killed ? `${f.killed} killed` : '', f.kidnapped ? `${f.kidnapped} kidnapped` : ''].filter(Boolean).join(', ');
+  const v = f.verification || 'single report';
+  const where = [f.villages && f.villages.split('|')[0], f.lga && f.lga + ' LGA', f.state, f.country !== 'NGA' && COUNTRIES[f.country] ? COUNTRIES[f.country][0] : ''].filter(Boolean).join(', ');
+  return `<b style="color:${TYPE_COLORS[f.attack_type] || '#fff'}">${esc(pretty(f.attack_type)).toUpperCase()}</b> · ${esc(f.t.toLocaleDateString())}<br>
+    ${esc(where)} <span class="sub">(${esc(f.precision)}-level location)</span>
+    ${f.actors ? `<br>Group: ${esc(f.actors.split('|').map(a => GROUP_NAME[a] || pretty(a)).join(', '))}` : ''}${cas ? `<br><b>${esc(cas)}</b>` : ''}
+    <br><span class="pill v-${v.split(' ')[0]}">${esc(v)}</span> <span class="sub">${f.n_reports || 1} report(s), ${f.n_sources || 1} source(s)</span>
+    <div class="t">${esc(f.text)}</div><div class="sub">Source: ${esc((f.sources || f.source || '').split('|').join(', '))}${
+      f.urls ? ' · ' + f.urls.split('|').slice(0, 3).map((u, i) => /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">link ${i + 1}</a>` : '').join(' ') : ''}</div>`;
+}
+function riskHTML(l) {
+  const unit = l.kind === 'region' ? 'region' : 'LGA';
+  return `<b>${esc(l.lga)} ${unit}, ${esc(l.state)}</b> <span class="pill lv-${l.level.split(' ')[0]}">${esc(l.level)}</span><br>
+    Chance of a reported attack: <b>${pct(P(l,'1'))}</b> today · <b>${pct(P(l,'3'))}</b> in 3 days · <b>${pct(P(l,'7'))}</b> in 7 · <b>${pct(P(l,'14'))}</b> in 14<br>
+    ${l.main_group ? `Main group here recently: ${esc(GROUP_NAME[l.main_group] || pretty(l.main_group))}<br>` : ''}
+    Attacks: ${l.incidents_7d} in 7 days · ${l.incidents_30d} in 30 · ${l.incidents_90d} in 90 · trend ${esc(l.trend)}
+    ${l.last_incident ? `<br>Last attack: ${new Date(l.last_incident).toLocaleDateString()}` : ''}
+    ${l.kind === 'region' ? '<br><span class="sub">Few reports reach us from outside Nigeria, so this chance is likely too low. Estimated with a model trained on Nigerian states.</span>' : ''}
+    <br><a class="ask-endit" data-q="${esc(`What is the situation in ${l.lga} ${unit}, ${l.state}, and how risky is it this week?`)}">💬 Ask EndIt about ${esc(l.lga)}</a>`;
+}
+const kmBetween = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const bearing = (a, b, c, d) => { const r = Math.PI / 180, y = Math.sin((d - b) * r) * Math.cos(c * r), x = Math.cos(a * r) * Math.sin(c * r) - Math.sin(a * r) * Math.cos(c * r) * Math.cos((d - b) * r);
+  return ['N','NE','E','SE','S','SW','W','NW'][Math.round(((Math.atan2(y, x) / r + 360) % 360) / 45) % 8]; };
+const visibleLayers = ids => ids.filter(id => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+
+map.on('click', e => {
+  const hit = map.queryRenderedFeatures(e.point, { layers: visibleLayers(['success', 'fallen', 'captive', 'events', 'resources', 'vague']) });
+  if (hit.length && ['success', 'fallen', 'captive'].includes(hit[0].layer.id)) {
+    const id = hit[0].layer.id, x = (id === 'success' ? OC.success : id === 'fallen' ? OC.fallen : OC.captivity)[hit[0].properties.i];
+    return new maplibregl.Popup({ maxWidth:'320px' }).setLngLat(e.lngLat).setHTML(outcomeHTML(id, x)).addTo(map); }
+  if (hit.length && hit[0].layer.id === 'vague') { const p = hit[0].properties, name = (COUNTRIES[p.iso] || [p.iso])[0];
+    return new maplibregl.Popup({ maxWidth:'300px' }).setLngLat(e.lngLat).setHTML(`<b>${p.n} attack report(s) somewhere in ${esc(name)}</b><br>
+      <span class="sub">These reports name only the country, not a town, so they are shown as a ring, not a point.</span>
+      <br><a class="ask-endit" data-q="${esc('What attacks have been reported in ' + name + ' recently?')}">💬 Ask EndIt about ${esc(name)}</a>`).addTo(map); }
+  if (hit.length && hit[0].layer.id === 'events') return new maplibregl.Popup({ maxWidth:'330px' }).setLngLat(e.lngLat).setHTML(eventPopup(feats[hit[0].properties.i])).addTo(map);
+  if (hit.length && hit[0].layer.id === 'resources') { const p = hit[0].properties;
+    return new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`${RES_ICON[p.kind] || '📍'} <b>${esc(p.name)}</b><br>${esc(pretty(p.kind))}<br><span class="sub">${esc(p.notes || '')}</span>`).addTo(map); }
+  const { lat, lng } = e.lngLat;
+  const lgaHit = map.queryRenderedFeatures(e.point, { layers: visibleLayers(['lga-3d', 'lga-flat', 'lga-line']) })[0];
+  const l = lgaHit && RISK_BY[lgaHit.properties.lga + '|' + lgaHit.properties.state];
+  const near = feats.filter(f => !['state','country'].includes(f.precision) && latest - f.t <= 30 * 864e5)
+    .map(f => ({ f, d: kmBetween(lat, lng, f.lat, f.lon) })).filter(x => x.d <= 50).sort((a, b) => a.d - b.d);
+  const hr = '<hr style="border:0;border-top:1px solid #2c3240">';
+  let html = l ? riskHTML(l) + hr : '';
+  html += `<b>Within 50 km, last 30 days:</b> ${near.length} attack(s)`;
+  if (near[0]) html += `<br>Closest: ${esc(pretty(near[0].f.attack_type))}, ${near[0].d.toFixed(0)} km ${bearing(lat, lng, near[0].f.lat, near[0].f.lon)}, ${esc(near[0].f.t.toLocaleDateString())}`;
+  if (D.trusted && D.resources) {
+    const best = {};
+    D.resources.features.forEach(f => { const k = f.properties.kind, [lo, la] = f.geometry.coordinates, d = kmBetween(lat, lng, la, lo);
+      if (!best[k] || d < best[k].d) best[k] = { d, f, la, lo }; });
+    html += hr + '<b>Nearest help (trusted)</b>' + Object.entries(best).sort((a, b) => a[1].d - b[1].d).map(([k, b]) =>
+      `<br>${RES_ICON[k] || '📍'} ${esc(pretty(k))}: ${esc(b.f.properties.name)}, ${b.d.toFixed(1)} km ${bearing(lat, lng, b.la, b.lo)}`).join('');
+  }
+  new maplibregl.Popup({ maxWidth:'330px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+});
+['events', 'resources', 'vague', 'success', 'fallen', 'captive'].forEach(id => { map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', id, () => map.getCanvas().style.cursor = ''); });
+
+// ---------- filters and panels ----------
+let playEnd = null;
+function filtered() {
+  const ty = $('fType').value, ac = $('fActor').value, st = $('fState').value, co = $('fCountry').value, days = +$('fDays').value, vf = $('fVer').value;
+  const end = playEnd || latest, since = new Date(end - (playEnd ? 14 : days) * 864e5);
+  return feats.filter(f => (!ty || f.attack_type === ty) && (!ac || (f.actors || '').split('|').includes(ac)) && (!co || f.country === co)
+    && (!st || f.state === st) && (!vf || (vf === 'multi' ? f.n_reports > 1 : f.verification === vf)) && f.t >= since && f.t <= end);
+}
+function redraw() {
+  const fs = filtered();
+  if (map.getSource('events')) { map.getSource('events').setData(eventsGeoJSON(fs)); map.getSource('vague').setData(vagueGeoJSON(fs)); }
+  drawStats(fs); drawChart(fs);
+}
+function drawStats(fs) {
+  const killed = fs.reduce((a, f) => a + (+f.killed || 0), 0), kid = fs.reduce((a, f) => a + (+f.kidnapped || 0), 0);
+  $('stats').innerHTML = [[fs.length, 'attacks shown'], [killed, 'killed (stated)'], [kid, 'kidnapped (stated)']]
+    .map(([n, l]) => `<div class="stat"><b>${n.toLocaleString()}</b><span>${l}</span></div>`).join('');
+}
+function drawChart(fs) {
+  const wk = {}; fs.forEach(f => { const k = Math.floor((latest - f.t) / (7 * 864e5)); wk[k] = (wk[k] || 0) + 1; });
+  const n = Math.max(...Object.keys(wk).map(Number), 0) + 1, mx = Math.max(...Object.values(wk), 1), bw = 100 / n;
+  let bars = '';
+  for (let k = 0; k < n; k++) { const v = wk[k] || 0, h = 64 * v / mx;
+    bars += `<rect x="${100 - (k + 1) * bw}%" y="${68 - h}" width="${Math.max(bw - .3, .3)}%" height="${h}" rx="1.5"><title>${v} attacks, ${k} weeks ago</title></rect>`; }
+  $('chart').innerHTML = `<svg>${bars}<line x1="0" x2="100%" y1="68" y2="68" style="stroke:var(--border-2)"/></svg><div class="sub">Oldest left, latest right. Hover a bar for counts.</div>`;
+}
+function drawRiskPanels() {
+  const top = D.risk.lgas.slice().sort((a, b) => P(b) - P(a)).slice(0, 5), mx = maxP(H);
+  $('topTitle').textContent = H === '1' ? T('Most likely today', 'Inda hari ya fi yiwuwa yau') : T(`Most likely in the next ${H} days`, `Inda hari ya fi yiwuwa cikin kwanaki ${H}`);
+  $('top5').innerHTML = top.map((l, i) => { const r = P(l) / mx, c = r >= .7 ? 'var(--vhigh)' : r >= .4 ? 'var(--high)' : 'var(--elev)';
+    return `<div class="card" tabindex="0" data-k="${esc(l.lga + '|' + l.state)}" style="--c:${c}"><div class="rank">${i + 1}</div><div class="body">
+      <div class="line"><b>${esc(l.lga)}</b><span class="st">${esc(l.state)}</span><span class="pct">${pct(P(l))}</span></div>
+      <div class="bar"><i style="width:${Math.max(4, Math.round(r * 100))}%"></i></div>
+      <div class="who">${l.main_group ? esc(GROUP_NAME[l.main_group] || pretty(l.main_group)) + ' · ' : ''}${l.incidents_30d} ${T('attack(s) in 30 days', 'hari cikin kwana 30')} · ${esc(l.trend)}</div></div></div>`; }).join('');
+  $('topNote').textContent = T(`Chance that at least one attack is reported in that LGA ${WIN_NAME[H]}. Click to zoom in.`,
+    `Yiwuwar samun rahoton aƙalla hari ɗaya a wannan ƙaramar hukuma ${H === '1' ? 'yau' : 'cikin kwanaki ' + H}. Danna don dubawa.`);
+  const hz = (D.backtest.horizons || []).find(x => String(x.horizon_days) === H);
+  if (LANG === 'ha' && hz) { $('acc').innerHTML = `<b>Sau nawa wannan ya yi daidai:</b> a gwaje-gwaje ${hz.checks} na baya, aƙalla ɗaya daga cikin wurare 5 ya fuskanci hari
+    a <b>${Math.round(hz.at_least_one * 100)}%</b> na lokuta.${+H <= 3 ? ' Gajerun lokuta ba su da tabbas sosai: ku ɗauke su a matsayin “inda za a ƙara hattara”.' : ''}`; } else
+  $('acc').innerHTML = hz ? `<b>How often this was right:</b> over the past ${hz.checks} checks, at least one of these 5 places was hit
+    <b>${Math.round(hz.at_least_one * 100)}%</b> of the time, and on average <b>${(hz.precision * 5).toFixed(1)} of the 5</b> had an attack
+    (a randomly picked LGA has only about a ${(hz.base_rate * 100).toFixed(1)}% chance).
+    <br><span class="sub">Model: ${MODEL_NAME[hz.chosen] || 'risk model'}, tested on the last ${hz.test_days || 180} days it had not seen.</span>${+H <= 3 ? ' Short windows are noisy: treat this as “where to be extra careful”, not a firm prediction.' : ''}` : '';
+  const topKeys = new Set(top.map(l => l.lga + '|' + l.state));
+  const cut = .08 * mx / maxP('14');   // same relative cut as 8% over 14 days
+  const rest = D.risk.lgas.filter(l => P(l) >= cut && !topKeys.has(l.lga + '|' + l.state)).sort((a, b) => P(b) - P(a));
+  $('watchTitle').textContent = LANG === 'ha' ? `Wuraren da za a sa ido (${H === '1' ? 'yau' : 'kwanaki ' + H})` : `Watch list (${H === '1' ? 'today' : 'next ' + H + ' days'})`;
+  const regions = {}; rest.forEach(l => (regions[l.region] = regions[l.region] || []).push(l));
+  $('watch').innerHTML = Object.entries(regions).sort((a, b) => b[1].length - a[1].length).map(([r, ls]) => `<h3>${esc(r)} (${ls.length})</h3>
+    <table>${ls.map(l => `<tr class="click" data-k="${esc(l.lga + '|' + l.state)}"><td>${esc(l.lga)}</td><td class="sub">${esc(l.state)}</td>
+      <td class="sub">${esc(GROUP_NAME[l.main_group] || '')}</td><td style="text-align:right">${pct(P(l))}</td></tr>`).join('')}</table>`).join('')
+    || '<div class="sub">No other LGA stands out right now.</div>';
+  $('abroadTitle').textContent = LANG === 'ha' ? `Wajen Najeriya (${H === '1' ? 'yau' : 'kwanaki ' + H})` : `Outside Nigeria (${H === '1' ? 'today' : 'next ' + H + ' days'})`;
+  const ab = REGIONS.slice().sort((a, b) => P(b) - P(a)), vague = D.risk.countries || {};
+  $('abroad').innerHTML = (ab.length ? `<table>${ab.map(r => `<tr class="click" data-k="${esc(r.lga + '|' + r.state)}"><td>${esc(r.lga)}</td><td class="sub">${esc(r.state)}</td>
+      <td class="sub">${r.incidents_90d} in 90 days</td><td style="text-align:right">${pct(P(r))}</td></tr>`).join('')}</table>` : '<div class="sub">None yet.</div>')
+    + (Object.keys(vague).length ? `<div class="sub" style="margin-top:4px">Reports naming only a country: ${Object.entries(vague).filter(([, v]) => v.region_unknown)
+      .map(([c, v]) => `${esc((COUNTRIES[c] || [c])[0])} ${v.region_unknown}`).join(', ')} (rings on the map).</div>` : '');
+  document.querySelectorAll('[data-k]').forEach(el => el.onclick = () => flyToLGA(RISK_BY[el.dataset.k]));
+  const b = D.backtest.runs.find(r => r.tau_days === D.backtest.chosen_tau), c = D.backtest.calibration;
+  const SIG = { risk_2mo:'attacks in and around the LGA over the last 2 months', risk_6mo:'attacks over the last 6 months', risk_2wk:'attacks in the last 2 weeks',
+    days_since_last:'days since the last attack', border_state:'being in a border state', state_30d:'attacks elsewhere in the state', neigh_30d:'attacks in neighbouring LGAs',
+    jihadist_share:'jihadist groups active nearby' };
+  const sig = (D.risk.ml_signals || []).slice(0, 4).map(([k, v]) => `${SIG[k] || k} (${v > 0 ? 'raises' : 'lowers'} risk)`).join(', ');
+  $('modelNote').innerHTML = `How these are worked out: two models are trained on past attacks and tested on the last 6 months they had not seen.
+    The <b>attack-spread model</b> says every attack raises the chance of another in that LGA and its neighbours, fading over about two months.
+    The <b>machine-learning model</b> learns from several signals at once${sig ? '; the strongest are ' + sig : ''}.
+    For each window the app uses whichever was more accurate, or both combined. On the past 6 months the top ${D.backtest.top_k} LGAs caught
+    ${Math.round(D.backtest.runs.find(r => r.tau_days === D.backtest.chosen_tau).hit_rate_top_k * 100)}% of attacks in the next 14 days (random picks: ${Math.round(D.backtest.runs.find(r => r.tau_days === D.backtest.chosen_tau).random_top_k * 100)}%).
+    Data up to ${new Date(D.risk.generated_from_data_up_to).toLocaleString()}.`;
+}
+const placeOf = x => [x.village, x.lga && x.lga + (x.country === 'NGA' ? ' LGA' : ''), x.state, x.country !== 'NGA' && COUNTRIES[x.country] ? COUNTRIES[x.country][0] : ''].filter(Boolean).join(', ') || 'place not given';
+const dateOf = x => new Date(x.date).toLocaleDateString(undefined, { day:'numeric', month:'short', year:'numeric' });
+function outcomeHTML(kind, x) {
+  if (kind === 'success') return `<b style="color:#2ecc71">🕊️ ${esc(x.label)}</b> · ${esc(dateOf(x))}<br>${esc(placeOf(x))}
+    ${x.rescued ? `<br><b>${x.rescued} people rescued</b>` : ''}${x.arrested ? `<br><b>${x.arrested} arrested</b>` : ''}
+    <div class="t">${esc(x.summary)}</div><span class="sub">${esc(x.verification || '')}</span>`;
+  if (kind === 'fallen') return `<b style="color:#d4b46a">🕯️ In memory</b> · ${esc(dateOf(x))}<br>${x.fallen} ${esc(x.unit === 'Security forces' ? 'security personnel' : x.unit)} fallen at ${esc(placeOf(x))}
+    ${x.names && x.names.length ? `<br>Named in reports: ${esc(x.names.join(', '))}` : ''}${x.claimed_by_attackers ? '<br><span class="sub">Number claimed by the attackers; not confirmed.</span>' : ''}
+    <div class="t">${esc(x.summary)}</div>`;
+  return `<b style="color:#b07cc6">Still missing</b><br>Kidnapped ${esc(dateOf(x))} at ${esc(placeOf(x))}<br>
+    ${x.taken ? `<b>${x.taken} people</b> taken` : 'Number of people not stated'} · <b>${x.days} days</b> ago${x.group ? ' · ' + esc(GROUP_NAME[x.group] || pretty(x.group)) : ''}
+    <br><span class="sub">No report of their release found in our sources. They may already be free.</span>`;
+}
+function drawOutcomes() {
+  const S = OC.summary; if (!S) { ['success', 'missing', 'fallenBox'].forEach(id => $(id).innerHTML = '<div class="sub">Run the launcher to build this section.</div>'); return; }
+  const m = S.last_30_days;
+  $('success').innerHTML = `<div class="mini"><div><b>${m.rescue_reports}</b>rescues</div><div><b>${m.people_rescued_stated}</b>people freed</div>
+    <div><b>${m.arrest_reports}</b>arrests</div><div><b>${m.attacks_foiled + m.attackers_stopped}</b>attacks stopped</div></div>
+    <div class="sub" style="margin:-4px 0 6px">Last 30 days. ${S.all_time.people_rescued_stated} people reported rescued in all.</div>`
+    + OC.success.slice(0, 6).map((x, i) => `<div class="story" data-oc="success|${i}"><b>${esc(x.label)}</b>${x.rescued ? ` · ${x.rescued} people` : ''}
+      <div class="d">${esc(dateOf(x))} · ${esc(placeOf(x))}</div></div>`).join('');
+  $('missingNote').textContent = `${S.still_missing.cases} kidnappings in the last year with no release reported in our sources`
+    + (S.still_missing.people_stated ? ` (at least ${S.still_missing.people_stated} people; most reports don't give a number).` : '.')
+    + ' Many victims are freed without it being reported. Purple rings on the map (turn on under Filters and map layers).';
+  $('missing').innerHTML = OC.captivity.slice(0, 8).map((x, i) => `<div class="missing" data-oc="captive|${i}"><b>${x.taken ? x.taken + ' people' : 'Unknown number'}</b> · ${x.days} day${x.days === 1 ? '' : 's'} ago
+      <div class="d sub">${esc(dateOf(x))} · ${esc(placeOf(x))}</div></div>`).join('') || '<div class="sub">None.</div>';
+  const F = S.fallen || { fallen_stated:0 };
+  $('fallenBox').innerHTML = `<h3>🕯️ ${T('Fallen Defenders', 'Jaruman da suka rasu')}</h3><div class="lead">${T('In honour of the soldiers, police and community guards who gave their lives protecting our villages.', "Don girmama sojoji, 'yan sanda da 'yan sa-kai da suka sadaukar da rayukansu wajen kare ƙauyukanmu.")}</div>
+    <div class="big">${F.fallen_stated}</div><div class="sub" style="text-align:center;margin-bottom:6px">${T('fallen, as stated in reports', 'suka rasu, bisa rahotanni')}</div>`
+    + OC.fallen.slice(0, 10).map((x, i) => `<div class="hero" data-oc="fallen|${i}"><b>${x.fallen} ${esc(x.unit === 'Security forces' ? 'security personnel' : x.unit)}</b> · ${esc(placeOf(x))}
+      ${x.names && x.names.length ? `<br>${esc(x.names.join(', '))}` : ''}<div class="d">${esc(dateOf(x))}${x.claimed_by_attackers ? ' · number claimed by attackers' : ''}</div></div>`).join('')
+    + `<div class="sub" style="text-align:center;margin-top:6px">${T('Names appear only where reports published them. May they rest in peace.', 'Sunaye suna bayyana ne kawai inda rahotanni suka wallafa su. Allah ya jiƙan su.')}</div>`;
+  document.querySelectorAll('[data-oc]').forEach(el => el.onclick = () => {
+    const [kind, i] = el.dataset.oc.split('|'), x = (kind === 'success' ? OC.success : kind === 'fallen' ? OC.fallen : OC.captivity)[+i];
+    if (!x || !x.lat) return;
+    if (chk[kind] && !chk[kind].checked) { chk[kind].checked = true; chk[kind].onchange(); }
+    map.flyTo({ center:[x.lon, x.lat], zoom: x.precision === 'state' ? 6.5 : 8.5, duration:1400 });
+    new maplibregl.Popup({ maxWidth:'320px' }).setLngLat([x.lon, x.lat]).setHTML(outcomeHTML(kind, x)).addTo(map);
+  });
+}
+function flyToLGA(l) {
+  if (!l) return;
+  map.flyTo({ center:[l.lon, l.lat], zoom: l.kind === 'region' ? 6 : 8.5, pitch: is3D ? 55 : 0, duration:1600 });
+  new maplibregl.Popup({ maxWidth:'330px' }).setLngLat([l.lon, l.lat]).setHTML(riskHTML(l)).addTo(map);
+}
+
+// ---------- controls ----------
+const types = [...new Set(feats.map(f => f.attack_type))].sort();
+types.forEach(t => $('fType').add(new Option(pretty(t), t)));
+[...new Set(feats.flatMap(f => (f.actors || '').split('|')).filter(Boolean))].sort().forEach(a => $('fActor').add(new Option(GROUP_NAME[a] || pretty(a), a)));
+$('fCountry').add(new Option('All of West Africa', ''));
+const withData = new Set(feats.map(f => f.country));
+Object.entries(COUNTRIES).sort((a, b) => (withData.has(b[0]) - withData.has(a[0])) || a[1][0].localeCompare(b[1][0]))
+  .forEach(([iso, [name]]) => $('fCountry').add(new Option(name + (withData.has(iso) ? '' : ' (no data yet)'), iso)));
+function fillStates() {
+  const co = $('fCountry').value; $('fState').innerHTML = '<option value="">All</option>';
+  [...new Set(feats.filter(f => !co || f.country === co).map(f => f.state).filter(Boolean))].sort().forEach(s => $('fState').add(new Option(s, s)));
+}
+fillStates();
+$('fCountry').onchange = () => { fillStates(); const c = COUNTRIES[$('fCountry').value]; fit(c ? c[1] : WEST_AFRICA); redraw(); };
+$('fState').onchange = () => { const s = D.risk.states.find(x => x.state === $('fState').value); if (s) map.flyTo({ center:[s.lon, s.lat], zoom:7, duration:1400 }); redraw(); };
+[$('fType'), $('fActor'), $('fVer')].forEach(el => el.onchange = redraw);
+D.risk.lgas.slice().sort((a, b) => a.lga.localeCompare(b.lga)).forEach(l => { const o = document.createElement('option'); o.value = `${l.lga} (${l.state})`; $('lgaList').appendChild(o); });
+$('fFind').onchange = () => flyToLGA(D.risk.lgas.find(x => `${x.lga} (${x.state})` === $('fFind').value || x.lga.toLowerCase() === $('fFind').value.toLowerCase()));
+const span = Math.ceil((latest - Math.min(...feats.map(f => f.t))) / 864e5) + 1;
+$('fDays').max = span; $('fDays').value = span;
+const updDays = () => { $('daysLbl').textContent = +$('fDays').value >= span ? 'all time' : `${$('fDays').value} days`; };
+$('fDays').oninput = () => { updDays(); redraw(); };
+let timer = null;
+const stopPlay = () => { clearInterval(timer); timer = null; playEnd = null; $('bPlay').textContent = '▶ Replay over time'; $('bPlay').classList.remove('on'); $('playLbl').textContent = ''; redraw(); };
+$('bPlay').onclick = () => {
+  if (timer) return stopPlay();
+  playEnd = new Date(Math.min(...feats.map(f => f.t)) + 14 * 864e5); $('bPlay').textContent = '■ Stop'; $('bPlay').classList.add('on');
+  timer = setInterval(() => {
+    if (!playEnd) return;
+    $('playLbl').textContent = `Showing ${new Date(playEnd - 14 * 864e5).toLocaleDateString()} to ${playEnd.toLocaleDateString()}`;
+    redraw(); playEnd = new Date(+playEnd + 7 * 864e5);
+    if (playEnd > latest) stopPlay();
+  }, 650);
+};
+$('bCsv').onclick = () => {
+  const cols = ['event_id','date','attack_type','actors','killed','kidnapped','country','state','lga','villages','lat','lon','precision','n_reports','n_sources','verification','sources','text'];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [cols.join(',')].concat(filtered().map(f => cols.map(c => q(f[c])).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
+  a.download = `badbandit_attacks_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+};
+if (D.trusted) $('trusted').innerHTML = '<div class="trusted-badge">🔒 Trusted map: includes police, clinics, water and safe places. Do not share publicly.</div>';
+const srcCount = {}; feats.forEach(f => (f.sources || f.source || '').split('|').forEach(s => { const k = s.split(':')[0]; if (k) srcCount[k] = (srcCount[k] || 0) + 1; }));
+$('sourcesNote').textContent = 'Sources: ' + Object.entries(srcCount).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(', ');
+$('legend').innerHTML = `<div class="lh">${T('Legend', 'Bayani')}</div><div class="lb">` + '<b>Attack type</b><br>' + types.map(t => `<i style="background:${TYPE_COLORS[t]}"></i>${pretty(t)}`).join('<br>')
+  + '<br><b>LGA risk</b> <span id="legWin"></span><div class="ramp"></div><div class="sub" style="display:flex;justify-content:space-between"><span>lower</span><span>higher</span></div>'
+  + (sources.resources ? '<b>Help (trusted)</b><br>' + Object.entries(RES_COLOR).map(([k, c]) => `<i style="background:${c}"></i>${pretty(k)}`).join('<br>') : '') + '</div>';
+if (innerWidth <= 820) $('legend').classList.add('min');
+$('legend').querySelector('.lh').onclick = () => $('legend').classList.toggle('min');
+const themeIcon = () => $('bTheme').textContent = document.documentElement.dataset.theme === 'light' ? '🌙' : '☀️';
+$('bTheme').onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t; try { localStorage.setItem('bb.theme', t); } catch (e) {} themeIcon(); };
+themeIcon();
+const card = e => { if (e.key === 'Enter' && e.target.dataset.k) e.target.click(); }; $('top5').addEventListener('keydown', card);
+function setWindow(h) {
+  H = h; document.querySelectorAll('#win button').forEach(b => b.classList.toggle('on', b.dataset.h === h));
+  if (map.getSource('lgas')) map.getSource('lgas').setData(lgaGeoJSON());
+  if ($('legWin')) $('legWin').textContent = '(' + (h === '1' ? 'today' : h + ' days') + ')';
+  drawRiskPanels();
+}
+document.querySelectorAll('#win button').forEach(b => b.onclick = () => setWindow(b.dataset.h));
+updDays(); drawStats(feats); drawChart(feats); setWindow('7'); drawOutcomes();
+$('mnavAsk').onclick = e => { e.preventDefault(); if (window.EndIt) EndIt.ask(); };
+</script>
+<script src="endit.js"></script>
+<script src="report.js"></script>
+<script>
+// Keep working when the network drops (phones need https or localhost for this; on plain Wi-Fi sharing it is skipped).
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
