@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bb.theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BADbandit: review community reports</title>
+<style>
+
+  :root { --bg:#0a0d12; --surface:#11151c; --surface-2:#171c25; --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.14); --text:#eef1f6; --text-2:#a6afbd;
+          --brand:#ff6a3d; --link:#8cb8ff; --ok:#2fb36d; --no:#d9434a; --warn-bg:rgba(242,177,52,.08); --warn-border:rgba(242,177,52,.28); --contact:rgba(167,139,250,.1); color-scheme:dark; }
+  :root[data-theme=light] { --bg:#eef1f5; --surface:#fff; --surface-2:#f5f7fa; --border:rgba(15,23,42,.08); --border-2:rgba(15,23,42,.15); --text:#121826; --text-2:#4a5466;
+          --brand:#e9531f; --link:#1d5fd1; --warn-bg:#fff8e8; --warn-border:#f3d58f; --contact:rgba(124,58,237,.06); color-scheme:light; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+  header { position:sticky; top:0; z-index:2; padding:14px 20px; background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header img { width:30px; height:30px; border-radius:9px; }
+  header h1 { font-size:17px; margin:0; font-weight:750; } header a { color:var(--link); text-decoration:none; }
+  main { max-width:980px; margin:0 auto; padding:20px 16px 40px; }
+  .note { background:var(--warn-bg); border:1px solid var(--warn-border); padding:11px 14px; margin-bottom:18px; border-radius:12px; font-size:13px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .card h3 { margin:0 0 4px; font-size:16px; } .muted { color:var(--text-2); font-size:12.5px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:12px 0; }
+  label { display:block; font-size:12px; color:var(--text-2); margin-bottom:3px; font-weight:550; }
+  input, select, textarea { width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border-2); border-radius:9px; padding:8px 10px; font:inherit; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+  textarea { min-height:76px; }
+  .row { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  button { border:0; border-radius:10px; padding:10px 18px; font:inherit; font-weight:650; cursor:pointer; transition:filter .15s, transform .1s; }
+  button:hover { filter:brightness(1.08); } button:active { transform:scale(.97); }
+  .ok { background:var(--ok); color:#fff; } .no { background:var(--no); color:#fff; } .ghost { background:var(--surface-2); color:var(--text); border:1px solid var(--border-2); }
+  .contact { background:var(--contact); border-radius:9px; padding:8px 10px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+  td, th { border-bottom:1px solid var(--border); padding:8px 10px; text-align:left; } th { color:var(--text-2); font-weight:550; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--text-2); margin:28px 0 10px; }
+  .approved { color:var(--ok); font-weight:600; } .rejected { color:var(--no); font-weight:600; }
+  #err { color:var(--no); }
+</style>
+</head>
+<body>
+<header><img src="icon.svg" alt=""><h1>Community reports to review</h1><span class="muted" id="count"></span><span style="flex:1"></span>
+  <button class="ghost" id="reload">Refresh</button><a href="index.html">Back to the map</a></header>
+<main>
+  <div class="note">Reports from villagers stay hidden until you approve them here. Check the place and numbers, fix them if needed, then approve.
+    Approved reports appear on the map after the next update (double-click <b>Start BADbandit</b> again).
+    The phone number or contact is only shown on this computer and is never put on the map.</div>
+  <div id="err"></div>
+  <div id="pending"></div>
+  <h2>Already decided</h2>
+  <table><thead><tr><th>Received</th><th>Type</th><th>Place</th><th>Killed</th><th>Kidnapped</th><th>Decision</th></tr></thead><tbody id="done"></tbody></table>
+</main>
+<script>
+const TYPES = ['attack', 'killing', 'kidnapping', 'arson', 'cattle_rustling', 'gunfire', 'bombing', 'displacement', 'rescue', 'sighting'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const H = { 'X-BB-Review': '1' };
+
+async function load() {
+  document.getElementById('err').textContent = '';
+  let data;
+  try {
+    const r = await fetch('/api/reports', { headers: H });
+    data = await r.json();
+    if (!r.ok) throw new Error(data.error || r.status);
+  } catch (e) {
+    document.getElementById('err').textContent = 'Could not load reports: ' + e.message + '. Open this page on the computer running BADbandit (http://localhost:8765/review.html).';
+    return;
+  }
+  const pending = data.reports.filter(r => r.status === 'pending');
+  document.getElementById('count').textContent = pending.length + ' waiting';
+  document.getElementById('pending').innerHTML = pending.length ? pending.map(card).join('') : '<p class="muted">Nothing waiting. 👍</p>';
+  document.getElementById('done').innerHTML = data.reports.filter(r => r.status !== 'pending').slice(0, 100).map(r =>
+    `<tr><td>${esc(r.received)}</td><td>${esc(r.type)}</td><td>${esc(r.place)}${r.lga ? ', ' + esc(r.lga) : ''}${r.state ? ', ' + esc(r.state) : ''}</td>
+     <td>${esc(r.killed ?? '')}</td><td>${esc(r.kidnapped ?? '')}</td><td class="${esc(r.status)}">${esc(r.status)}</td></tr>`).join('');
+}
+
+function card(r) {
+  const f = (k, label) => `<div><label>${label}</label><input data-k="${k}" value="${esc(r[k])}"></div>`;
+  return `<div class="card" data-id="${esc(r.id)}">
+    <h3>${esc(r.type.replace('_', ' '))} at ${esc(r.place || 'unknown place')}</h3>
+    <div class="muted">Received ${esc(r.received)} · happened ${esc(r.when)}${r.lat != null ? ` · map pin ${(+r.lat).toFixed(4)}, ${(+r.lon).toFixed(4)}` : ''} · language ${esc(r.lang || '?')}</div>
+    <div class="grid">
+      <div><label>Type</label><select data-k="type">${TYPES.map(t => `<option ${t === r.type ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      ${f('place', 'Village / place')}${f('lga', 'LGA')}${f('state', 'State')}${f('killed', 'Killed')}${f('kidnapped', 'Kidnapped')}
+    </div>
+    <label>What happened</label><textarea data-k="text">${esc(r.text)}</textarea>
+    ${r.contact ? `<p class="contact">Contact to call back (private): ${esc(r.contact)}</p>` : ''}
+    <div class="row"><button class="ok" data-act="approve">✓ Approve, put on the map</button><button class="no" data-act="reject">✕ Reject</button></div>
+  </div>`;
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const c = b.closest('.card'), edits = {};
+  c.querySelectorAll('[data-k]').forEach(el => edits[el.dataset.k] = el.value);
+  b.disabled = true;
+  const r = await fetch(`/api/reports/${encodeURIComponent(c.dataset.id)}/${b.dataset.act}`,
+    { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify(edits) }).catch(() => null);
+  if (!r || !r.ok) { b.disabled = false; document.getElementById('err').textContent = 'That did not work. Is BADbandit still running?'; return; }
+  load();
+});
+document.getElementById('reload').onclick = load;
+load();
+</script>
+</body>
+</html>
