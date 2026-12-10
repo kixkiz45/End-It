@@ -1,0 +1,6 @@
+{"type": "FeatureCollection", "features": [
+  {"type": "Feature", "geometry": {"type": "Point", "coordinates": [6.66, 12.17]},
+   "properties": {"name": "EXAMPLE ONLY - police division", "kind": "police", "notes": "replace with real, verified points"}},
+  {"type": "Feature", "geometry": {"type": "Point", "coordinates": [6.70, 12.20]},
+   "properties": {"name": "EXAMPLE ONLY - borehole", "kind": "water"}}
+]}
