@@ -1,0 +1,87 @@
+name,state,kind,lat,lon,aliases,country
+Niamey,Niamey,town,13.51,2.11,,NER
+Tillabéri,Tillabéri,town,14.21,1.45,tillaberi|tillabery|tillabéry,NER
+Tahoua,Tahoua,town,14.89,5.27,,NER
+Diffa,Diffa,town,13.32,12.61,,NER
+Maradi,Maradi,town,13.50,7.10,,NER
+Zinder,Zinder,town,13.81,8.99,,NER
+Agadez,Agadez,town,16.97,7.99,agades,NER
+Dosso,Dosso,town,13.05,3.19,,NER
+Ouallam,Tillabéri,town,14.32,2.09,,NER
+Téra,Tillabéri,town,14.01,0.75,tera,NER
+Makalondi,Tillabéri,town,12.83,1.68,,NER
+Banibangou,Tillabéri,town,15.04,2.70,,NER
+Ayorou,Tillabéri,town,14.73,0.92,,NER
+Abala,Tillabéri,town,14.93,3.43,,NER
+Torodi,Tillabéri,town,13.12,1.80,,NER
+Birni N'Konni,Tahoua,town,13.80,5.25,birnin konni|birni nkonni|birni-n'konni,NER
+Madaoua,Tahoua,town,14.07,5.96,,NER
+Assamaka,Agadez,town,19.37,5.80,,NER
+Bamako,Bamako,town,12.64,-8.00,senou,MLI
+Kati,Koulikoro,town,12.74,-8.07,,MLI
+Kidal,Kidal,town,18.44,1.41,,MLI
+Tessalit,Kidal,town,20.20,1.01,,MLI
+Gao,Gao,town,16.27,-0.04,,MLI
+Timbuktu,Tombouctou,town,16.77,-3.01,tombouctou|timbuctoo,MLI
+Mopti,Mopti,town,14.49,-4.19,,MLI
+Sévaré,Mopti,town,14.53,-4.10,sevare,MLI
+Ségou,Ségou,town,13.43,-6.26,segou,MLI
+Ménaka,Ménaka,town,15.92,2.40,menaka,MLI
+Kayes,Kayes,town,14.45,-11.44,,MLI
+Sikasso,Sikasso,town,11.32,-5.67,,MLI
+Douentza,Douentza,town,15.00,-2.95,,MLI
+Bandiagara,Bandiagara,town,14.35,-3.61,,MLI
+Nioro du Sahel,Nioro,town,15.23,-9.59,nioro,MLI
+Boulkessi,Douentza,town,14.92,-1.93,,MLI
+Ouagadougou,Centre,town,12.37,-1.52,ouaga,BFA
+Djibo,Sahel,town,14.10,-1.63,,BFA
+Dori,Sahel,town,14.04,-0.03,,BFA
+Kaya,Centre-Nord,town,13.09,-1.08,,BFA
+Fada N'Gourma,Est,town,12.06,0.36,fada ngourma|fada n gourma|fada-n'gourma,BFA
+Ouahigouya,Nord,town,13.58,-2.42,,BFA
+Arbinda,Sahel,town,14.23,-0.87,,BFA
+Barsalogho,Centre-Nord,town,13.42,-1.06,,BFA
+Diapaga,Est,town,12.07,1.79,,BFA
+Bobo-Dioulasso,Hauts-Bassins,town,11.18,-4.30,bobo dioulasso,BFA
+Kongoussi,Centre-Nord,town,13.33,-1.53,,BFA
+Gorom-Gorom,Sahel,town,14.44,-0.24,gorom gorom,BFA
+Sebba,Sahel,town,13.44,0.53,,BFA
+Cotonou,Littoral,town,6.37,2.43,,BEN
+Porto-Novo,Ouémé,town,6.50,2.63,porto novo,BEN
+Parakou,Borgou,town,9.34,2.63,,BEN
+Kandi,Alibori,town,11.13,2.94,,BEN
+Malanville,Alibori,town,11.86,3.39,,BEN
+Tanguiéta,Atacora,town,10.62,1.27,tanguieta,BEN
+Karimama,Alibori,town,12.07,3.18,,BEN
+Banikoara,Alibori,town,11.30,2.44,,BEN
+Natitingou,Atacora,town,10.30,1.38,,BEN
+Ségbana,Alibori,town,10.93,3.69,segbana,BEN
+W National Park,Alibori,region,12.20,2.40,w park|park w|parc w|parc national du w|w national park of benin,BEN
+Pendjari National Park,Atacora,region,11.20,1.50,pendjari|parc de la pendjari|pendjari park,BEN
+Lomé,Maritime,town,6.13,1.22,lome,TGO
+Dapaong,Savanes,town,10.86,0.21,dapango,TGO
+Mandouri,Savanes,town,10.85,0.82,,TGO
+Savanes,Savanes,region,10.55,0.40,savanes region|savanes province|region des savanes,TGO
+Accra,Greater Accra,town,5.60,-0.19,,GHA
+Bawku,Upper East,town,11.06,-0.24,,GHA
+Tamale,Northern,town,9.40,-0.84,,GHA
+Bolgatanga,Upper East,town,10.79,-0.85,bolga,GHA
+Maroua,Far North,town,10.59,14.32,,CMR
+Mora,Far North,town,11.05,14.14,,CMR
+Kolofata,Far North,town,11.17,14.03,,CMR
+Mokolo,Far North,town,10.74,13.80,,CMR
+Kousseri,Far North,town,12.08,15.03,kousséri,CMR
+Fotokol,Far North,town,12.37,14.22,,CMR
+Amchidé,Far North,town,11.05,13.95,amchide,CMR
+Far North,Far North,region,10.80,14.20,far north region|extreme north|extreme-nord|extrême-nord|extreme nord,CMR
+Yaoundé,Centre,town,3.87,11.52,yaounde,CMR
+Bamenda,North-West,town,5.96,10.15,,CMR
+N'Djamena,N'Djamena,town,12.13,15.06,ndjamena|n'djaména|njamena,TCD
+Bol,Lac,town,13.46,14.71,,TCD
+Baga Sola,Lac,town,13.53,14.32,bagasola,TCD
+Lac,Lac,region,13.60,14.40,lac province|lac region|province du lac,TCD
+Lake Chad,Lake Chad,region,13.30,14.10,lake chad basin|lake chad region|lake chad axis|lac tchad,TCD
+Kalana,Sikasso,town,10.78,-8.20,,MLI
+Djenné,Mopti,town,13.91,-4.55,djenne,MLI
+Anéfis,Kidal,town,18.05,0.60,anefis,MLI
+Dioura,Mopti,town,14.85,-5.25,,MLI
