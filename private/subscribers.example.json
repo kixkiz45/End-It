@@ -1,0 +1,6 @@
+[
+  {"name": "Example Telegram group (Zamfara volunteers)", "channel": "telegram", "chat_id": "-1001234567890",
+   "lgas": ["Gusau", "Tsafe", "Maru"], "radius_km": 40, "min_level": "high", "language": "both", "daily_brief": true},
+  {"name": "Example SMS contact (ward head)", "channel": "sms", "phone": "+2348000000000",
+   "states": ["Niger"], "min_level": "very high", "language": "ha"}
+]
