@@ -110,6 +110,10 @@ def as_post(r):
     return post
 
 
+def get(rid):
+    return next((i for i in _load(STORE, []) if i["id"] == rid), None)
+
+
 def decide(rid, approve, edits=None):
     """Approve or reject. Edits (place, lga, state, type, killed, kidnapped, text) can fix a report first."""
     with LOCK:

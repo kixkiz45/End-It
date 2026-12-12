@@ -77,7 +77,8 @@ def send_sms(phone, text):
 # Hausa wording: please have a native speaker review before wide use.
 HA_TYPE = {"killing": "kisa", "kidnapping": "garkuwa da mutane", "attack": "hari", "bombing": "tashin bam",
            "arson": "ƙone-ƙone", "gunfire": "harbe-harbe", "cattle_rustling": "satar shanu",
-           "displacement": "gudun hijira", "military_op": "aikin soja", "report": "lamarin tsaro"}
+           "displacement": "gudun hijira", "military_op": "aikin soja", "report": "lamarin tsaro",
+           "sighting": "ganin 'yan bindiga"}
 HA_LEVEL = {"high": "MAI YAWA", "very high": "MAI YAWAN GASKE", "elevated": "MATSAKAICI", "low": "KAƊAN"}
 ASCII_HA = str.maketrans({"ɓ": "b", "ɗ": "d", "ƙ": "k", "ƴ": "y", "Ɓ": "B", "Ɗ": "D", "Ƙ": "K", "Ƴ": "Y"})
 
@@ -90,10 +91,14 @@ def incident_msg(inc, lang="en"):
     where = _where(inc.get("lga"), inc.get("state"))
     when = f"{datetime.fromisoformat(inc['date']):%d/%m %H:%M}"
     typ = inc.get("attack_type") or "attack"
-    en = (f"⚠️ End It ALERT: {typ.replace('_', ' ')} reported near {where} ({when}). "
-          f"Unverified report. Stay alert, avoid travel on bush roads, follow local leaders.")
+    what = "armed men seen moving" if typ == "sighting" else typ.replace("_", " ")
+    checked = inc.get("community")   # a villager's report that a reviewer has checked
+    en = (f"⚠️ End It ALERT: {what} reported near {where} ({when}). "
+          + ("Reported by a community member and checked by an End It reviewer. " if checked else "Unverified report. ")
+          + "Stay alert, avoid travel on bush roads, follow local leaders.")
     ha = (f"⚠️ GARGAƊI (End It): An ba da rahoton {HA_TYPE.get(typ, 'hari')} kusa da {where} ({when}). "
-          f"Ba a tabbatar ba tukuna. Ku yi hattara, ku guji tafiya ta hanyoyin daji, ku bi umarnin shugabanninku.")
+          + ("Wani daga cikin al'umma ne ya kawo rahoton, kuma an duba shi. " if checked else "Ba a tabbatar ba tukuna. ")
+          + "Ku yi hattara, ku guji tafiya ta hanyoyin daji, ku bi umarnin shugabanninku.")
     return _pick(en, ha, lang) + (f"\n\"{inc['text'][:200]}\"" if lang == "en" else "")
 
 
@@ -133,6 +138,88 @@ def matches(sub, lat, lon, lga, state):
     return False
 
 
+def _deliver(s, text, send, now):
+    """Send one message (or only write it to data/outbox in a dry run). Returns True if it went out."""
+    went = False
+    if send:
+        try:
+            if s["channel"] == "telegram":
+                send_telegram(s["chat_id"], text)
+            else:   # plain letters keep SMS cheap (ɗ, ƙ, emoji force a 70-character limit)
+                send_sms(s["phone"], text.translate(ASCII_HA).encode("ascii", "ignore").decode())
+            went = True
+        except Exception as e:
+            print(f"  failed to send to {s['name']}: {e}")
+            return False
+    box = DATA / "outbox"
+    box.mkdir(parents=True, exist_ok=True)
+    with open(box / f"{now:%Y%m%d}.txt", "a", encoding="utf-8") as fh:
+        fh.write(f"[{now:%H:%M}] to {s['name']} via {s['channel']}{'' if send else ' (dry run)'}:\n{text}\n\n")
+    return went
+
+
+def _load_state():
+    return json.loads(STATE.read_text()) if STATE.exists() else {"sent_incidents": [], "levels": {}}
+
+
+def _save_state(state):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state))
+
+
+def can_send(channel):
+    return bool(os.environ.get("TELEGRAM_BOT_TOKEN")) if channel == "telegram" else \
+        bool(os.environ.get("AT_USERNAME") and os.environ.get("AT_API_KEY"))
+
+
+def alert_community_report(rep, send=False, now=None):
+    """Right after a reviewer approves a villager's report, warn subscribers in or near that place.
+
+    Only called from the review page, so nothing reaches anyone without a person checking it first.
+    Returns a short sentence for the reviewer saying what happened."""
+    now = now or datetime.now()
+    if rep.get("type") == "rescue":
+        return "No alert: a rescue is good news, not a warning. It will show on the map and the Stories page."
+    try:
+        when = datetime.fromisoformat(rep["when"])
+    except (KeyError, ValueError):
+        when = now
+    if when < now - timedelta(hours=FRESH_HOURS):
+        return f"No alert: it happened more than {FRESH_HOURS} hours ago. It will show on the map after the next update."
+    subs_path = PRIV / "subscribers.json"
+    if not subs_path.exists():
+        return "No alert sent: nobody has signed up yet (private/subscribers.json)."
+    subs = json.loads(subs_path.read_text(encoding="utf-8"))
+    risk = json.loads((DATA / "risk.json").read_text(encoding="utf-8"))
+    lga = next((l for l in risk["lgas"] if l["lga"].lower() == (rep.get("lga") or "").lower()
+                and (not rep.get("state") or l["state"].lower() == rep["state"].lower())), None)
+    lat, lon = (rep.get("lat"), rep.get("lon")) if rep.get("lat") is not None else ((lga["lat"], lga["lon"]) if lga else (None, None))
+    lga_pos = {l["lga"]: (l["lat"], l["lon"]) for l in risk["lgas"]}
+    inc = {"date": when.isoformat(timespec="minutes"), "lga": rep.get("lga") or (lga or {}).get("lga"), "state": rep.get("state"),
+           "attack_type": rep.get("type"), "text": " ".join(x for x in (rep.get("place"), rep.get("text")) if x), "community": True}
+    if not (inc["lga"] or inc["state"]):
+        inc["lga"] = rep.get("place")
+    sent = dry = 0
+    for s in subs:
+        s.setdefault("centres", []).extend(lga_pos[n] for n in s.get("lgas", []) if n in lga_pos)
+        if lat is None and not (inc["lga"] in s.get("lgas", []) or inc["state"] in s.get("states", [])):
+            continue
+        if lat is not None and not matches(s, lat, lon, inc["lga"], inc["state"]):
+            continue
+        real = send and can_send(s["channel"])
+        if _deliver(s, incident_msg(inc, s.get("language", "en")), real, now):
+            sent += 1
+        elif not real:
+            dry += 1
+    state = _load_state()
+    state.setdefault("sent_community", []).append(rep["id"])
+    _save_state(state)
+    if not sent and not dry:
+        return "No alert: no subscriber covers that place."
+    return (f"Alert sent to {sent} subscriber(s)." if sent else "") + \
+        (f" {dry} message(s) written to data/outbox only (alerts are not set up to send yet, see private/alerts.env)." if dry else "")
+
+
 def main(send=False):
     subs_path = PRIV / "subscribers.json"
     if not subs_path.exists():
@@ -145,8 +232,15 @@ def main(send=False):
     for s in subs:   # turn subscribed LGAs into centres so nearby LGAs count too
         s.setdefault("centres", []).extend(lga_pos[n] for n in s.get("lgas", []) if n in lga_pos)
     first_run = not STATE.exists()   # first run: just remember current levels, don't flood people
-    state = json.loads(STATE.read_text()) if STATE.exists() else {"sent_incidents": [], "levels": {}}
+    state = _load_state()
     sent = set(state["sent_incidents"])
+    # community reports already alerted the moment they were approved: don't warn people twice
+    done_community = set(state.get("sent_community", []))
+    report_ids = {}
+    if done_community and (DATA / "events.csv").exists():
+        import csv
+        with open(DATA / "events.csv", encoding="utf-8") as fh:
+            report_ids = {r["event_id"]: r.get("report_ids", "") for r in csv.DictReader(fh)}
     now = datetime.now()
     outbox = []
 
@@ -154,6 +248,9 @@ def main(send=False):
         p = f["properties"]
         p["id"] = p["event_id"]
         if p["id"] in sent or datetime.fromisoformat(p["date"]) < now - timedelta(hours=FRESH_HOURS):
+            continue
+        if any(c in report_ids.get(p["id"], "") for c in done_community):
+            sent.add(p["id"])
             continue
         lon, lat = f["geometry"]["coordinates"]
         for s in subs:
@@ -182,23 +279,10 @@ def main(send=False):
                 outbox.append((s, brief_msg(area, s.get("language", "en"))))
         state["last_brief"] = today
 
-    box = DATA / "outbox"
-    box.mkdir(exist_ok=True)
     for s, text in outbox:
-        if send:
-            try:
-                if s["channel"] == "telegram":
-                    send_telegram(s["chat_id"], text)
-                else:   # plain letters keep SMS cheap (ɗ, ƙ, emoji force a 70-character limit)
-                    send_sms(s["phone"], text.translate(ASCII_HA).encode("ascii", "ignore").decode())
-            except Exception as e:
-                print(f"  failed to send to {s['name']}: {e}")
-                continue
-        with open(box / f"{now:%Y%m%d}.txt", "a", encoding="utf-8") as fh:
-            fh.write(f"[{now:%H:%M}] to {s['name']} via {s['channel']}{'' if send else ' (dry run)'}:\n{text}\n\n")
+        _deliver(s, text, send, now)
     state["sent_incidents"] = sorted(sent)[-50000:]
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(state))
+    _save_state(state)
     print(f"{len(outbox)} alert(s) {'sent' if send else 'written to data/outbox (dry run)'}")
 
 

@@ -1,7 +1,7 @@
 // End It offline support. The map's own files: try the network first, fall back to the last copy.
 // Map tiles: keep the ones already seen so the map still shows when the network drops.
-const APP = 'bb-app-v2', TILES = 'bb-tiles-v1', MAX_TILES = 600;
-const SHELL = ['index.html', 'data.js', 'endit.js', 'endit.css', 'report.js', 'manifest.webmanifest', 'icon.svg',
+const APP = 'bb-app-v3', TILES = 'bb-tiles-v1', MAX_TILES = 600;
+const SHELL = ['index.html', 'stories.html', 'feed.js', 'theme.css', 'data.js', 'endit.js', 'endit.css', 'report.js', 'manifest.webmanifest', 'icon.svg',
                'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css'];
 
 self.addEventListener('install', e => {

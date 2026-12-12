@@ -19,10 +19,10 @@
    "cases_unknown_count": 89
   },
   "fallen": {
-   "reports": 16,
-   "fallen_stated": 392,
+   "reports": 15,
+   "fallen_stated": 368,
    "by_unit": {
-    "Army": 360,
+    "Army": 336,
     "Community guards": 16,
     "Security forces": 16
    }
@@ -4895,24 +4895,6 @@
   }
  ],
  "fallen": [
-  {
-   "event_id": "E00721",
-   "date": "2026-11-30T21:25",
-   "country": "NGA",
-   "state": "Niger",
-   "lga": "",
-   "village": "",
-   "lat": 9.9,
-   "lon": 5.6,
-   "precision": "state",
-   "verification": "single report",
-   "group": null,
-   "fallen": 24,
-   "unit": "Army",
-   "names": [],
-   "summary": "Ebola deaths in DR Congo exceed 6,000. In tonight's edition: Ebola has killed more than 6,000 people in DR Congo since the country's worst-ever outbreak was declared just over six months ago. Also, it’s been a deadly wee",
-   "claimed_by_attackers": false
-  },
   {
    "event_id": "E00649",
    "date": "2026-10-20T04:55",

@@ -16,27 +16,8 @@
 <script src="vendor/maplibre-gl.js"></script>
 <script>window.maplibregl || document.write('<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"><\/script>')</script>
 <script src="data.js"></script>
+<link rel="stylesheet" href="theme.css">
 <style>
-  :root { color-scheme:dark;
-    --bg:#0a0d12; --surface:#11151c; --surface-2:#171c25; --surface-3:#1f2531; --hover:#252c3a;
-    --border:rgba(255,255,255,.07); --border-2:rgba(255,255,255,.13);
-    --text:#eef1f6; --text-2:#a6afbd; --text-3:#6f7989;
-    --brand:#ff6a3d; --brand-2:#ff8a5f; --brand-ink:#1d0d05; --brand-soft:rgba(255,106,61,.13);
-    --danger:#e5484d; --danger-2:#f05b60; --success:#3dd68c; --success-soft:rgba(61,214,140,.10);
-    --violet:#a78bfa; --violet-soft:rgba(167,139,250,.10); --link:#8cb8ff;
-    --warn-bg:rgba(242,177,52,.08); --warn-border:rgba(242,177,52,.28); --warn-text:#f1cd84;
-    --glass:rgba(15,19,26,.74); --shadow:0 10px 32px rgba(0,0,0,.38); --shadow-sm:0 2px 10px rgba(0,0,0,.28);
-    --low:#4c78a8; --elev:#f2b134; --high:#f26b38; --vhigh:#e5484d;
-    --r-sm:8px; --r-md:12px; --r-lg:16px; --ease:cubic-bezier(.2,.7,.2,1);
-    --font:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  :root[data-theme=light] { color-scheme:light;
-    --bg:#eef1f5; --surface:#ffffff; --surface-2:#f5f7fa; --surface-3:#eaeef3; --hover:#e3e8ef;
-    --border:rgba(15,23,42,.08); --border-2:rgba(15,23,42,.15);
-    --text:#121826; --text-2:#4a5466; --text-3:#8a93a3;
-    --brand:#e9531f; --brand-2:#f26a3a; --brand-ink:#ffffff; --brand-soft:rgba(233,83,31,.10);
-    --success:#16a34a; --success-soft:rgba(22,163,74,.08); --violet:#7c3aed; --violet-soft:rgba(124,58,237,.07); --link:#1d5fd1;
-    --warn-bg:#fff8e8; --warn-border:#f3d58f; --warn-text:#7a5300;
-    --glass:rgba(255,255,255,.82); --shadow:0 10px 30px rgba(15,23,42,.14); --shadow-sm:0 2px 8px rgba(15,23,42,.10); }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; font:14px/1.5 var(--font); background:var(--bg); color:var(--text); display:flex; height:100vh; overflow:hidden;
@@ -163,6 +144,10 @@
   #status { position:absolute; left:50%; bottom:44px; transform:translateX(-50%); background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
             border:1px solid var(--border-2); box-shadow:var(--shadow); padding:8px 14px; border-radius:999px; font-size:12px; display:none; z-index:3; max-width:min(70%, 520px); text-align:center; animation:rise .3s var(--ease); }
   .foot { margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--text-3); }
+  .storiesbtn { display:block; margin-top:8px; text-align:center; padding:11px 12px; border-radius:var(--r-md); background:var(--surface-2); border:1px solid var(--border-2);
+                color:var(--text); text-decoration:none; font-weight:650; font-size:13.5px; transition:background .15s; }
+  .storiesbtn:hover { background:var(--hover); }
+  .seeall { display:inline-block; margin-top:8px; color:var(--link); font-size:12.5px; font-weight:600; text-decoration:none; }
   #mnav { display:none; }
   @media (max-width:820px){
     body{flex-direction:column;overflow:auto;height:auto}
@@ -183,11 +168,11 @@
 <link rel="stylesheet" href="endit.css">
 </head>
 <body>
-<nav id="mnav"><a href="#mapwrap" data-ha="<i>🗺</i>Taswira"><i>🗺</i>Map</a><a href="#topTitle" data-ha="<i>⚠️</i>Haɗari"><i>⚠️</i>Risk</a><a href="#" class="report-btn rep" data-ha="<i>📣</i>Rahoto"><i>📣</i>Report</a><a href="#successH" data-ha="<i>🕊️</i>Labari"><i>🕊️</i>Good news</a><a href="#missingH" data-ha="<i>🔎</i>Ɓatattu"><i>🔎</i>Missing</a><a href="#fallenBox" data-ha="<i>🕯️</i>Jarumai"><i>🕯️</i>Fallen</a><a href="#" id="mnavAsk" data-ha="<i>💬</i>Tambaya"><i>💬</i>Ask</a></nav>
+<nav id="mnav"><a href="#mapwrap" data-ha="<i>🗺</i>Taswira"><i>🗺</i>Map</a><a href="#topTitle" data-ha="<i>⚠️</i>Haɗari"><i>⚠️</i>Risk</a><a href="#" class="report-btn rep" data-ha="<i>📣</i>Rahoto"><i>📣</i>Report</a><a href="stories.html" data-ha="<i>📰</i>Labarai"><i>📰</i>Stories</a><a href="#missingH" data-ha="<i>🔎</i>Ɓatattu"><i>🔎</i>Missing</a><a href="#fallenBox" data-ha="<i>🕯️</i>Jarumai"><i>🕯️</i>Fallen</a><a href="#" id="mnavAsk" data-ha="<i>💬</i>Tambaya"><i>💬</i>Ask</a></nav>
 <div id="side">
   <header class="brand">
     <img class="logo" src="icon.svg" alt="">
-    <div class="grow"><h1>BAD<span>bandit</span></h1><div class="tag" data-ha="Gargaɗin wuri · Yammacin Afirka">Early warning · West Africa</div></div>
+    <div class="grow"><h1>End <span>It</span></h1><div class="tag" data-ha="Gargaɗin wuri · Yammacin Afirka">Early warning · West Africa</div></div>
     <button id="bTheme" class="pillbtn" title="Light / dark" aria-label="Switch light or dark">🌙</button>
     <button id="bLang" class="pillbtn" title="Hausa / English">Hausa</button>
   </header>
@@ -195,6 +180,7 @@
   <div class="warn"><span data-ha="Rahotanni daga kafafen sada zumunta da labarai ne, ba a tabbatar da su ba. Matakan haɗari ƙiyasi ne, ba tabbaci ba. Rashin rahoto a wani wuri <b>ba ya nufin</b> akwai lafiya.">Reports come from unverified social media and news. Risk levels are estimates, not certainties. No reports for an area does <b>not</b> mean it is safe.</span></div>
   <div id="trusted"></div>
   <button class="report-btn bigbtn" data-ha="📣 Kai rahoton hari">📣 Report an attack</button>
+  <a class="storiesbtn" href="stories.html" data-ha="📰 Labarai: jarumai, waɗanda aka ceto, sabbin labarai →">📰 Stories: heroes, rescues, missing, latest news →</a>
   <div id="reviewNote"></div>
   <div class="search"><input id="fFind" list="lgaList" type="search" placeholder="Find a place, e.g. Tsafe" autocomplete="off" aria-label="Find an LGA"><datalist id="lgaList"></datalist></div>
 
@@ -214,12 +200,15 @@
   <h2 id="successH" data-ha="🕊️ Labarai masu daɗi">🕊️ Success stories</h2>
   <div class="sub" style="margin-bottom:8px" data-ha="Waɗanda aka ceto daga hannun masu garkuwa, hare-haren da aka daƙile, da waɗanda aka kama. Ɗigo kore a taswira.">Kidnap victims rescued or freed, attacks foiled, suspects arrested. Green dots on the map.</div>
   <div id="success"></div>
+  <a class="seeall" href="stories.html#rescued" data-ha="Duba duka labaran ceto →">All rescue stories, with sources and pictures →</a>
 
   <h2 id="missingH" data-ha="Har yanzu ba a sako su ba">Still missing</h2>
   <div class="sub" id="missingNote" style="margin-bottom:8px"></div>
   <div id="missing"></div>
+  <a class="seeall" href="stories.html#missing" data-ha="Duba duka →">See everyone still missing →</a>
 
   <div class="memorial" id="fallenBox"></div>
+  <a class="seeall" href="stories.html#hero" data-ha="Labaran jarumai →">Stories of the Fallen Defenders →</a>
 
   <h2 id="watchTitle">Watch list (next 7 days)</h2>
   <div class="sub" data-ha="Sauran ƙananan hukumomi da ke da yiwuwar hari, bisa yanki. Ƙungiyoyi daban-daban ne, ba runduna ɗaya ba.">Other LGAs with an elevated chance of attack, by region. These are separate groups acting independently, not one force.</div>
@@ -735,6 +724,8 @@ function setWindow(h) {
 document.querySelectorAll('#win button').forEach(b => b.onclick = () => setWindow(b.dataset.h));
 updDays(); drawStats(feats); drawChart(feats); setWindow('7'); drawOutcomes();
 $('mnavAsk').onclick = e => { e.preventDefault(); if (window.EndIt) EndIt.ask(); };
+{ const m = location.hash.match(/^#at=(-?[\d.]+),(-?[\d.]+)$/);   // from the Stories page: "📍 Map"
+  if (m) map.once('load', () => map.flyTo({ center:[+m[2], +m[1]], zoom:8.5, duration:1600 })); }
 </script>
 <script src="endit.js"></script>
 <script src="report.js"></script>
