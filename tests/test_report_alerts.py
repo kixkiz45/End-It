@@ -26,7 +26,7 @@ def report(**kw):
             "place": "Rijiya village", "lga": "Tsafe", "state": "Zamfara", "lat": None, "lon": None, "text": "", **kw}
 
 
-class TestCommunityAlerts(unittest.TestCase):
+class _AlertsTmp(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         (self.tmp / "data").mkdir()
@@ -43,6 +43,8 @@ class TestCommunityAlerts(unittest.TestCase):
         f = self.tmp / "data" / "outbox" / f"{NOW:%Y%m%d}.txt"
         return f.read_text() if f.exists() else ""
 
+
+class TestCommunityAlerts(_AlertsTmp):
     def test_nearby_subscriber_gets_a_checked_report_alert(self):
         note = alerts.alert_community_report(report(), send=False, now=NOW)
         box = self.outbox()
@@ -62,6 +64,46 @@ class TestCommunityAlerts(unittest.TestCase):
         alerts.alert_community_report(report(lga="", state="", lat=12.2, lon=6.7), now=NOW)
         self.assertIn("Gusau group", self.outbox())
 
+
+class TestAlertChannel(_AlertsTmp):
+    """The public End It channel: whole region, attacks only, never the source post's text."""
+
+    def setUp(self):
+        super().setUp()
+        import os
+        from unittest import mock
+        p = mock.patch.dict(os.environ, {"TELEGRAM_ALERT_CHANNEL": "@EndItAlerts", "TELEGRAM_ALERT_LANGUAGE": "en"})
+        p.start()
+        self.addCleanup(p.stop)
+        (self.tmp / "private" / "subscribers.json").unlink()
+        risk = {"lgas": [{**l, "level": "low"} for l in RISK["lgas"]], "states": []}
+        (self.tmp / "data" / "risk.json").write_text(json.dumps(risk))
+        when = (NOW - timedelta(hours=2)).isoformat(timespec="seconds")
+        feats = [{"geometry": {"coordinates": [4.2, 12.4]},
+                  "properties": {"event_id": e, "date": when, "attack_type": t, "lga": "Zuru", "state": "Kebbi",
+                                 "killed": k, "text": "Gunmen hit Zuru. Join t.me/someads for betting tips"}}
+                 for e, t, k in (("E1", "killing", 5), ("E2", "military_op", None))]
+        (self.tmp / "data" / "events.geojson").write_text(json.dumps({"features": feats}))
+
+    def run_main(self):
+        from unittest import mock
+        with mock.patch.object(alerts, "datetime", mock.Mock(now=lambda: NOW, fromisoformat=datetime.fromisoformat)):
+            alerts.main(send=False, channel_only=True)
+        return self.outbox()
+
+    def test_channel_gets_clean_alerts_for_attacks_anywhere(self):
+        box = self.run_main()
+        self.assertIn("to End It alert channel", box)
+        self.assertIn("killing reported near Zuru LGA, Kebbi State", box)
+        self.assertIn("5 reported killed", box)
+        self.assertNotIn("military op", box)
+        self.assertNotIn("t.me", box)          # never the source post's own words or links
+
+    def test_checked_community_report_reaches_the_channel_without_its_text(self):
+        alerts.alert_community_report(report(text="my phone is 0803"), now=NOW)
+        box = self.outbox()
+        self.assertIn("End It alert channel", box)
+        self.assertNotIn("0803", box)
 
 class TestFeed(unittest.TestCase):
     def test_headline_drops_links_and_outlet_suffix(self):

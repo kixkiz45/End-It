@@ -42,6 +42,15 @@ def check_telegram():
         print(f"{BAD} Telegram: token not accepted or no internet ({e})")
 
 
+def check_channel():
+    ch = alerts.alert_channel()
+    if not ch:
+        print(f"{INFO} Public End It channel: not set up (TELEGRAM_ALERT_CHANNEL in private/alerts.env). Optional.")
+    else:
+        print(f"{OK} Public End It channel: {ch['chat_id']} ({ch['language']}). Test it with:"
+              f" python3 alerts/check_setup.py --test-telegram {ch['chat_id']}")
+
+
 def check_sms():
     if os.environ.get("AT_USERNAME") and os.environ.get("AT_API_KEY"):
         mode = "SANDBOX (free test, messages go to the simulator)" if os.environ["AT_USERNAME"] == "sandbox" else "LIVE"
@@ -95,5 +104,6 @@ if __name__ == "__main__":
         print("Test SMS sent.")
     else:
         check_telegram()
+        check_channel()
         check_sms()
         check_subscribers()
