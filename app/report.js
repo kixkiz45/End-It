@@ -30,8 +30,8 @@
   document.head.appendChild(css);
   document.body.insertAdjacentHTML('beforeend', `<div id="rep" role="dialog" aria-label="Report an attack"><div class="box">
     <h3>📣 ${T('Report an attack', 'Kai rahoton hari')}</h3>
-    <div class="sub">${T('Your report is checked by a trusted person before it appears on the map. In an emergency call 112 first.',
-      'Wani amintacce zai duba rahotonka kafin ya bayyana a taswira. Idan akwai gaggawa, ku kira 112 tukuna.')}</div>
+    <div class="sub">${T('A trusted person checks your report before it appears on the map or is sent as an alert to people nearby. In an emergency call 112 first.',
+      'Wani amintacce zai duba rahotonka kafin ya bayyana a taswira ko a aika gargaɗi ga mutanen da ke kusa. Idan akwai gaggawa, ku kira 112 tukuna.')}</div>
     <label>${T('What happened?', 'Me ya faru?')}</label><select id="rType"><option value="">${T('Choose…', 'Zaɓi…')}</option>
       ${TYPES.map(([v, en, ha]) => `<option value="${v}">${esc(T(en, ha))}</option>`).join('')}</select>
     <label>${T('Where? (village, LGA, state)', 'A ina? (ƙauye, ƙaramar hukuma, jiha)')}</label>
@@ -45,6 +45,7 @@
     <input id="rContact" type="tel" maxlength="40" inputmode="tel">
     <div class="btns"><button class="cancel" id="rCancel">${T('Cancel', 'Soke')}</button><button class="send" id="rSend">${T('Send report', 'Aika rahoto')}</button></div>
     <div class="msg" id="rMsg"></div></div></div><div id="pickBanner">${T('Tap the map where it happened', 'Taɓa taswira inda abin ya faru')}</div>`);
+  if (typeof map === 'undefined') $('rPick').style.display = 'none';   // pages without a map (Stories)
   let picked = null, picking = false;
   const pad = n => String(n).padStart(2, '0');
   function open(e) {

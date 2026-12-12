@@ -8,3 +8,5 @@ with risk forecasts and alerts for villages.
 Reports are unverified and forecasts are estimates. No reports doesn't mean an area is safe.
 
 Full guide: [docs/GUIDE.md](docs/GUIDE.md)
+
+Built by Kwame with the help of [Claude Code](https://claude.com/claude-code).

@@ -37,6 +37,8 @@ if __name__ == "__main__":
     step("3. Merge duplicate reports into events", "pipeline/events.py", "data/incidents.csv", "data")
     step("4. Risk scores", "pipeline/risk.py", "data/events.csv", "data")
     step("4a. Success stories, people still missing, fallen defenders", "pipeline/outcomes.py", "data/events.csv", "data")
+    step("4c. Stories page (heroes, rescues, missing, news)", "pipeline/feed.py", *(["--images"] if "--news" in sys.argv else []),
+         optional=True)
     step("4b. Situation report", "pipeline/sitrep.py", optional=True)
     step("5. Build map data", "pipeline/export_web.py")
     if "--trusted" in sys.argv:

@@ -28,7 +28,8 @@
   .row { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
   button { border:0; border-radius:10px; padding:10px 18px; font:inherit; font-weight:650; cursor:pointer; transition:filter .15s, transform .1s; }
   button:hover { filter:brightness(1.08); } button:active { transform:scale(.97); }
-  .ok { background:var(--ok); color:#fff; } .no { background:var(--no); color:#fff; } .ghost { background:var(--surface-2); color:var(--text); border:1px solid var(--border-2); }
+  .ok { background:var(--ok); color:#fff; } .warnbtn { background:#e0782c; color:#fff; }
+  #done-note { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:10px; padding:10px 14px; margin-bottom:14px; display:none; } .no { background:var(--no); color:#fff; } .ghost { background:var(--surface-2); color:var(--text); border:1px solid var(--border-2); }
   .contact { background:var(--contact); border-radius:9px; padding:8px 10px; font-size:13px; }
   table { width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); border-radius:12px; overflow:hidden; border:1px solid var(--border); }
   td, th { border-bottom:1px solid var(--border); padding:8px 10px; text-align:left; } th { color:var(--text-2); font-weight:550; }
@@ -43,8 +44,12 @@
 <main>
   <div class="note">Reports from villagers stay hidden until you approve them here. Check the place and numbers, fix them if needed, then approve.
     Approved reports appear on the map after the next update (double-click <b>Start End It</b> again).
+    <b>Approve and alert people nearby</b> also warns, straight away, everyone in private/subscribers.json who covers that place
+    (Telegram or SMS, if alerts are set up; otherwise the message is written to data/outbox). Use it only when you trust the report:
+    a false alarm teaches people to ignore real ones. Reports older than 48 hours and rescue reports never send an alert.
     The phone number or contact is only shown on this computer and is never put on the map.</div>
   <div id="err"></div>
+  <div id="done-note"></div>
   <div id="pending"></div>
   <h2>Already decided</h2>
   <table><thead><tr><th>Received</th><th>Type</th><th>Place</th><th>Killed</th><th>Kidnapped</th><th>Decision</th></tr></thead><tbody id="done"></tbody></table>
@@ -84,7 +89,8 @@ function card(r) {
     </div>
     <label>What happened</label><textarea data-k="text">${esc(r.text)}</textarea>
     ${r.contact ? `<p class="contact">Contact to call back (private): ${esc(r.contact)}</p>` : ''}
-    <div class="row"><button class="ok" data-act="approve">✓ Approve, put on the map</button><button class="no" data-act="reject">✕ Reject</button></div>
+    <div class="row"><button class="warnbtn" data-act="approve" data-alert="1">⚠️ Approve and alert people nearby</button>
+      <button class="ok" data-act="approve">✓ Approve, map only</button><button class="no" data-act="reject">✕ Reject</button></div>
   </div>`;
 }
 
@@ -93,10 +99,17 @@ document.addEventListener('click', async e => {
   if (!b) return;
   const c = b.closest('.card'), edits = {};
   c.querySelectorAll('[data-k]').forEach(el => edits[el.dataset.k] = el.value);
+  if (b.dataset.alert) {
+    if (!confirm('Send an alert about this report to the people signed up for that area?')) return;
+    edits.alert = true;
+  }
   b.disabled = true;
   const r = await fetch(`/api/reports/${encodeURIComponent(c.dataset.id)}/${b.dataset.act}`,
     { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify(edits) }).catch(() => null);
   if (!r || !r.ok) { b.disabled = false; document.getElementById('err').textContent = 'That did not work. Is End It still running?'; return; }
+  const out = await r.json().catch(() => ({})), n = document.getElementById('done-note');
+  n.textContent = (b.dataset.act === 'approve' ? 'Approved.' : 'Rejected.') + (out.alert ? ' ' + out.alert : '');
+  n.style.display = 'block';
   load();
 });
 document.getElementById('reload').onclick = load;

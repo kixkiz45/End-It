@@ -55,6 +55,7 @@ FALLEN_ONE_RE = re.compile(r"\b(?:a|one|the)\s+(?:[\w-]+\s+){0,2}?" + FORCE + r"
                            r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s+(?:[\w-]+\s+){0,3}?(?:was\s+|has\s+been\s+)?(?:killed|shot\s+dead|murdered|died)", re.I)
 NOT_FALLEN_RE = re.compile(r"(?:soldiers?|troops|police|army|military)\s+(?:\w+\s+){0,4}(?:killed|shot|kill|opened\s+fire)\s+(?:\w+\s+){0,3}"
                            r"(?:protesters|civilians|bandits|terrorists|kidnappers|insurgents|women|children)|neutrali[sz]|fighter\s+jet|air\s*strike|bombed\s+an?\s+idp", re.I)
+DISEASE_RE = re.compile(r"\b(?:ebola|cholera|lassa|outbreak|epidemic|pandemic)\b", re.I)
 NAMED_RE = re.compile(r"\b(DPO|DSP|ASP|Inspector|Sergeant|Sgt\.?|Corporal|Cpl\.?|Lt\.?|Lieutenant(?:\s+Colonel)?|Capt\.?|Captain|Major|Maj\.?|Col\.?|Colonel|Brig(?:adier)?\.?(?:\s+General)?)\s+"
                       r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3})")
 UNIT = [("Army", r"soldier|troops|army|military|servicem|lieutenant|\blt\.?\s|captain|\bcapt\b|major|colonel|brigadier|sergeant|corporal"), ("Police", r"police|mopol|dpo|dsp|\basp\b|inspector"),
@@ -81,6 +82,8 @@ def success_kind(text):
 
 def fallen(text):
     """(number fallen or None, unit, publicly named ranks) if the report is about defenders killed."""
+    if DISEASE_RE.search(text):   # news digests about outbreaks, not attacks
+        return None
     if NOT_FALLEN_RE.search(text) and not re.search(r"(?:soldiers?|police\w*|vigilantes?)\s+(?:were\s+|have\s+been\s+)?(?:killed|martyred)", text, re.I):
         return None
     n = first_num(FALLEN_RE, text)

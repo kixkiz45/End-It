@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "pipeline"))
 import community  # noqa: E402
+from alerts import alerts  # noqa: E402
 import time  # noqa: E402
 from collections import defaultdict, deque  # noqa: E402
 from endit import providers  # noqa: E402
@@ -93,7 +94,13 @@ class Handler(SimpleHTTPRequestHandler):
                 except ValueError:
                     edits = {}
                 ok, msg = community.decide(parts[2], parts[3] == "approve", edits)
-                return self._json({"ok": ok, "status": msg}, 200 if ok else 404)
+                note = None
+                if ok and parts[3] == "approve" and edits.get("alert"):   # the reviewer chose "approve and alert"
+                    try:
+                        note = alerts.alert_community_report(community.get(parts[2]), send=True)
+                    except Exception as e:
+                        note = f"Approved, but the alert failed: {e}"
+                return self._json({"ok": ok, "status": msg, "alert": note}, 200 if ok else 404)
             q = RECENT[self.client_address[0]]
             now = time.time()
             while q and now - q[0] > 3600:

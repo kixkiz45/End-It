@@ -1,0 +1,7125 @@
+{
+"generated_from_data_up_to": "2026-12-10T00:36:45",
+"summary": {
+"data_up_to": "2026-12-10T00:36",
+"last_30_days": {
+"stories": 34,
+"rescue_reports": 18,
+"people_rescued_stated": 31,
+"arrest_reports": 10,
+"attacks_foiled": 2,
+"attackers_stopped": 4
+},
+"all_time": {
+"stories": 157,
+"people_rescued_stated": 596
+},
+"still_missing": {
+"cases": 106,
+"people_stated": 482,
+"cases_unknown_count": 89
+},
+"fallen": {
+"reports": 15,
+"fallen_stated": 368,
+"by_unit": {
+"Army": 336,
+"Community guards": 16,
+"Security forces": 16
+}
+},
+"kidnappings_matched_to_rescue": 12,
+"note": "Still missing means no report of release was found in our sources. Many victims are freed (often after ransom) without it being reported, so some of these people may already be home."
+},
+"items": [
+{
+"id": "E00834",
+"kind": "news",
+"date": "2026-12-09T23:59",
+"title": "Kogi Attacks: 38 Students Missing, Yagba-West LG Shuts Down Schools, Police Keeps Mum",
+"text": "The Kogi State Commissioner for Education, Hon. Wemi Jones, has said schools in the area affected by Tuesday’s attack on Ogga/Ogbom Grammar School have been asked to close down for now, as security agencies intensify efforts to rescue abducted students. Speaking exclusively to LEADERSHIP, Jones said he was aware of serious deployment in the area [...]",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Yagba West",
+"village": "",
+"lat": 8.3158,
+"lon": 5.539,
+"verification": "single report",
+"sources": [
+{
+"name": "Leadership",
+"url": "https://leadership.ng/kogi-attacks-38-students-missing-yagba-west-lg-shuts-down-schools-police-keeps-mum/"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00832",
+"kind": "news",
+"date": "2026-12-09T23:42:36",
+"title": "2027: Six Injured As Suspected Thugs Attack Bauchi PDP Gov’ship Candidate’s Convoy, Police Give Different Account",
+"text": "The campaign entourage of the Bauchi State governorship candidate of the Peoples Democratic Party (PDP), Malam Usman Adamu Ahmed Suphi, has reportedly come under attack by suspected political thugs in Kafin Madaki, headquarters of Ganjuwa Local Government Area of the state. The incident reportedly left six members of the campaign team injured, while several vehicles [...]",
+"country": "NGA",
+"state": "Bauchi",
+"lga": "Ganjuwa",
+"village": "",
+"lat": 10.7432,
+"lon": 10.0077,
+"verification": "single report",
+"sources": [
+{
+"name": "Leadership",
+"url": "https://leadership.ng/2027-six-injured-as-suspected-thugs-attack-bauchi-pdp-govship-candidates-convoy-police-give-different-account/"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00831",
+"kind": "rescued",
+"date": "2026-12-09T23:41",
+"title": "Troops Dismantle Terrorists’ Camps, Rescue Victims In Kaduna, Zamfara, Kebbi",
+"text": "Troops of the Joint Task Force (North West), Operation FANSAN YAMMA, have recorded further successes in ongoing counter-terrorism operations across the Joint Operational Area, dismantling several terrorists’ camps, rescuing kidnapped victims and recovering arms and rustled livestock in Kaduna, Zamfara and Kebbi States. A statement on Wednesday night signed by Captain Tamuno Sinivie, Acting Media [...]",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Leadership",
+"url": "https://leadership.ng/troops-dismantle-terrorists-camps-rescue-victims-in-kaduna-zamfara-kebbi/"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": "https://leadership.ng/wp-content/uploads/2026/12/IMG-20261209-WA0338.jpg",
+"image_credit": "Leadership"
+},
+{
+"id": "E00830",
+"kind": "news",
+"date": "2026-12-09T23:16",
+"title": "Kogi abduction: Police, Army, DSS intensify hunt for 25 missing students",
+"text": "Following the attack, personnel of the Nigeria Police Force, Department of State Services (DSS), Nigerian Army, Nigerian Navy and other auxiliary security agencies were mobilised to the affected communities to commence coordinated search-and-rescue operations",
+"country": "NGA",
+"state": "Kogi",
+"lga": "",
+"village": "",
+"lat": 7.75,
+"lon": 6.7,
+"verification": "single report",
+"sources": [
+{
+"name": "PM News",
+"url": "https://pmnewsnigeria.com/2026/12/10/kogi-abduction-police-army-dss-intensify-hunt-for-25-missing-students/"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00828",
+"kind": "news",
+"date": "2026-12-09T22:38:25",
+"title": "Zamfara Farmers Raise Alarm Over Bandit Attacks, Demand Permanent Security Posts",
+"text": "LEADERSHIP Newspapers",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "LEADERSHIP Newspapers",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPend6dm9lRjVUMVhhV0g4NWhEXzY0LWZPd0Yxc1lqRkRNQXRhWXVfUTdlakRjUDRVRTdtMFpWa0pOcnZEWWR4MDVFZjNjeUVOYWtMcEZwVnBNcDQwdmlSRENrdGJMaXlReW5KdV9xSTRKRjRQSWxGZWdOZUdPbnpYQWZMRlF1SDRyQVVDbkdGYl9oS21aaW1IUUNuT2lESmp5U0ZMRw?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00824",
+"kind": "news",
+"date": "2026-12-09T21:05:43",
+"title": "Two Killed As Mob Attacks Police Operatives, Burns District Head’s Palace In Kaduna",
+"text": "The Kaduna State Police Command said its operatives exercised professionalism and restraint despite the provocation to prevent further escalation and additional loss of lives. The post Two Killed As Mob Attacks Police Operatives, Burns District Head’s Palace In Kaduna appeared first on Channels Television",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "corroborated",
+"sources": [
+{
+"name": "News (via Google News)",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPdGlQb0cxSXp5N0p1SGE3M18wc09UbGxNbVVUZ0psSWZubHBaNDdlNlZScHN6Rzl1UDljYzVyeTRGdElVc1poaGtZN2lXWFg0LWtBRnpacC01ZFZabjJ4SUpiZDdPaDExZWUtVE5JaTRfVjJUMUtiQUZZbEF4WTVmSktHT1FGNVBxRUVhRTBUcw?oc=5"
+},
+{
+"name": "PM News",
+"url": "https://pmnewsnigeria.com/2026/12/09/two-die-as-mob-attacks-police-razes-district-heads-palace-in-kaduna/"
+},
+{
+"name": "Channels TV",
+"url": "https://www.channelstv.com/2026/12/09/two-killed-as-mob-attacks-police-operatives-burns-district-heads-palace-in-kaduna/"
+}
+],
+"attack_type": "killing",
+"count_killed": 2,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00823",
+"kind": "rescued",
+"date": "2026-12-09T21:04",
+"title": "Troops rescue four kidnap victims, recover motorcycle in Kogi",
+"text": "Troops of Sector 3, Operation Whirl Stroke, OPWS, have rescued four kidnapped victims during a fighting patrol in Kabba-Bunu Local Government Area of Kogi State. Security analyst, Zagazola Makama, in a post on X, quoted security sources as saying that the troops conducted the operation at about 8:30 p.m. on December 7, 2026, targeting suspected [...] Troops rescue four kidnap victims, recover motorcycle in Kogi",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Kabba-Bunu",
+"village": "",
+"lat": 8.1015,
+"lon": 6.2252,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Post",
+"url": "https://dailypost.ng/2026/12/09/troops-rescue-four-kidnap-victims-recover-motorcycle-in-kogi/"
+}
+],
+"attack_type": "kidnapping",
+"count": 4,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": "https://dailypost.ng/wp-content/uploads/2020/03/troops.jpg",
+"image_credit": "Daily Post"
+},
+{
+"id": "E00821",
+"kind": "rescued",
+"date": "2026-12-09T21:01",
+"title": "Troops rescue three kidnap victims in Kogi, criminals flee",
+"text": "Troops of Sector 3, Operation Whirl Stroke, OPWS, have rescued three kidnapped victims in Afaji and Ajagada communities of Dekina Local Government Area of Kogi State. Security analyst, Zagazola Makama, in a post on X, quoted security sources as saying that the troops, operating from Anyigba, responded to intelligence reports about kidnapping activities in the [...] Troops rescue three kidnap victims in Kogi,…",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Dekina",
+"village": "",
+"lat": 7.5625,
+"lon": 7.1808,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Post",
+"url": "https://dailypost.ng/2026/12/09/troops-rescue-three-kidnap-victims-in-kogi-criminals-flee/"
+}
+],
+"attack_type": "kidnapping",
+"count": 3,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": "https://dailypost.ng/wp-content/uploads/2025/12/Troops.jpeg",
+"image_credit": "Daily Post"
+},
+{
+"id": "E00819",
+"kind": "rescued",
+"date": "2026-12-09T20:41",
+"title": "Troops foil kidnap attempt, rescue victim in Benue",
+"text": "Troops of Operation Whirl Stroke , OPWS, have thwarted an attempted abduction and secured the release of a victim along the Anyiase-Jato-Ak road in Kwande Local Government Area of Benue State. The operation was carried out by troops of Sector 1, stationed at Anyiase, following reports of suspected kidnappers operating along the route. Security sources [...] Troops foil kidnap attempt, rescue victim in Benue",
+"country": "NGA",
+"state": "Benue",
+"lga": "Kwande",
+"village": "",
+"lat": 6.8074,
+"lon": 9.4453,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Post",
+"url": "https://dailypost.ng/2026/12/09/troops-foil-kidnap-attempt-rescue-victim-in-benue/"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": "https://dailypost.ng/wp-content/uploads/2026/03/troops.jpeg",
+"image_credit": "Daily Post"
+},
+{
+"id": "E00818",
+"kind": "news",
+"date": "2026-12-09T19:52:58",
+"title": "Plateau Attacks: Displaced Fulani families sleep on bare floors, allege neglect by Gov",
+"text": "Mutfwang, FG. By Muhammad Tanko Shittu — Fulani herders in Kafi Habu, Kwet, Rakok and other communities in Barkin Ladi Local Government Area of Plateau State have accused the Federal and Plateau State governments of neglecting them following recent attacks that claimed lives and destroyed property worth millions of naira. The residents said government officials who [...] The post Plateau Attacks: Displaced Fulani…",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Barkin Ladi",
+"village": "",
+"lat": 9.53,
+"lon": 8.908,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Nigerian",
+"url": "https://dailynigerian.com/plateau-attacks-displaced/?utm_source=rss&utm_medium=rss&utm_campaign=plateau-attacks-displaced"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": "https://i1.wp.com/dailynigerian.com/wp-content/uploads/2026/12/1002154521.jpg?quality=80&ssl=1",
+"image_credit": "Daily Nigerian"
+},
+{
+"id": "E00816",
+"kind": "missing",
+"date": "2026-12-09T17:40",
+"title": "Boko Haram kills 14 in Adamawa",
+"text": "",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "Hong",
+"village": "Mbalwaha",
+"lat": 10.3072,
+"lon": 12.9285,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Trust",
+"url": "https://dailytrust.com/boko-haram-kills-14-in-adamawa/"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 0,
+"group": "boko_haram_iswap",
+"sensitive": false
+},
+{
+"id": "E00810",
+"kind": "news",
+"date": "2026-12-09T13:39:33",
+"title": "This is the Speaker of Adamawa state, he is from HONG LGA BORN IN HONG TOWN,",
+"text": "He visited the village that was attacked yesterday by Boko haram 💔💔",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "Hong",
+"village": "",
+"lat": 10.3072,
+"lon": 12.9285,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00807",
+"kind": "news",
+"date": "2026-12-09T11:47:53",
+"title": "Mutfwang Announces Rebuilding Plan for Plateau Communities, Promises Displaced Residents Christmas Return",
+"text": "[Premium Times] Plateau State Governor Caleb Mutfwang announced plans to rebuild communities recently attacked in Gashish District of Barkin-Ladi Local Government Area",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Barkin Ladi",
+"village": "",
+"lat": 9.53,
+"lon": 8.908,
+"verification": "single report",
+"sources": [
+{
+"name": "AllAfrica",
+"url": "https://allafrica.com/stories/202612090370.html"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": "https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png",
+"image_credit": "AllAfrica"
+},
+{
+"id": "E00806",
+"kind": "news",
+"date": "2026-12-09T11:22:43",
+"title": "Plateau Attacks - Army Chief Visits Affected Communities, Assures Residents",
+"text": "[Premium Times] Mr Shaibu says the Nigerian Army remains committed to protecting lives, preventing further attacks and creating conditions for the safe return of displaced residents",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "AllAfrica",
+"url": "https://allafrica.com/stories/202612090320.html"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": "https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png",
+"image_credit": "AllAfrica"
+},
+{
+"id": "E00805",
+"kind": "news",
+"date": "2026-12-09T10:02:07",
+"title": "Troops Kill Notorious Terrorist in Niger -",
+"text": "[Premium Times] Troops of the Nigerian Army have killed a notorious terrorist leader, Abba Salma, during an operation in Borgu Local Government Area of Niger State",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "single report",
+"sources": [
+{
+"name": "AllAfrica",
+"url": "https://allafrica.com/stories/202612090240.html"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": "https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png",
+"image_credit": "AllAfrica"
+},
+{
+"id": "E00804",
+"kind": "news",
+"date": "2026-12-09T08:28:54",
+"title": "Plateau - 106 Dead, Over 10,000 Displaced - Nigeria Must Remain On CPC",
+"text": "Lawmaker. [Vanguard] JOS --Last weekend's coordinated attacks on communities in Bakin Ladi Local Government Area of Plateau has left no fewer than 10,000 residents displaced, with the death toll hitting 106 yesterday, following recovery of eight additional corpses",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "AllAfrica",
+"url": "https://allafrica.com/stories/202612090206.html"
+}
+],
+"attack_type": "killing",
+"count_killed": 106,
+"count_kidnapped": null,
+"sensitive": true,
+"image": "https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png",
+"image_credit": "AllAfrica"
+},
+{
+"id": "E00801",
+"kind": "news",
+"date": "2026-12-09T03:45:04",
+"title": "Residents of gurmana village are crossing the river to escape a bandits push into gurmana town, Shiroro axis…",
+"text": "f Niger state",
+"country": "NGA",
+"state": "Niger",
+"lga": "Shiroro",
+"village": "",
+"lat": 9.85,
+"lon": 6.95,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "displacement",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00800",
+"kind": "news",
+"date": "2026-12-09T01:48:11",
+"title": "Gunmen abandon 100 cows after police chase in Bauchi",
+"text": "Punch Newspapers",
+"country": "NGA",
+"state": "Bauchi",
+"lga": "",
+"village": "",
+"lat": 10.5,
+"lon": 9.9,
+"verification": "single report",
+"sources": [
+{
+"name": "Punch Newspapers",
+"url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTEZjYXlCbFUtdThKdzJCZHRFYUt6QTFtanJzUnByczhCNG9KWlJ3d05wZFE2ZVJFcXhOQ09oT0JMOXo1UTVteFMwR1Q0UVhvSVZZNFNESlVQQkwzTFZxdW5GRG14Wk1VcmtuaXY3a1FkV256SmFQMlRwN3dla011RTVUOGpLbGpKaFhBbVZDa3ZvMHlIcHEzNW5wUGxMaE41MnloTkhhZG0wTlhObzdJd2hWZHh1UmlCTjBN?oc=5"
+}
+],
+"attack_type": "gunfire",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00799",
+"kind": "news",
+"date": "2026-12-09T00:30:05",
+"title": "DW News. . Nigerian President Bola Tinubu has ordered an investigation into the killings of at least 80…",
+"text": "after gunmen attacked villages in Plateau state in central Nigeria in early December. The violence is the latest in a long-running conflict over land and resources. #dwnews - Facebook. DW News. . Nigerian President Bola Tinubu has ordered an investigation into the killings of at least 80 people after gunmen attacked villages in Plateau state in central Nigeria in early December. The violence is the latest in a…",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "News (via Google News)",
+"url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQMzR0S2h5NldLUkNrTDEtcThXbmRsSnA4WkNZQlNBMG5jUnJSR1pKU0haX0RMa0ZLN29sMmpuN25ZSkw1X2h1TnpwUEh6OTdqQmRXbXlKcnY5c2gxTjV3R1dEa3IxZDgxQlZIWHphRXpnUXZjSG5WVWxiaXRrUVNzTG5ucWRaaHFDX285Si0yeUctMzNOSEVnQnctV1E4bHRXZk1WSEM4OTlGQlhvWTZMMFE1LXRuVGtjWnJtUEVyLUVXNDdES1hRQnNrVGo3dTVvc3JYUklfNy1sYnFnZmZOTVhn?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00797",
+"kind": "success",
+"date": "2026-12-08T22:34",
+"title": "Troops neutralise notorious terrorist commander Abba Salma in Niger",
+"text": "ZAgazola",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "ZAgazola",
+"url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbDJlTjVKemFlOExVdDBpamNiZWlfLVA2NWprN2tfclZxRFBGNUpINk1IWWUxS21LdU1uYV9mcTJHUjJSRmdlNjBWTDRBaTJiRTNoWWVsV1gwVkd6YVZtRl9IS1JDZXR3VWRXUTBQSEZQVkkyUXNKZm5UU1BTd0dhWk12V2dkZlR0TEhsSHJCcDlJTXVSX1h3eDdBeEZjblJjVkNERHNxMk51RGdnVUZheWR3?oc=5"
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00795",
+"kind": "rescued",
+"date": "2026-12-08T19:13",
+"title": "Sokoto: Police Rescue 9 Kidnapped Victims, Arrest Suspected Bandit In Wurno",
+"text": "LEADERSHIP Newspapers",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Wurno",
+"village": "",
+"lat": 13.2429,
+"lon": 5.5351,
+"verification": "repeated",
+"sources": [
+{
+"name": "LEADERSHIP Newspapers",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVW9xWWc5UUtydWxqVGtULWV2bmZCWm1hTFM3RVZ0OEtBZ2RvUHd4WmpybGdGTlVyQjY3eTNTZWtOYmpMVkFyUVFqZmxhb2NQNFhHUkFyTXIxNk5idGgycXp0TFZSRzdkWGR4N3IydFBNZGdOaHd2VzM4NkRtOGkzTERha1lxVUxVa3YwcGZPZkI?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00793",
+"kind": "news",
+"date": "2026-12-08T16:47:30",
+"title": "Olawepo-Hashim Demands Maisango’s Release, Seeks AU, UN Action Over Killings In Kebbi, Plateau",
+"text": "Gbenga Olawepo-Hashim says recurring attacks in Kebbi, Plateau have displaced thousands, destroyed homes and left communities in urgent need of protection",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "",
+"village": "",
+"lat": 11.5,
+"lon": 4.2,
+"verification": "single report",
+"sources": [
+{
+"name": "Arise",
+"url": "https://www.arise.tv/olawepo-hashim-demands-maisangos-release-seeks-au-un-action-over-killings-in-kebbi-plateau/"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": "https://global.ariseplay.com/amg/www.arise.tv/uploads/2026/04/Gbenga-Olawepo-Hashim-2.jpg",
+"image_credit": "Arise"
+},
+{
+"id": "E00791",
+"kind": "news",
+"date": "2026-12-08T15:17:54",
+"title": "NDC Calls On Tinubu To Visit Plateau Communities Following Deadly Attacks",
+"text": "NDC calls on President Tinubu to visit Plateau communities following deadly attacks that killed residents and left several others missing",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Arise",
+"url": "https://www.arise.tv/ndc-calls-on-tinubu-to-visit-plateau-communities-following-deadly-attacks/"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": "https://global.ariseplay.com/amg/www.arise.tv/uploads/2026/04/constance-ikokwu.jpg",
+"image_credit": "Arise"
+},
+{
+"id": "E00790",
+"kind": "success",
+"date": "2026-12-08T14:20",
+"title": "Joint security operatives have arrested one of the bandits involved in yesterday's deadly attack on…",
+"text": "o community in Wurno LGA of Sokoto State, which claimed the lives of several residents.",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Wurno",
+"village": "Gidan-Bango",
+"lat": 13.2429,
+"lon": 5.5351,
+"verification": "corroborated",
+"sources": [
+{
+"name": "News (via Google News)",
+"url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PdTBQbFdFZnk0VW5SZkQ2YktVSTlJQnJCUW42b3g2Z0laUjBhQXpuNHZwNG5kc0RaeGU4ZzdtQTVkRGRvRGViV1dXajJsb0ZrZWxCcjNZNEVJY1NRVEhZTGpiay01YVZmbzZGMk05TUV2bm9KS0E?oc=5"
+},
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 1,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00789",
+"kind": "news",
+"date": "2026-12-08T13:12:50",
+"title": "Plateau attacks leave scores dead as Nigerian governor blames 'invasion'",
+"text": "Plateau State, notorious for bloody sectarian clashes over land and natural resources, has once again been plunged into chaos after a series of attacks on several villages left scores of people dead and thousands displaced",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "RFI",
+"url": "https://www.rfi.fr/en/africa/20261208-plateau-attacks-leave-scores-dead-as-nigerian-governor-blames-invasion"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": "https://s.rfi.fr/media/display/9e4eb130-c3d5-11f0-9acc-005056a90284/w:1280/p:16x9/000-9AR6PC.jpg",
+"image_credit": "RFI"
+},
+{
+"id": "E00788",
+"kind": "news",
+"date": "2026-12-08T12:22:49",
+"title": "Operation Hadin Kai Airstrike Kills Over 40 ISWAP Fighters In Borno",
+"text": "The Trumpet Newspaper",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "The Trumpet Newspaper",
+"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObGFiMk43eDdjcE5nVTJuWGhHMWs2NG9fSDhFS0lFZ0N4R3RSaXZzd3R3SWFLUGgtbTVDQnJVZWN5QkRWR3RpUjNqTkpsNFNRZ0NJT25GaWJKMm9LbEppZXN5VGZCZWJyQ05CTFhDWlRkMTFpRW0wcWoxN2VhN3M0R1F6M0V3NjZTYUt3OHB1SXNyZkFq?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00787",
+"kind": "missing",
+"date": "2026-12-08T12:07",
+"title": "BREAKING: Three Sentenced To Death Over Abduction Of 20 NYSC-bound Travellers In Imo",
+"text": "",
+"country": "NGA",
+"state": "Imo",
+"lga": "",
+"village": "",
+"lat": 5.5,
+"lon": 7.05,
+"verification": "single report",
+"sources": [
+{
+"name": "TVC News",
+"url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQW9faV9UZXpudEFNYjJEcjhzNExxbGg2c1ZDN1JYRnFaN0lHeTJBRTNnaVlhQW1CbHNFMHZMWjN1aG5xblhmSTdFYUlMTDZTeHItaXpaMmg3b2VlSVM2aC1idHRuQnRGSzRjMk1KeE5IWEdTQ21ZUE5OYWlJZmJnNDcwTk5xZVRDZThncV9UUGUtdExvSHVFZjhRdzlTQUdHVm1SMzIzN3VfYTQ?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 1,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00786",
+"kind": "rescued",
+"date": "2026-12-08T11:13",
+"title": "A joint operation involving police personnel led by DSP Jafar Bature, the OC AKU, Sokoto Command, Wurno…",
+"text": "on, Community Protection Group (CPG) and local vigilantes has resulted in the rescue of people abducted during a bandit attack on Gidan Bango community last night.",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Wurno",
+"village": "Gidan Bango",
+"lat": 13.2429,
+"lon": 5.5351,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00784",
+"kind": "success",
+"date": "2026-12-08T10:11",
+"title": "Troops Repel second ISWAP Attack on Wulgo FOB, Kill Several Terrorists in Borno",
+"text": "ZAgazola",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "repeated",
+"sources": [
+{
+"name": "ZAgazola",
+"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGdFFNQnpVSjdOVG1GZ3ZpMDhpYmhCTmo2UEduT041QzhFU0xacGQxa1NIb014bjJaOWxDVkkzNFhYZW9WdmI0OFFpODRURWd4N1Y3N1puMmMtb1lZTGhjREJybDdJR1B4QlRKc01nYktlZkotZjg1dTRLZ3RYekU?oc=5"
+}
+],
+"attack_type": "bombing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00782",
+"kind": "news",
+"date": "2026-12-08T09:41:07",
+"title": "Kogi school attack: Police confirm abduction of 19 students, teacher killed",
+"text": "‎The Kogi State Police Command has confirmed the abduction of 19 students of Agunbelewo Secondary School, Ogga, in Yagba West Local Government Area of the state, following an attack by armed men that left a teacher dead. The post Kogi school attack: Police confirm abduction of 19 students, teacher killed appeared first on Vanguard News",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Yagba West",
+"village": "",
+"lat": 8.3158,
+"lon": 5.539,
+"verification": "corroborated",
+"sources": [
+{
+"name": "News (via Google News)",
+"url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOdWJUNW1hLS1KcEd1dHZZd3dxeC1iOUdaVWxfdnR2YkwyY2pvWVNqZDRKV2xNRmtkejJCLWxsRUttaGx3cnJDTFdoQ3M3djN3ZEJlS3U0NW42S3RnM21idHhaUUtXR3BlU3hXRWpRTzhwZ3otUUg3cWRvaGlzcTVmOHdPUk1kbHR1QncxeGZQUjdQNUNJVkpGTnlUZmdOR2xTYUpTQ0kwTndGLVFYOE9kM0xyRnhHZkJScWttbnFad0xsLTJYOHJuWU9oQ19xYWtUSTR6b3JDVkp3R1N5czRvSkdZeE40T3JQNjdwVXp2clRwWE1adElkOQ?oc=5"
+},
+{
+"name": "news.goo",
+"url": "https://news.goo"
+},
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 1,
+"count_kidnapped": 25,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00780",
+"kind": "news",
+"date": "2026-12-08T07:03:49",
+"title": "Burkina Faso: les principales attaques jihadistes depuis 2015",
+"text": "DW.com",
+"country": "BFA",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 12.24,
+"lon": -1.56,
+"verification": "single report",
+"sources": [
+{
+"name": "DW.com",
+"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWFpUNFplQkt6ZGVqZ0M0UGhOTHVpaklTRGR0ZU1UcUtMd2tkUTNFSjlxdjFWcjBpV0UyR0JTZmlLUkZTSmpxcXpRWjc5X0ppUE94dW16Y2tTNWs5bEh2bkZxUnBkZV9KdVVQTUFVNlJYYnF2SUt5cE1RZlRSa1VHZl9tOGtxOUtpcXRycUxPWnpJX1hCSWlrTQ?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00779",
+"kind": "news",
+"date": "2026-12-08T04:02:52",
+"title": "Dey attacked Kaduna again…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00775",
+"kind": "rescued",
+"date": "2026-12-07T15:40",
+"title": "Women and children kidnapped from Tidibale village in Nigeria's Sokoto state have been…",
+"text": "",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "",
+"village": "Tidibale",
+"lat": 13.05,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00773",
+"kind": "news",
+"date": "2026-12-07T12:33:00",
+"title": "Nigeria's Tinubu orders probe after gunmen killed at least 80",
+"text": "Modern Ghana",
+"country": "GHA",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 7.95,
+"lon": -1.02,
+"verification": "single report",
+"sources": [
+{
+"name": "Modern Ghana",
+"url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZTQzQlJJaTViMXM4ZFpPRTZzWEFqU1RibEx3bk5XbU93eGFjZENWLUdLaHJZUG15RV9kZ1ZrZUlmQmtfLXRac2xYOFNBaEFLRXdPQmtoY2EycEZmTG5rZG9WQzJYQ2hMYUNfcU5kdW5RRnJXNFZiRTcxc3lXQTBYZ21qLUI2d2pkcDFHcXFBMC1EU1pqV1RwSzRB0gGYAUFVX3lxTE13Yzk2X0FkbXotZ3M3THd0SnBhVWwzYmtZWGV3TWw5bjFGd3Y5Q25KUDIxSHVseXhUZnA3WlVuOEFlbVc0WUxiRGdSeVk1bEF1OE9qcFMxYVZ6NGVTT0VWcFdDQTc5aE5kcFZSNlBhelQybVBicnNsdllldkgtWnhpSW5EWlpPTFpPUTF2YXJnLU5SanFEUEFp?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": 80,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00770",
+"kind": "news",
+"date": "2026-12-07T08:59:06",
+"title": "Adamawa ADC Guber Candidate Condemns Fresh Attack On Hoba Communities",
+"text": "New Telegraph",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "",
+"village": "",
+"lat": 9.33,
+"lon": 12.4,
+"verification": "single report",
+"sources": [
+{
+"name": "New Telegraph",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPb2ViSHl2N0VaLUJCX25QVXZXRlNfc3NaZlkxUnJiLTItRVlKalF0SzF6a0hNVDVHcV80UGlmNjdhNzdZc3VxMWY4cmEyOVNORXk0SW9DV3lQMW42MWdvM3lGOUZYSEpPQy1HTlBwSzRZUVhmenh4VXRERkJMbnVyZFkxS3U1ZG5CMV9ldnFmajJ5MG5kVlhaOUd6ZlRJdw?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00769",
+"kind": "missing",
+"date": "2026-12-07T08:45",
+"title": "Dans l’Extreme-Nord du Cameroun, l’ONU dresse un etat des lieux des enlevements, deces, et deplaces internes",
+"text": "",
+"country": "CMR",
+"state": "Far North",
+"lga": "",
+"village": "",
+"lat": 10.8,
+"lon": 14.2,
+"verification": "repeated",
+"sources": [
+{
+"name": "RFI",
+"url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZEJRVEpxUDg0d2J2T0tEZ1JwdWVJeUxSS3RIU3VlSkg5d3lrOTdpcXN1eU9mTEFnLUhlNVE0YnVaR2d0U0o4QmVtQzB2N0xOVWZNTEFpUEZ6QnMxUGNJVmZLOHNNcVNlRC1xTExrblFJaksxMmpSRlJSd2JWSlplaWdmaXpGMldSLUl0dG5XSEtLUjRzQXRLNHI4cDNTOHlRXzBmTWpIMk15aGJKOS1td2g1emZXTXNHa2VsSlR3OFUwc2VueDF6STFnX2x2RWZLUkV5X0sxOGM1azlFSjl0bW9VUXRHMlh2S2VSUzFDMGFOaEJoUVRsbm9JQV9kQm9NWXRTdGp6ZF9CeFk?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 2,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00767",
+"kind": "rescued",
+"date": "2026-12-07T03:08",
+"title": "Troops Rescue Injured Man Attacked by Terrorists During N1.4m Ransom Payment in…",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "",
+"village": "",
+"lat": 12.4,
+"lon": 7.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00765",
+"kind": "news",
+"date": "2026-12-06T18:10:35",
+"title": "Five remain in captivity as bandits attack Kaduna community",
+"text": "Daily Post Nigeria",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "Kaduna",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Post Nigeria",
+"url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdXBkX1FpQkNyX0tIblFwdFhRX3Vhcnl1QnVDVmtHSml1eTRFQU02QU5oWXJZY0h6UjZRQXB2Ry1EaElHMmFVY3Q1R3NXRTAtdVZXU204VDRSS19XVWZfLW9mcGptNGJWQjVwRWZLNmN4NVpxZzRHaHEyTWtuYk5Mb0FkbE1ZaC1wR0NSZHZyRVhDd1hUYnNj?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00764",
+"kind": "missing",
+"date": "2026-12-06T18:07",
+"title": "Funtua parents struggle as bandits demand ₦7m, Two motorcycles for abducted children #trusttvnews",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Funtua",
+"village": "",
+"lat": 11.456,
+"lon": 7.3043,
+"verification": "single report",
+"sources": [
+{
+"name": "Instagram",
+"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE12UVFKZThaWTczbFdXQkVUT2g3ZWtyZW5FS21aY3JnVldmRDdQdXo2NzRseWVZemV0LUN4Z2UzZm5IcGVIcEttZk9lQS1qa0d6Rl9FNFFB?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": 2,
+"days": 3,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00763",
+"kind": "rescued",
+"date": "2026-12-06T17:41",
+"title": "Adamawa Attack: Fintiri Orders Rescue Operation After Seven Killed, Six Abducted in Hong",
+"text": "The Trumpet Newspaper",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "Hong",
+"village": "Adamawa",
+"lat": 10.3072,
+"lon": 12.9285,
+"verification": "corroborated",
+"sources": [
+{
+"name": "The Trumpet Newspaper",
+"url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5qYlR1c1o5LTRNT1NxQ2JBU1ZkTjVBcHlUaUFsaUpmNl9JWHpvWkNtN3NtdFVIZXZhYVUteVRrN0lYbGdFMHYxLVdUQldhUm1uN0pyV1d0MnRBMlVrTy1uRDlQTjc?oc=5"
+},
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00762",
+"kind": "news",
+"date": "2026-12-06T15:59:36",
+"title": "This morning, bandits attacked farmers on the outskirts of Faru, Maradun LGA of Zamfara State, killing two…",
+"text": "mers while they were working on their farms.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Maradun",
+"village": "",
+"lat": 12.7361,
+"lon": 6.2685,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 2,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00759",
+"kind": "news",
+"date": "2026-12-06T07:47:04",
+"title": "These are Fulanis attacked this morning in Niger…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00758",
+"kind": "missing",
+"date": "2026-12-06T06:21",
+"title": "Bandits Storm Kaduna Community, Abduct Six People In Midnight Attack",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "repeated",
+"sources": [
+{
+"name": "Nigerian Voice",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX0U1WjA3TDVqU2h6d05NLXRFUkFDQmtBNVpFTXd0R3FBMjJ4OE5TTEptRThfbkNsZGF5aFVUTWdMRS1DVU5SQzBJYW51NnpDcUVZcVo1RlVFWExYVjZuYU1YTF9vTHZxQzZUTlFWQTRJTDlDRG1ad3NJcThCM2xrRGZUN29ONUE?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 3,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00756",
+"kind": "news",
+"date": "2026-12-05T17:56:00",
+"title": "Bloodshed in Ebonyi as gunmen assassinate APGA chieftain",
+"text": "Daily Post Nigeria",
+"country": "NGA",
+"state": "Ebonyi",
+"lga": "",
+"village": "",
+"lat": 6.25,
+"lon": 8.05,
+"verification": "repeated",
+"sources": [
+{
+"name": "Daily Post Nigeria",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUk1tSWxFTHRqOG9EbjhoMndsOXpOYldDM1J6M052cVhPMHQ0UmZFSi1EVTBxSzBfTS1YT2VRSmZDdHVHRHBGWjg1MXI2SXJ6MXF3QTVTNGlncDlORFZvUUxZSEExb3RPcTlBa0dlYWJPaDFrLTljNGRFcXc3QlN4UE5n?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00755",
+"kind": "rescued",
+"date": "2026-12-05T17:13",
+"title": "Police rescue 18-year-old kidnap victim in Bauchi, intensify search for two others",
+"text": "Daily Post Nigeria",
+"country": "NGA",
+"state": "Bauchi",
+"lga": "",
+"village": "",
+"lat": 10.5,
+"lon": 9.9,
+"verification": "repeated",
+"sources": [
+{
+"name": "Daily Post Nigeria",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOLVUwM3VkTlZKMTJvRS1XMk5BVFRLV2JBLTBBTDJOR1ByM0VzMkFJV0hzS0pxZ2thNzVheG80aDNLc1FhazJUZGdaOWF4Q3RtakFITlRZWkRoMlZ0MjV2LUd1MW9ETGhMTnB2endmTnRDWW1uMGcyNUFnY3F3MlBkNXhrWkJxRnFNSnpTbXVTMA?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00753",
+"kind": "success",
+"date": "2026-12-05T15:27",
+"title": "Troops destroy terrorist camps, neutralise two in Zamfara",
+"text": "Daily Post Nigeria",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Post Nigeria",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcV8xblNyVWxHS0plYTYyTm1ZUVc0RGVXX1lpUUM2SWE4M3BoeU5YNzdfREY3VThTcGg3dmR5QUc3dmhjTWdGYVNRYVIyMnp3VmRfSU82dC04YjNKNHV3MGFGamY2Nng1dXV6d3E4RXdUdUw4b09pdWFhd0pfcGdzZDZGajM3UGdIY0JTOWpxR3ZNRUE?oc=5"
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00752",
+"kind": "success",
+"date": "2026-12-05T14:09",
+"title": "Police foil bandits’ attack on Sokoto community, kill suspect",
+"text": "Tribune Online",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "",
+"village": "Sokoto",
+"lat": 13.05,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Tribune Online",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWG9PMnEyZGhCMFZLZGNVeUpVeGhtN0R6MmdpeU03VEgyRHlVZkpxNUtrODBPX0NSME5MMXNlWkpCWmNTYUFOaTM5SEFsYzRQOG1zV2plSEloYkVwRHM5OEs5SDNZQWpfX1FOZWdtOE1jbzdOTVJoR3Z6MGpMdjlKaV9ndkdONUFlbnE3RnZCQjRqd9IBlwFBVV95cUxPaXlZWlluOFJ6NllfWVVtZnNacEJGdEVpX0FMVTdvRHBzRS05TEtQbFBYeGx0TEtoQ0ItanVlMFlnWlVPRnlHYzJRTDI5a1p3UHFsWWx0VlZUSU5QTkpoR1ZJZ1hTekRZTUw3WnNIbE9JM21RQXlaWUx5R0hEZjNZdFgzY3RRamRDcW1IS0xkVTJBMHl6b3pR?oc=5"
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00751",
+"kind": "success",
+"date": "2026-12-05T12:06",
+"title": "Troops Neutralise Terrorists, Recover Three AK-47 Rifles in Sokoto, Zamfara",
+"text": "PRNigeria News",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "",
+"village": "",
+"lat": 13.05,
+"lon": 5.3,
+"verification": "repeated",
+"sources": [
+{
+"name": "PRNigeria News",
+"url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5lRHhHUk9LcHpmZEpTeWM0RFRITTJkUDVZNE1zWU0tS2NNSWJ1eWM5THh3TnB6TGZpWG56dUJWbWdSYUNSb3Y5eUhLRmx0Ym1UX2dBWHNaS3N2MVNFWXhZcmFFckhtYjBhOWZXeWlBZE1nRlU?oc=5"
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00750",
+"kind": "news",
+"date": "2026-12-05T11:33:34",
+"title": "Barkin ladi are experiencing one of the most coordinated attacks in all its villages especially Gashish…",
+"text": "ct, all the indigenous villages were burned down😭😭😭😭",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Barkin Ladi",
+"village": "",
+"lat": 9.53,
+"lon": 8.908,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00748",
+"kind": "news",
+"date": "2026-12-05T07:55:32",
+"title": "Navy Lieutenant, Two Others Killed In Lake Chad Ambush",
+"text": "Arise News",
+"country": "TCD",
+"state": "Lake Chad",
+"lga": "",
+"village": "",
+"lat": 13.3,
+"lon": 14.1,
+"verification": "single report",
+"sources": [
+{
+"name": "Arise News",
+"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMkdOZThOMHFhS0VXeDJMQ0hNYmFGbGhNbk9aT0ZDZlZDU0lVODA5RXVEUUIwRHRtMHE4Y01LVGh4NEstMjlZZGFuSDJuZFA5YVBTYml0OFV4RHdJRXpiYTZHSHJydEp2VmozLWJ2LU5JRDExRjFObDVqdzN0OXdVVw?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": 2,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00747",
+"kind": "news",
+"date": "2026-12-05T06:40:12",
+"title": "Plateau Government Deploys Security Personnel to Gidin Akwati After Bandits’ Attack",
+"text": "The Trumpet Newspaper",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "The Trumpet Newspaper",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPd1V5eVJXbU9Qa2x4TlE5bzZ5R2F1aXQ1OEFFMEJjRW9GWWN0LUg3eEk5WkkxN054eTlqTk5lcVBJVkpkX0J2NDhvSW9OQUZLODlaVGxjWnRwR0NFY3FxV19wS1dGSkxGTloxb2RNTktoYzB0QXpMZ080M0JMeXlrRFZQZWtmN0J5Ni1rOWphZU92aU0xSVcxRzdhLXhlZlhmM3F6amRsTFg?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00745",
+"kind": "news",
+"date": "2026-12-05T01:08:32",
+"title": "11 killed as terrorists bomb road, raids Borno farming communities",
+"text": "Legit.ng",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Legit.ng",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQa0V3M1BUVmQxOUFETDdMY1c1YVU1b1NrYjZOeVN1NEFXcDdBOUFOVlFIa0UtTlFodXJwYnY1YVNzMjlkbFNUUTlfVEJmXzctTDdyRWZqYkpwVF9hMUtIVUx6Vmc3VFpEelhQMUgtRTNkSjVyXzFZV3dkV0NtcG9xdjZMVzZXMEdndHBzbkJVM2g?oc=5"
+}
+],
+"attack_type": "bombing",
+"count_killed": 11,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00742",
+"kind": "missing",
+"date": "2026-12-04T18:57",
+"title": "FBI declares Nigerian woman wanted over kidnap, romance scam in Ghana",
+"text": "",
+"country": "GHA",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 7.95,
+"lon": -1.02,
+"verification": "single report",
+"sources": [
+{
+"name": "Daily Post Nigeria",
+"url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQV2pjRDZQNkpSczJFZ2NXY3hlNGlNVEltbkl3NHZTS1ZyMkU0X0hGbkhDVEtBUnhCZE5PeFk2STdnb1VJUDAzWlhJaU9ZSmo0QVZMd1BhLUV1MEtkWkFvN2tFQWlYM0c4U3JEQklsYUZlV3JHbnBOaWpTTlVkYVdRYlRmLXhuNk0ybzFTbFVTeVJEN25TNzhfYktJYnp2VmdLSTIw?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 5,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00741",
+"kind": "missing",
+"date": "2026-12-04T18:52",
+"title": "Niger-Sahel : otages, rancons et intermediaires, les rouages d’un lucratif marche de la captivite",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Enjeux.info",
+"url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUmVNMmhQckx4b2d1RkFHbXFzeHc3RWRFVm1oN3hxTXNZYkxHeDA4RmpwX3Zkd0JGNUd3WlRRekJ5SHNqQlBhakQwTVhqbDVneExrLWgtYlRTaWxxenZTOUlqUVZ3Z2s4MUQ4SkVSQWY3U0pBTHlvMWYzQXRORmtWUDhHTFZabjNzWmd3bVBnUzlFQ093N3liQU9JRVVnbGxtRW9XWnI4X0RrTEV2blk4S0lPQUE2a0NWOXRqMjNILWk?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 5,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00740",
+"kind": "news",
+"date": "2026-12-04T15:52:18",
+"title": "Days after terrorists attacked Batsari, a local government area in Katsina, northwestern Nigeria, killing 7…",
+"text": "ople, they sent a letter saying they were coming to pay their condolences. In this episode of #VOV, we share the story of 40-year-old Turai, whose husband was one of the victims. Watch:",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Batsari",
+"village": "",
+"lat": 12.8354,
+"lon": 7.2542,
+"verification": "single report",
+"sources": [
+{
+"name": "HumAngle (Telegram)",
+"url": "https://t.me/HumAngleMedia/2694"
+}
+],
+"attack_type": "killing",
+"count_killed": 7,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00739",
+"kind": "rescued",
+"date": "2026-12-04T14:47",
+"title": "Kogi police rescue kidnap victim in Kabba, nab suspect",
+"text": "Galaxy Television",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Kabba-Bunu",
+"village": "",
+"lat": 8.1015,
+"lon": 6.2252,
+"verification": "single report",
+"sources": [
+{
+"name": "Galaxy Television",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQaE9qTnhYRXZiRmhmSGl6RlhaaUpUTEgtb3MxRUdhS2c2SWRHRzlFTmlMTGpfNjgyLXBjN3VBVl92WnhWMVZMOWhPUHNPYlM0NlVVR1BIN0xCOUlfZUZQNGloejY0M1FrU1NBYWx1VXFadDEzQ2t2aElCZUFaZ1ZPS2FPVFhUNHV6VmMwTDViOC1tUldHM0RXT3VzMFdremw1eEE?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00738",
+"kind": "missing",
+"date": "2026-12-04T09:52",
+"title": "Jihadist kidnappings for ransom surge in Cameroon's Far North",
+"text": "",
+"country": "CMR",
+"state": "Far North",
+"lga": "",
+"village": "",
+"lat": 10.8,
+"lon": 14.2,
+"verification": "single report",
+"sources": [
+{
+"name": "AFP.com",
+"url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40UEJJdDhOWk1rMm91RmlINFVoQ0VNdkpOMkV4T1pLV05wb3RSYTBtZFZZcERGaUk4MS1GRVYzZVMyQkl3N09NS2NyNA?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 5,
+"group": "terrorists",
+"sensitive": false
+},
+{
+"id": "E00737",
+"kind": "news",
+"date": "2026-12-04T06:28:38",
+"title": "Fresh Attack in Shanga Kebbi state condemnable – Gbenga Hashim",
+"text": "Precision News",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Shanga",
+"village": "",
+"lat": 11.1242,
+"lon": 4.6187,
+"verification": "single report",
+"sources": [
+{
+"name": "Precision News",
+"url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMVdxS0NqRTFsajBCR2ZoMUx2NXllV0hpNEFONEItcGhZWUhoeldQdmFzSjVZelhiN2pKb052VDdSbzJPOHl0SEtWdW9IeF9JTkRzM3pQdUtJYy1URXZybEo2NlZ3Sm5FajJFRzFzZzhjSXlveWlkS2ZQMlFUbEs0amFxZjlqOTItNzd6MnIzMEdMRUxPSHNzQnpQa0hVWVVuaWc?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00735",
+"kind": "news",
+"date": "2026-12-03T16:40:51",
+"title": "Lakurawa Terrorists' Commander Seen In Video Threatening Retaliation Before Deadly Niger State Community Attacks",
+"text": "Sahara Reporters",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Sahara Reporters",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdlJqd0hkWVpJNjhycG1rX0U4bzZ3RG9ndzNUSGdxRHdlTUNxaFNPMzE2RUpXRzZDV1JrdDdhdE85OWV4NW1uZUMxNG1pX1MwbV9rLWx5am1LOC1EaHhPVEZ6dVNTY2hEbzhXZnoxTU9SWVB6M1dFQmFxVm1zYW5lcjNxM2EtMVoydGFnUzRMR1FreW1ia3dCb2dYc3IyeWI0TllYLXpJbHV3Q0h0RTg1Q0pKZnZ4QlRwcDhNdjNibw?oc=5"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00734",
+"kind": "news",
+"date": "2026-12-03T16:34:38",
+"title": "Gunmen kill more than 40, hundreds missing in central Nigeria attack, villagers say",
+"text": "GBC Ghana Online",
+"country": "GHA",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 7.95,
+"lon": -1.02,
+"verification": "single report",
+"sources": [
+{
+"name": "GBC Ghana Online",
+"url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS3B6dWNQWWVDNk15UU5CTXFaSG9EYlJJc2g2eWVpM056LUR3eTQ2dkJBVHNvX2tQMlZLc3JHNXNKbVRmcTdUUVRoeUIyRTRQSU9RMWVNUlVUT2tOZXNiNmJMaFpnVVNqT002WThGTjZoS2VoMGdtUjh4Z00wOHVJZkZkaktzN3JJT0xRU1pwRUNCQTV2QktBNGxjS2NrLXR4eXFpbHczTklodm9mMGxhRXZ3LUlZWnhKN0dmRzdrSkd2T0U?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00732",
+"kind": "news",
+"date": "2026-12-03T11:54:07",
+"title": "Military Hits Wedding Hosted By Zamfara Bandit Kingpin, Kills 15 Terrorists",
+"text": "Arise News",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Arise News",
+"url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdUl6NFpnczB5YzVBakhUTjZIX3ZFNC1GbzhaN3V2LS04dkN0WEUzOFBYLWxxSzlsR2xsLUFCNnJRT0NFdjd0Vk1fbHR4eXdlZ21QdkwxbFJqUFFhazIxT3Z4RHFFWTQ3T3BzNGRaaWFnNGhEQjZiWWczMFFjN2VWSndoRTExcFJoc2JJX2dKMkw4TGFkVmdxOGY3Y1U?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00731",
+"kind": "news",
+"date": "2026-12-03T11:32:11",
+"title": "Newspaper Headlines: Boko Haram kills 11, razes houses in fresh attack on Borno communities",
+"text": "TheCable",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "repeated",
+"sources": [
+{
+"name": "TheCable",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPNTdSNkhUWDFjRFVMZVA2bnVuQ2h5dnFzS0tVVEo0YVJ6cjRNSTh3V3ZZLUFPaGNjVFFhTmhkSUluTDBSRUI3azFRRVVScjAtOFNiWml4NGVxNFM2eEZjWk1waXN4SDdNQVJSYVRFbGNwdkVtaHFJWjRKeHg3RVpvVG9ZMXFMSlJta1HSAY8BQVVfeXFMTU5yZWhFZ0RKSHlzellkY3ZhanpJdjZTcGVFdnFfSnlyR3JKaWpwVkxTV0RJUUQzRjgwSHBhOVAxbGZiRDgwQVNpWkxGV3FndXd4Z3htTVpyU3RndzBfMHNpaGZHWTY4M3FxSkV1Y2NUUXpDM0RFWEVMb2dpLTE5UnNscFkyd21SS2J4YU85UnM?oc=5"
+}
+],
+"attack_type": "bombing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00730",
+"kind": "missing",
+"date": "2026-12-03T10:20",
+"title": "Appels sur l'actualite - Niger : comment fonctionne le business des otages?",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "RFI",
+"url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOHpXRk1INTRDZzY5VU5ONmZYYndwTFFORGZFQkUyRXBnNHhZZzR3eXd0b251bktXSVl6dWpLUVZmN3ZlazVyZ3dzSExqUDVPNXhQSVotclE1TVVxNnVuMUFwOTZSbnNuNUE3bEVMWTVOR19iQk9LZ0wyb2VHWUoyemYyZWd0WkY1NnNkYS15emFvTzUwdmw3UDBPbWJzR1dzbndNSlNTQ09Md2wzMVlzUU5vWTRmdw?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 6,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00729",
+"kind": "news",
+"date": "2026-12-03T08:42:27",
+"title": "“30 Killed In One Community, Over 1,000 Houses Destroyed” — Plateau Youth Group Raises Alarm As Gunmen Attack…",
+"text": "Barkin Ladi, Bokkos - TheNigeriaLawyer. “30 Killed In One Community, Over 1,000 Houses Destroyed” — Plateau Youth Group Raises Alarm As Gunmen Attack Barkin Ladi, Bokkos TheNigeriaLawyer",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Barkin Ladi",
+"village": "Plateau",
+"lat": 9.53,
+"lon": 8.908,
+"verification": "corroborated",
+"sources": [
+{
+"name": "TheNigeriaLawyer",
+"url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQS0dwQjFya1F5WDlEdkJ2dlJWeVF2S20wbnFBclJQbHlCYjJoT3dJTjVMUFg1QVRvZTFzMWxuLVlkSWdxVnQ1WThCQ2NaTFczRmhkR1FfLTNiZmdDLU43dWFLa0s0MkJGXzFfNUVMeVh3YTFCMHUzeDZrbTdqTXQ2eUdfVDRuSGZjRjNaMVRZSzh3TTN1X2N1anVkWDBDdHpicWVCOEZJdHpFUzc1WjNxTVlDeEI4MnZlRHB0cGZSd0JpT2tsc2Q3QktpMERWUmtfeUFQZFFaQXB5SVFFLXfSAeQBQVVfeXFMTnlWNE5xTjV6SDREdlNWNEJNR3J1WmxYZGpqWVB5WVEwZHJsUGFtWUt0ZkJHSWVlUl9EMkxkeldBQ2FyVlAxcjMzYnlWdF9JTzZhem9BTmYwU0hsUDdUNkRVaUhGMi1nVDJIaXF0V1NpOWNWMzlpbS14UEdLdFR6eGJGYURpT0ExcnRyd1hLMHhja015dTVWMTRra3JtZC11bW9zbEw0d0FEX1Njcmx2bkRrTmRvaE1VeW5mN2tEMDY5Y2lhZFBBcmdnQWxTTjB5RHMtdnZ2dkRrTlBGQkN3VUhZNkVq?oc=5"
+},
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 98,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00728",
+"kind": "news",
+"date": "2026-12-03T06:57:05",
+"title": "Bandits kill 52 in two-day attack on Niger communities",
+"text": "The Nation Newspaper",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "The Nation Newspaper",
+"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdGpGOXhkdXh5VnpwM0lHd1J3cWNOaXE2Tk8ycG55aVRjZ1FfeUhidmpoVmVBaEdoNlM1ZnUxblZmWlB5b0xKQVVYVjBzQWJUM3BTak9KSVNOOU1uM1k4OTdqQW44QUhQZXMtWkltMDJaamJqTlNXQnJlbTZEaUhRRW1HZGw4QUZ3RnFzZTVn0gGTAUFVX3lxTE9Ld2NueHIwX2Y5VGFrM3RITnBWR0NkeEc0aXZNbjhpTkZjN1dBMnNIaGx2RXlhRVp5ZzZJd3hjUThySEJRMjNSamZLUk5oa0p0N25sZW5KekxORTJfQVlQdURzTmxKbW0wTkpWZ1ZuR191YWYxRlVhVGpJOV81Q1k3V3dOMEJMdkd6WGg5M1FTMzIyRQ?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00727",
+"kind": "news",
+"date": "2026-12-03T06:23:51",
+"title": "Over 60 killed as terrorists attack Niger communities",
+"text": "The Witness Nigeria",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "The Witness Nigeria",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNd19BZm4wbURnMXp0ZDRXNXc0UVdMQU9Ed1V0bXh0eFhMTHB2SVV5d2k4SHFIODdmTG1sTElYRFk3dFdnZTM2MV91Vkd0TXZwV3JZOU9weHRvcVhzLTFQTWIzTUlHTm9nNUF5S1NkZzdPU2tmZS10WnJfYjNPNHpJaGQybw?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": 60,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00726",
+"kind": "success",
+"date": "2026-12-03T06:00",
+"title": "Police arrest 41 suspected bandits, informants; uncover arms in Kaduna",
+"text": "Premium Times Nigeria",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "repeated",
+"sources": [
+{
+"name": "Premium Times Nigeria",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOOUJLTm9wdGw3a3pyeDhraWljNE9nQ3ZEMTUyM3dsRHVvYXhIdzZDeFlKb08xQ2FvbGFLa090OVI0djNtaEYtOWtyMkh5Wi00Q241cWNXMFBZWHUyZGI5WTQ3X0w0azVLcWtMRUJpVlFPQ19XWFNaTktlVWRIbXNaY05iU1A3Mnc?oc=5"
+}
+],
+"attack_type": "kidnapping",
+"count": 41,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00725",
+"kind": "news",
+"date": "2026-12-03T03:45:58",
+"title": "Niger: Residents Lament Absence Of Security In Villages Hit By Killings",
+"text": "LEADERSHIP Newspapers",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "LEADERSHIP Newspapers",
+"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSG1IYTNpSmZsT2VvQk04cExxcXZXTVM4dXpJWDlkOHIxMmN3bE9IeVhJVFh6c3NiVmJWOWJCNWNLVmxtZWMwZFZvcEVwZTJ3NjJjSFphd1Byd3dab1A2OXBscXpwVVo1Tks0ZWo1LXNXZzlzYURla2NCNkFTZUU4WDE4MTJtMTl5anJkdy1OWWVTU2oyZ0dDWQ?oc=5"
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00723",
+"kind": "news",
+"date": "2026-12-01T15:36:24",
+"title": "Tungan Daya community in Borgu LGA, Niger State, has reportedly been set ablaze by Fulani terrorists…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "Niger",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "corroborated",
+"sources": [
+{
+"name": "News (via Google News)",
+"url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLTJsMmgySDZ0MW9EeVBMNWRtLW5DSU41TUNnb1Mxc1lpdXV6WmR4N0FBMEw3bGRidVBVeDR4WnltZkQzWGhUUFVyMzJQRGhoemNmZnp4Z1llaHFzdXYtNm5fakh2NC14bWc0aWZra2FlV0txaXBGeE5BaThueDQyc3FEb3hPZnpMZDZ5UmtCTHNQSHlVRG13VTNQRDZhUzZLZXBDZlJ3?oc=5"
+},
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "arson",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00721",
+"kind": "news",
+"date": "2026-11-30T21:25:48",
+"title": "Ebola deaths in DR Congo exceed 6,000",
+"text": "In tonight's edition: Ebola has killed more than 6,000 people in DR Congo since the country's worst-ever outbreak was declared just over six months ago. Also, it’s been a deadly week for Niger’s military, with dozens of soldiers killed in extremist attacks across the country. Plus Gambians head to the polls this coming weekend to elect their next president",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "France 24",
+"url": "https://www.france24.com/en/ebola-deaths-in-dr-congo-top-6-000"
+}
+],
+"attack_type": "killing",
+"count_killed": 24,
+"count_kidnapped": null,
+"sensitive": true,
+"image": "https://s.france24.com/media/display/40b19f10-ed73-11f1-8ffd-2196f73d5710/w:1280/p:16x9/capture-0c6455b9.jpg",
+"image_credit": "France 24"
+},
+{
+"id": "E00719",
+"kind": "rescued",
+"date": "2026-11-30T09:47",
+"title": "On Saturday night, troops of 17 Brigade rescued five people who had been kidnapped by bandits along…",
+"text": "au Road in Dan Musa LGA, Katsina State.💪💪💪💪",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Dan Musa",
+"village": "",
+"lat": 12.2372,
+"lon": 7.2841,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 5,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00717",
+"kind": "news",
+"date": "2026-11-29T15:27:27",
+"title": "TWO BANDIT GROUPS REPORTEDLY LAUNCH COORDINATED ATTACK ON DANSADAU–GUSAU HIGHWAY IN ZAMFARA",
+"text": "💔💔💔😭😭😭😭😭",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Gusau",
+"village": "Mada",
+"lat": 11.65,
+"lon": 6.25,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 2,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00716",
+"kind": "news",
+"date": "2026-11-29T14:55:27",
+"title": "Last night, bandits attacked Taura, Jigawa State, and killed a police officer who was observing prayers at a checkpoint",
+"text": "The incident is a painful reminder of the dangers faced by security personnel and the growing security concerns in parts of the state. The attack should serve as a serious warning that banditry is gradually making inroads into Jigawa State",
+"country": "NGA",
+"state": "Jigawa",
+"lga": "Taura",
+"village": "",
+"lat": 12.2687,
+"lon": 9.3747,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00713",
+"kind": "news",
+"date": "2026-11-29T00:51:25",
+"title": "Bandits who ambushed forest guards along the Gusau–Dansadau Road in Zamfara State have released a video of the incident",
+"text": "The attack reportedly claimed the life of one forest guard, while 17 others sustained injuries.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Gusau",
+"village": "",
+"lat": 11.9081,
+"lon": 6.657,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00712",
+"kind": "news",
+"date": "2026-11-28T18:23:57",
+"title": "Kwankwaso accuses Kano gov of using EFCC for political attacks",
+"text": "Former Kano State governor and vice presidential candidate of the Nigeria Democratic Congress (NDC) Rabiu Kwankwaso, has accused... The post Kwankwaso accuses Kano gov of using EFCC for political attacks appeared first on Latest Nigeria News | Top Stories from Ripples Nigeria",
+"country": "NGA",
+"state": "Kano",
+"lga": "",
+"village": "",
+"lat": 11.75,
+"lon": 8.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Ripples Nigeria",
+"url": "https://www.ripplesnigeria.com/kwankwaso-accuses-kano-gov-of-using-efcc-for-political-attacks/"
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": "https://www.ripplesnigeria.com/wp-content/uploads/2025/12/Kwankwaso.webp",
+"image_credit": "Ripples Nigeria"
+},
+{
+"id": "E00711",
+"kind": "news",
+"date": "2026-11-28T14:53:19",
+"title": "For the past 5 days now Nigerian soldiers have been invading homes in Umunneochi LGA of umuchieze in Abia picking youths to there Barracks",
+"text": "Their reason was that two soldiers were unalived in the neighboring village (lokpanta)..omoooo dis is wrong 😭😭😭😭😭 Like and share this video 🙏🙏🙏🙏🙏🙏 This is very very wrong",
+"country": "NGA",
+"state": "Abia",
+"lga": "Umunneochi",
+"village": "",
+"lat": 5.9619,
+"lon": 7.3972,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00710",
+"kind": "news",
+"date": "2026-11-28T13:59:53",
+"title": "These are the bodies of innocent Nigerians burnt d death by fulani terrorists in Lumma , Borgu LGA of Niger…",
+"text": "ate Yesterday 😭😭😭😭😭😭😭",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00708",
+"kind": "news",
+"date": "2026-11-28T02:53:11",
+"title": "Sunday Igboho securities chased fulani out of Kwara yesterday, Fulani Bandits attack Lumma yesterday…",
+"text": "",
+"country": "NGA",
+"state": "Kwara",
+"lga": "",
+"village": "",
+"lat": 8.9,
+"lon": 4.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00706",
+"kind": "news",
+"date": "2026-11-26T07:44:36",
+"title": "Boko Haram (Jama'at Ahl al-Sunna li al-Da'wa wa al-Jihad) ambushed Niger Forces patrol in the town of Baroua,…",
+"text": "Diffa Region😢😢",
+"country": "NER",
+"state": "Diffa",
+"lga": "",
+"village": "Baroua",
+"lat": 13.32,
+"lon": 12.61,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00704",
+"kind": "news",
+"date": "2026-11-24T06:53:48",
+"title": "These are d terrorists dat attacked and unalived d king of lumma ba'are borgu LGA Niger…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00702",
+"kind": "news",
+"date": "2026-11-23T11:57:14",
+"title": "Mass burial of over 30 Fulani who were killed by Lumma militia in Niger State",
+"text": "May Allah forgive their shortcomings.🙏🙏🙏😭😭😭😭😭😭",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 30,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00698",
+"kind": "rescued",
+"date": "2026-11-20T01:41",
+"title": "Heartbreaking footage shows residents of Gidan Gardawa village in Kaura Namoda LGA, Zamfara State, including…",
+"text": "en, women and children, pleading for help while in the captivity of bandits. The victims are calling for urgent rescue, appealing to the authorities and security agencies to intervene and save their lives.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Kaura Namoda",
+"village": "Gidan Gardawa",
+"lat": 12.511,
+"lon": 6.6013,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00697",
+"kind": "missing",
+"date": "2026-11-19T16:58",
+"title": "Today makes it exactly 90 day since Mujahid Ado Alkassim a teacher from Kano was kidnapped on his way to Sokoto 😭😭😭😭😭",
+"text": "",
+"country": "NGA",
+"state": "Kano",
+"lga": "",
+"village": "",
+"lat": 11.75,
+"lon": 8.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 20,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00696",
+"kind": "missing",
+"date": "2026-11-19T14:34",
+"title": "Bullets penetrated his brain after he was shoot 3 times by kidnappers in Enugu…",
+"text": "",
+"country": "NGA",
+"state": "Enugu",
+"lga": "",
+"village": "",
+"lat": 6.55,
+"lon": 7.4,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 20,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00695",
+"kind": "missing",
+"date": "2026-11-16T13:43",
+"title": "Rasha and auta yankuzo has received there first Ransom…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Tsafe",
+"village": "",
+"lat": 12.08,
+"lon": 6.9,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 23,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00694",
+"kind": "news",
+"date": "2026-11-16T10:15:47",
+"title": "These are people migrating from the Dibode, Kachia LGA... this afternoon",
+"text": "Due to d attack dat happened last night 😢😢😢😢",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kachia",
+"village": "",
+"lat": 9.8436,
+"lon": 7.6514,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00693",
+"kind": "missing",
+"date": "2026-11-16T07:46",
+"title": "These 4 women were kidnapped on 21/10/26 along kasuwa magani kaduna state on their were coming back from…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 4,
+"days": 23,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00692",
+"kind": "news",
+"date": "2026-11-16T05:42:04",
+"title": "Kachia LGA Kaduna state",
+"text": "Remember dis attack? Same place was attacked last night 15th November 2026",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kachia",
+"village": "",
+"lat": 9.8436,
+"lon": 7.6514,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00690",
+"kind": "missing",
+"date": "2026-11-15T08:06",
+"title": "Mr Usman Galadima was among the 19 people kidnapped on 4th November from Akwando Village, Kachia LGA",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kachia",
+"village": "",
+"lat": 9.8436,
+"lon": 7.6514,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 19,
+"days": 24,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00689",
+"kind": "rescued",
+"date": "2026-11-15T05:10",
+"title": "The Nigerian police has rescued 19 women and children from kungurmi village in bungudu axis of Zamfara state,…",
+"text": "the victims were kidnapped 22 days ago from tungar haki around gusau axis Zamfara state",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Bungudu",
+"village": "",
+"lat": 12.0879,
+"lon": 6.5718,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 19,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00688",
+"kind": "news",
+"date": "2026-11-14T02:40:08",
+"title": "Residents of Maburya community in Mariga LGA, Niger State, were reportedly forced to pay bandits ₦2.6 million…",
+"text": "yesterday after the bandits rejected an initial payment of ₦1 million. Despite collecting the money, the bandits reportedly gathered residents and demanded more, warning that nobody would be allowed to go to their farms until their demands were met. This is happening in a community that had reportedly reached a peace agreement with the bandits. Yet, residents continue to face intimidation, extortion and the seizure…",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mariga",
+"village": "Maburya",
+"lat": 10.6856,
+"lon": 5.8115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00687",
+"kind": "rescued",
+"date": "2026-11-13T08:32",
+"title": "Troops of Operation HADIN KAI, alongside the Army Headquarters Intervention Force and CJTF, have repelled…",
+"text": "ected terrorists along a major supply route in Borno, rescuing two abducted occupants unharmed and recovering their J5 vehicleNo casualties were reported among the victim",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00686",
+"kind": "news",
+"date": "2026-11-13T06:04:13",
+"title": "Video of the Boko Haram (JAS) attack ISWAP positions on islands in Lake Chad, Nigeria",
+"text": "JAS claimed that ISWAP militants fled during the attack. The JAS militants can also be heard saying “they are running ” in the video.",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 13.35,
+"lon": 13.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00685",
+"kind": "rescued",
+"date": "2026-11-12T15:43",
+"title": "Army, Vigilantes Rescue Four Kidnap Victims in…",
+"text": "",
+"country": "NGA",
+"state": "Kogi",
+"lga": "",
+"village": "",
+"lat": 7.75,
+"lon": 6.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00683",
+"kind": "success",
+"date": "2026-11-12T03:41",
+"title": "Troops have arrested two suspected terrorists, identified as Muhammadu Ali and his son, Umaru Ali, during a…",
+"text": "unter-terrorism operation in Bauni Forest, Tangaza LGA of Sokoto State.",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Tangaza",
+"village": "",
+"lat": 13.5077,
+"lon": 4.9608,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": 2,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00680",
+"kind": "missing",
+"date": "2026-11-11T03:52",
+"title": "BANDITS EXPECT RANSOM PAYMENTS WITHIN THE NEXT TWO WEEKS",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Maru",
+"village": "",
+"lat": 11.65,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 28,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00679",
+"kind": "success",
+"date": "2026-11-10T09:46",
+"title": "The Civilian Joint Task Force (CJTF) in Zamfara State, has reportedly intercepted a consignment of drugs,…",
+"text": "uding Weeds and Trimol valued at about 10.8 million Naira. The drugs were allegedly being transported to bandits.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00678",
+"kind": "news",
+"date": "2026-11-10T03:16:09",
+"title": "💔😭 FOUR COMMUTERS KILLED IN PLATEAU AMBUSH INCLUDING A SOLDIER…",
+"text": "",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 4,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00675",
+"kind": "news",
+"date": "2026-11-07T14:32:43",
+"title": "Bandits have killed this young medical professional along Anka - gurusu road Zamfara state this morning",
+"text": "The bandits opened fire on traveler's and he was unfortunately among those that lost their lives💔💔😭😭",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Anka",
+"village": "",
+"lat": 11.9402,
+"lon": 6.0114,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00673",
+"kind": "news",
+"date": "2026-11-06T13:42:22",
+"title": "Funeral prayers were held for a father and his son killed by bandits in the bush in Zangata community, Kontagora LGA of Niger State",
+"text": "A painful loss for the family and the community😭😭😭😭😭 May Allah grant dem peace",
+"country": "NGA",
+"state": "Niger",
+"lga": "Kontagora",
+"village": "Zangata",
+"lat": 10.4075,
+"lon": 5.491,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00672",
+"kind": "missing",
+"date": "2026-11-06T03:48",
+"title": "This 13-year-old girl, Hasana Bulus, has died just one day after regaining her freedom from bandits who held…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kachia",
+"village": "Awon",
+"lat": 9.8436,
+"lon": 7.6514,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 33,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00671",
+"kind": "news",
+"date": "2026-11-05T01:32:29",
+"title": "Fulani clash with farmer in kokona LGA bassa district in a village called angwan waje they killed 1 shot 1…",
+"text": "y and injured two others person. Dis happened in Nasarawa state",
+"country": "NGA",
+"state": "Nasarawa",
+"lga": "Kokona",
+"village": "",
+"lat": 8.81,
+"lon": 8.0576,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": 1,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00670",
+"kind": "news",
+"date": "2026-11-04T14:08:19",
+"title": "Omooo dis is sad 💔🙆🏾‍♂️🥺",
+"text": "Daha Adamu Maikwano was supposed to get married on 26th December 2026, but sadly, his life was cut short by armed bandits while returning to Tsafe after shopping. The attackers killed him and stole his motorcycle.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Tsafe",
+"village": "",
+"lat": 11.8769,
+"lon": 6.9122,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00669",
+"kind": "missing",
+"date": "2026-11-04T08:21",
+"title": "Kidnapped on there way back to Jos from Zamfara State💔💔💔💔",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 35,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00668",
+"kind": "news",
+"date": "2026-11-03T13:36:48",
+"title": "Another attack has just occurred in Jos Plateau state…",
+"text": "",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00666",
+"kind": "news",
+"date": "2026-11-01T04:45:15",
+"title": "This is Kabiru, his crew were responsible for the bandits attack along magami - gusau highway Zamfara state…",
+"text": "sterday were one vehicle was burnt and 10 people kidnapped",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Gusau",
+"village": "",
+"lat": 11.9081,
+"lon": 6.657,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count_killed": null,
+"count_kidnapped": 10,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00665",
+"kind": "news",
+"date": "2026-10-31T16:50:20",
+"title": "Today, Angry youth attacked Dikko Radda's convoy in Yankara on their way to Faskari LGA during campaign rally",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Faskari",
+"village": "",
+"lat": 11.6983,
+"lon": 7.1007,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00664",
+"kind": "news",
+"date": "2026-10-31T08:59:00",
+"title": "Troops of Op HadinKai recovers bodies of ISWAP terrorists killed during the failed attack on Nigeria Army special forces school Buni yadi",
+"text": "💪💪",
+"country": "NGA",
+"state": "Yobe",
+"lga": "Gujba",
+"village": "",
+"lat": 11.3917,
+"lon": 11.971,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00661",
+"kind": "news",
+"date": "2026-10-29T02:19:47",
+"title": "Residents of waiwayi village koko lga of kebbi state running for their lives as lakurawa terrorist lauched a…",
+"text": "eadly broad daylight attack on innocent civilians",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Koko/Besse",
+"village": "",
+"lat": 11.4064,
+"lon": 4.3866,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00660",
+"kind": "news",
+"date": "2026-10-28T03:10:02",
+"title": "1 _REPORT ING __HONG LGA GOVT",
+"text": "2_COMMUNITY /WARD__GARTSANU AND SIKALMI =GAYA WARD 3TYPE OF HAZARD INSURGENT ATTACK BY BOKO HARAM 4INCIDENT LOCATION GARSTANU /SIKALMI IN HONG 5_DATE AND TIME25_10_2026 6:30 PM 6DATE REPORTED AND TIME 26:10 :2026 __2:43 PM 7__IS JUST EXACTLY BY 6: 30 PM THE BOKO HARAM ATTACK THEM WITH NO REANSON 8NUMBERS OF DEATHSMALE /2 FEMALE 3 TOTAL __5 9INJURIES 10 HOSPITALIZED 10MISSING 1 TOYOTA BUS AND 2 MOTORCYCLE S…",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "Hong",
+"village": "",
+"lat": 10.3072,
+"lon": 12.9285,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count_killed": null,
+"count_kidnapped": null,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00659",
+"kind": "missing",
+"date": "2026-10-27T08:55",
+"title": "Residents of Kuimo and surrounding communities in Mariga LGA, Niger State, are fleeing their homes following…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mariga",
+"village": "",
+"lat": 10.6856,
+"lon": 5.8115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 43,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00658",
+"kind": "missing",
+"date": "2026-10-26T16:11",
+"title": "Bandits have kidnapped passengers traveling from yauri kebbi to Abuja yesterday",
+"text": "",
+"country": "NGA",
+"state": "FCT",
+"lga": "",
+"village": "",
+"lat": 8.9,
+"lon": 7.2,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 44,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00657",
+"kind": "missing",
+"date": "2026-10-26T07:12",
+"title": "This is Mercy Simon and her daughter Talita, she was kidnapped along buratai biu bunuyadi road damaturu on d 9th of November 2025",
+"text": "",
+"country": "NGA",
+"state": "Borno",
+"lga": "Biu",
+"village": "",
+"lat": 10.8109,
+"lon": 12.1084,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 44,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00656",
+"kind": "missing",
+"date": "2026-10-25T08:23",
+"title": "The Islamic clerics who were reportedly kidnapped by bandits while returning from a special APC prayer…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Talata Mafara",
+"village": "",
+"lat": 12.3622,
+"lon": 6.0572,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 45,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00653",
+"kind": "missing",
+"date": "2026-10-23T11:41",
+"title": "Remember wen a group of terrorists, bandits, and kidnappers in Zamfara state, arrived at a venue of a WEDDING…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 47,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00649",
+"kind": "hero",
+"date": "2026-10-20T04:55",
+"title": "20 soldiers fell defending Nganzai",
+"text": "More videos 📹 as ISWAP organization released footage of their attack against a #Nigerian military camp in…. ari, #Borno region of Nigeria, killing 20 Nigerian soldiers",
+"country": "NGA",
+"state": "Borno",
+"lga": "Nganzai",
+"village": "",
+"lat": 12.45,
+"lon": 13.05,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 20,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": true,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00643",
+"kind": "missing",
+"date": "2026-10-16T06:06",
+"title": "These are the individuals who were reportedly kidnapped at CRIN in Oluyole, Ibadan, Oyo State",
+"text": "",
+"country": "NGA",
+"state": "Oyo",
+"lga": "Oluyole",
+"village": "",
+"lat": 7.2086,
+"lon": 3.8744,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 54,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00641",
+"kind": "success",
+"date": "2026-10-15T12:39",
+"title": "GOOD NEWS: This morning, troops of Operation FANSAN YAMMA overran a Lakurawa terrorists’ enclave in Waria…",
+"text": "st, Tangaza LGA, Sokoto State, neutralising several terrorists and recovering weapons and five motorcycles. The troops also destroyed the terrorists’ camps and other facilities used to support their activities. Kudos to d troops 💪💪💪💪💪",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Tangaza",
+"village": "",
+"lat": 13.5077,
+"lon": 4.9608,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00639",
+"kind": "missing",
+"date": "2026-10-14T17:20",
+"title": "Ahmed Zakka, who was abducted alongside his wife and their baby in Millennium City, Kaduna, has sent another…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 56,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00637",
+"kind": "missing",
+"date": "2026-10-14T03:08",
+"title": "Bandits have burnt fanga town in mashegu lga of Niger state and reports indicate they have kidnapped 30 women from the town",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mashegu",
+"village": "",
+"lat": 9.8794,
+"lon": 5.2577,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 30,
+"days": 56,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00636",
+"kind": "rescued",
+"date": "2026-10-13T13:25",
+"title": "Another video of Malam Shamsudeen Halilu Garbadu, from Talata Mafara LGA of Zamfara State, was released by his captors last night",
+"text": "In the video, he and other captives are seen pleading for help to regain their freedom. It is heartbreaking to watch people beg for their lives while their families wait anxiously for their return.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Talata Mafara",
+"village": "",
+"lat": 12.3622,
+"lon": 6.0572,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00627",
+"kind": "success",
+"date": "2026-10-09T05:41",
+"title": "*OPERATION FANSAN YAMMA TROOPS AVERT POTENTIAL TRAGEDY IN ZAMFARA*",
+"text": "Troops of Sector 2, Operation FANSAN YAMMA have recovered and neutralized explosive devices planted by terrorists to cause major havoc to commuters along Magami - Hannutara- Dansadau road in Maru Local Government Area of Zamfara State The troops acting on credible information secured the affected area and conducted a thorough search and identified 2 spots planted with explosive devices. Consequently an Explosive…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Maru",
+"village": "",
+"lat": 11.65,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "bombing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00625",
+"kind": "rescued",
+"date": "2026-10-08T17:18",
+"title": "ENUGU SECURITY",
+"text": "Security Forces in Enugu reportedly apprehended two kidnappers, recovered two AK-47 rifles and other items, and successfully rescued three kidnapped victims without sustaining any injuries.",
+"country": "NGA",
+"state": "Enugu",
+"lga": "",
+"village": "",
+"lat": 6.55,
+"lon": 7.4,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 3,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00624",
+"kind": "success",
+"date": "2026-10-08T15:23",
+"title": "Yesterday, troops of Sector 2 operating under operation FANSAN YAMMA repelled an attack by Lakurawa…",
+"text": "on Forward Operating Base Maiyama in Kebbi State. The terrorists reportedly arrived in large numbers, with over 100 motorcycles and weapons including machine guns and RPGs. Troops fought back and forced them to retreat, leaving behind 17 motorcycles, a PKT machine gun, an AK-47, ammunition and a communication device. Troops are continuing patrols and clearance operations in the area to track the fleeing attackers.…",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Maiyama",
+"village": "",
+"lat": 11.9816,
+"lon": 4.3233,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00623",
+"kind": "rescued",
+"date": "2026-10-08T10:52",
+"title": "A man believed to have escaped from bandits den has been found in Bilbis community, Faskari LGA, Katsina State",
+"text": "He is currently unable to speak or explain who he is or where he comes from. His identity and family remain unknown, and efforts are underway to locate his relatives. Anyone who recognises him or may know his family is urged to call: 09120000298 08086505557",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Faskari",
+"village": "Bilbis",
+"lat": 11.6983,
+"lon": 7.1007,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "displacement",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00613",
+"kind": "missing",
+"date": "2026-10-03T12:21",
+"title": "In the video below, a survivor of bandit captivity in Kasuwan Garba, Mariga LGA, Niger State, speaks about…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mariga",
+"village": "",
+"lat": 10.6856,
+"lon": 5.8115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 67,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00607",
+"kind": "rescued",
+"date": "2026-10-02T05:43",
+"title": "Troops storm suspected IPOB-linked camp across treacherous waters in Anambra, recover arms, explosives materials",
+"text": "Troops of the Nigerian Army, in a daring operation involving a river crossing into a difficult forest terrain, have stormed a suspected criminal camp in Abator, Ogbaru Local Government Area of Anambra State, recovering a cache of firearms, ammunition and materials suspected to be associated with improvised explosive device (IED) production. The operation, conducted on Oct. 1, followed the rescue of three persons…",
+"country": "NGA",
+"state": "Anambra",
+"lga": "Ogbaru",
+"village": "",
+"lat": 5.8895,
+"lon": 6.7242,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "bombing",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00606",
+"kind": "missing",
+"date": "2026-10-02T03:33",
+"title": "Tyomu in Benue State is currently in serious distress following the abduction of our brothers, sisters and…",
+"text": "",
+"country": "NGA",
+"state": "Benue",
+"lga": "Gboko",
+"village": "Tyomu",
+"lat": 7.3637,
+"lon": 8.8904,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 68,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00605",
+"kind": "success",
+"date": "2026-10-01T15:31",
+"title": "Troops arrest suspected ISWAP member, recover ₦396,200 in…",
+"text": "",
+"country": "NGA",
+"state": "Yobe",
+"lga": "",
+"village": "",
+"lat": 12.3,
+"lon": 11.45,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00603",
+"kind": "missing",
+"date": "2026-10-01T12:46",
+"title": "Corpers kidnapped dis morning on there way to Lagos from Akwa…",
+"text": "",
+"country": "NGA",
+"state": "Lagos",
+"lga": "",
+"village": "",
+"lat": 6.55,
+"lon": 3.55,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 69,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00602",
+"kind": "rescued",
+"date": "2026-10-01T09:18",
+"title": "Troops of 17 brigade under Operation FANSAN YAMMA have rescued five abducted women, including a mother and…",
+"text": "infant, around Madaci Forest in Sabuwa LGA, Katsina State.",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Sabuwa",
+"village": "",
+"lat": 11.3498,
+"lon": 7.0579,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 5,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00601",
+"kind": "success",
+"date": "2026-10-01T03:30",
+"title": "Captured kidnappers who have been terrorizing Aloji community in Ofu LG, Kogi state",
+"text": "About 6 of them have been captured so far.",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Ofu",
+"village": "Aloji",
+"lat": 7.3221,
+"lon": 7.0115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00600",
+"kind": "success",
+"date": "2026-10-01T01:58",
+"title": "Vigilantes under the command of Sadiq Mu’azu, the Tsaure area commander in Shanono LGA, Kano State, have…",
+"text": "tedly arrested a man identified as Sulaiman Fulani in Toronya community of the LGA. Local sources said he was allegedly inviting bandits into the area to carry out attacks.",
+"country": "NGA",
+"state": "Kano",
+"lga": "Shanono",
+"village": "Toronya",
+"lat": 12.0749,
+"lon": 7.9632,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00598",
+"kind": "missing",
+"date": "2026-09-29T15:35",
+"title": "Its been 137 days, since 42 innocent students were abducted in Borno State💔💔💔",
+"text": "",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 42,
+"days": 71,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00596",
+"kind": "success",
+"date": "2026-09-29T05:48",
+"title": "The son of the District Head of Karaduwa in Funtua LGA, Katsina State, has reportedly been arrested over…",
+"text": "ations of supplying ammunition to suspected bandits. We will fish u all out💪💪💪",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Funtua",
+"village": "",
+"lat": 11.456,
+"lon": 7.3043,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00595",
+"kind": "rescued",
+"date": "2026-09-29T02:48",
+"title": "*OPERATION FANSAN YAMMA TROOPS AVERT MAJOR KIDNAP ATTEMPT IN ZAMFARA RESCUE 41 TRAVELERS*",
+"text": "Troops of Sector 2 Operation FANSAN YAMMA in a prompt and decisive action have rescued 41 travelers who were abducted after their vehicle broke down along a major highway in Tsafe Local Government Area, Zamfara State. Preliminary reports indicated that the commercial vehicle traveling from Senegal to Kano State, developed a mechanical fault along the highway. Accordingly, bandits took advantage of the situation to…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Tsafe",
+"village": "",
+"lat": 11.8769,
+"lon": 6.9122,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 41,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00592",
+"kind": "missing",
+"date": "2026-09-27T11:40",
+"title": "A woman who escaped from the bandits who abducted people in Dekara, Borgu LGA, Niger State, is sharing what…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 30,
+"days": 73,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00589",
+"kind": "rescued",
+"date": "2026-09-26T11:11",
+"title": "District head rescued from mob attack in Jos…",
+"text": "",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Jos East",
+"village": "",
+"lat": 9.8819,
+"lon": 9.1069,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00582",
+"kind": "rescued",
+"date": "2026-09-24T13:21",
+"title": "This morning, Bungudu LGA Chairman, Hon",
+"text": "Nura Umar Abdullahi, and four other kidnap victims have escaped from terrorists’ captivity and were received by troops of Operation FANSAN YAMMA in the Kaura Namoda area. The victims had been held for a prolonged period. They escaped during an intelligence-led military operation and were taken to a military medical facility for treatment and debriefing. One of them has already been reunited with his family, while…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Bungudu",
+"village": "",
+"lat": 12.0879,
+"lon": 6.5718,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00578",
+"kind": "missing",
+"date": "2026-09-23T08:24",
+"title": "Residents of Mariga Local Government Area of Niger State have shared heartbreaking accounts of their…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mariga",
+"village": "",
+"lat": 10.6856,
+"lon": 5.8115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 77,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00575",
+"kind": "success",
+"date": "2026-09-22T15:52",
+"title": "This morning, troops of Operation FANSAN YAMMA recovered a massive herd of rustled cattle after intercepting…",
+"text": "errorists fleeing Asarara Kaura Community in Kebbe LGA, Sokoto State. The troops responded to credible intelligence and caught up with the terrorists along the Tambuwal–Gadaichi–Gummi axis. The terrorists engaged the troops before fleeing into the bushes with gunshot wounds, abandoning the cattle. The livestock is now in military custody and will be handed over after verification to ensure it gets back to the…",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Kebbe",
+"village": "",
+"lat": 11.89,
+"lon": 4.6989,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "gunfire",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00568",
+"kind": "rescued",
+"date": "2026-09-20T04:46",
+"title": "GOOD NEWS: On Friday morning, troops of Operation FANSAN YAMMA rescued three wounded civilians after engaging…",
+"text": "bandits along the Dampo–Rumba Road in Bakura LGA, Zamfara State. The troops also recovered 117 cows, two donkeys, a goat and five cow skins from suspected rustlers around Magami, and recovered a stolen Toyota Camry in Tsafe. Kudos to the troops for responding quickly and keeping the pressure on criminal elements.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Bakura",
+"village": "",
+"lat": 12.6165,
+"lon": 5.8459,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "cattle_rustling",
+"count": 3,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00566",
+"kind": "hero",
+"date": "2026-09-19T09:41",
+"title": "Lieutenant Colonel Muhammad Abu Ali fell defending Abadam",
+"text": "This is a Central mosque of Mallam. Fatori We're Lieutenant Colonel Muhammad Abu Ali was killed in Mallam Fatori, a border town in the Abadam local government area of northern Borno State, Nigeria. This is a very dangerous Location 💔 we will never forget you sir RIP sir🫡",
+"country": "NGA",
+"state": "Borno",
+"lga": "Abadam",
+"village": "",
+"lat": 13.404,
+"lon": 13.3185,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 1,
+"unit": "Army",
+"names": [
+"Lieutenant Colonel Muhammad Abu Ali"
+],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00564",
+"kind": "success",
+"date": "2026-09-17T08:56",
+"title": "Katsina Community Watch Corps (C-Watch) has arrested a procurement officer linked to notorious bandit leader Kachalla Muhammadu (Maha)",
+"text": "The suspect, who was living among ordinary residents, operated unnoticed while coordinating the purchase of rifles, motorcycles and other supplies for the criminal group. In a video recorded after his arrest below, the suspect admit his alleged role in receiving funds from bandits and arranging the procurement of materials for them.",
+"country": "NGA",
+"state": "Katsina",
+"lga": "",
+"village": "",
+"lat": 12.4,
+"lon": 7.6,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00562",
+"kind": "hero",
+"date": "2026-09-16T06:11",
+"title": "2 security officers fell defending Benue",
+"text": "2 officers killed in ayilamo Benue…",
+"country": "NGA",
+"state": "Benue",
+"lga": "",
+"village": "",
+"lat": 7.35,
+"lon": 8.75,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 2,
+"unit": "Security forces",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00559",
+"kind": "missing",
+"date": "2026-09-15T06:59",
+"title": "This is sad 😔💔 Two people have reportedly been killed and several others kidnapped after suspected bandits…",
+"text": "",
+"country": "NGA",
+"state": "Imo",
+"lga": "Owerri West",
+"village": "",
+"lat": 5.4368,
+"lon": 6.9754,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 85,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00549",
+"kind": "missing",
+"date": "2026-09-11T02:30",
+"title": "This one was kidnapped yesterday along zuru to…",
+"text": "",
+"country": "NGA",
+"state": "FCT",
+"lga": "",
+"village": "",
+"lat": 8.9,
+"lon": 7.2,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 1,
+"days": 89,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00548",
+"kind": "missing",
+"date": "2026-09-10T15:17",
+"title": "This morning, bandits attacked Girkau village in Kebbe LGA of Sokoto State, killing Mallam Samaila Abdullahi Girkau and abducting Bala A",
+"text": "",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Kebbe",
+"village": "Girkau",
+"lat": 11.89,
+"lon": 4.6989,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 90,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00547",
+"kind": "success",
+"date": "2026-09-10T13:25",
+"title": "Troops arrest terrorist kingpin, ammunition courier, logistics supplier in…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00545",
+"kind": "success",
+"date": "2026-09-10T02:00",
+"title": "Immigration authorities reportedly arrested two suspected Fulani kidnappers in Adamawa State and recovered ₦34 million",
+"text": "Preliminary investigations suggest they may be linked to a larger criminal network. Criminality should never be defended or ignored. Community leaders, stakeholders, and responsible citizens must continue to speak out against kidnappers, bandits, and other criminals wherever they come from. Failure to confront these elements only risks damaging the reputation of innocent people within the wider community.",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "",
+"village": "",
+"lat": 9.33,
+"lon": 12.4,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 2,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00543",
+"kind": "success",
+"date": "2026-09-09T15:18",
+"title": "Troops of Sector 2, Operation FANSAN YAMMA, conducting counter-terrorism and anti-banditry operations, have…",
+"text": "utralized a suspected terrorist along the Sokoto-Zamfara border axis. While deployed at Galadi in Sokoto State, troops intercepted a group of armed terrorists on motorcycles attempting to cross into Shinkafi Local Government Area of Zamfara State. The troops immediately engaged the insurgents with superior firepower, neutralizing one terrorist while others fled. Upon search of the neutralised combatant, troops…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Shinkafi",
+"village": "",
+"lat": 13.0332,
+"lon": 6.4517,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "displacement",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00541",
+"kind": "rescued",
+"date": "2026-09-09T01:21",
+"title": "GOOD NEWS: Yesterday evening, troops of Operation FANSAN YAMMA rescued 12 kidnapped civilians and stopped an…",
+"text": "ttempted abduction in separate operations in Kaura Namoda and Tsafe LGAs of Zamfara State. In Tsohon Tasha, Kaura Namoda, troops responded to a distress call after terrorists entered a residence. They engaged the attackers, forcing them to flee across a nearby river and abandon six victims, who were later reunited with their families. In Tsafe, troops monitoring the Main Supply Route spotted terrorists trying to…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Kaura Namoda",
+"village": "Kwanoni",
+"lat": 12.511,
+"lon": 6.6013,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 12,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00540",
+"kind": "success",
+"date": "2026-09-08T13:01",
+"title": "ISWAP conducted an attack last night against the Nigerian army in Pulka, Borno State, the attack was…",
+"text": "y repelled and the army engaged the terrorists with airstrikes and rocket fire.",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00539",
+"kind": "missing",
+"date": "2026-09-08T03:43",
+"title": "Last night, bandits stormed Pambegua town in Kubau LGA of Kaduna State on foot and abducted several…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kubau",
+"village": "Pambegua",
+"lat": 10.8766,
+"lon": 8.3569,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 92,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00538",
+"kind": "success",
+"date": "2026-09-07T02:45",
+"title": "Troops of Sector 2 Joint Task Force North West Operation FANSAN YAMMA have successfully intercepted a…",
+"text": "d terrorist logistics supplier and confiscated a major consignment of logistics support to terrorists as part of continued efforts to degrade criminal infrastructure and deny freedom of action to armed groups in the the North West region region. The troops conducted a stop and search operation along the Gurbi–Zurmi transit corridor linking Katsina and Zamfara States. During the operation, troops intercepted a…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Zurmi",
+"village": "",
+"lat": 12.8455,
+"lon": 6.7668,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00535",
+"kind": "success",
+"date": "2026-09-05T10:44",
+"title": "Troops neutralise terrorist, recover four motorcycles in…",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "",
+"village": "",
+"lat": 12.4,
+"lon": 7.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00534",
+"kind": "rescued",
+"date": "2026-09-05T01:42",
+"title": "TWO KIDNAP VICTIMS RESCUED IN KATSINA 🔥🇳🇬",
+"text": "Yesterday evening, troops of 17 Brigade, Operation FANSAN YAMMA, rescued two men abducted along the Dandume–Damari axis in Katsina State. The troops encountered an armed group in Sabuwa LGA, engaged them, and forced them to flee. A follow-up search led to the rescue of the two victims and the recovery of two motorcycles. The victims are now receiving care before being reunited with their families. This rescue…",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Dandume",
+"village": "",
+"lat": 11.4096,
+"lon": 7.2052,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 2,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00533",
+"kind": "success",
+"date": "2026-09-04T12:51",
+"title": "GOOD NEWS: One of the bandits who attacked Funtua town, Katsina State, last night has been arrested in Mahuta",
+"text": "He was found with a motorcycle and an AK-47 rifle after security forces pushed the bandits out of Funtua following a gun battle. Thankfully, there were no reports of anyone being killed, abducted or kidnapped in the town. Kudos to the security forces for their quick response and courage. Their intervention helped prevent what could have been a much worse situation.",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Funtua",
+"village": "Funtua",
+"lat": 11.456,
+"lon": 7.3043,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00532",
+"kind": "rescued",
+"date": "2026-09-04T10:33",
+"title": "GOOD NEWS: Yesterday morning, troops of Sector 2 Operation FANSAN YAMMA, working with the Nigeria Police,…",
+"text": "rtedly foiled a bandit attack along the Dandume–Sheme Road in Katsina State and rescued three kidnapped victims. The troops responded to a distress call, engaged the bandits and forced them to flee into the bushes, with some reportedly sustaining gunshot wounds. The three rescued victims were identified as Mutairu Adamu, 58; Yusufa Habibu, 25; and Aminu Musa, 22. Two vehicles abandoned by the attackers were also…",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Dandume",
+"village": "",
+"lat": 11.4096,
+"lon": 7.2052,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 3,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00530",
+"kind": "missing",
+"date": "2026-09-03T23:48",
+"title": "Security forces have captured a lakurawa terrorist suspected to be involved in the massacre and mass…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 97,
+"group": "lakurawa",
+"sensitive": false
+},
+{
+"id": "E00526",
+"kind": "success",
+"date": "2026-09-01T05:04",
+"title": "Zamfara State Community Protection Guards (CPG) have arrested bandit informants, with several newly acquired…",
+"text": "alkie-talkies recovered from them. The informants were allegedly providing intelligence and other forms of support to bandits. Also arrested were a traditional healer, a medical practitioner treating injured bandits and a fake lawyer. This is a reminder that banditry is not sustained by gunmen alone. Civilian support networks can provide the intelligence, communication, medical care and other assistance that keep…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "gunfire",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00525",
+"kind": "rescued",
+"date": "2026-08-31T16:46",
+"title": "Security forces have rescued kidnapped victims, including 15 National Youth Service Corps (NYSC) members,…",
+"text": "owing a joint search-and-rescue operation in a forest area between Egume and Ochaja in Dekina Local Government Area of Kogi State. The victims were abducted after bandits attacked and kidnapped road users along the Alloma–Ejule–Itobe road in Kogi State on Aug. 26.",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Dekina",
+"village": "",
+"lat": 7.5625,
+"lon": 7.1808,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00523",
+"kind": "rescued",
+"date": "2026-08-30T10:33",
+"title": "This is how Alhaji Yusuf Nadabo Chiromawa, the Sarkin Noma of Kano State, was brought back into the community…",
+"text": "on a motorcycle this morning after being rescued from the bandits who abducted him last night. He was rescued through the combined efforts of soldiers and local vigilantes.",
+"country": "NGA",
+"state": "Kano",
+"lga": "",
+"village": "",
+"lat": 11.75,
+"lon": 8.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00522",
+"kind": "success",
+"date": "2026-08-30T05:39",
+"title": "Troops of Joint Task Force North West Operation FANSAN YAMMA sustained offensive operation against terrorists…",
+"text": "in Katsina State, neutralising a key terrorist lieutenant and recovering machine GUNS, arms, ammunition and other items during ongoing clearance operations on 29 August 2026. Troops of Sector 2, while conducting clearance operations in identified terrorist enclaves within Matazu Local Government Area, encountered stiff resistance from armed terrorists. Troops however, responded decisively and engaged the terrorists…",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Matazu",
+"village": "",
+"lat": 12.2437,
+"lon": 7.6388,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "displacement",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00521",
+"kind": "success",
+"date": "2026-08-30T02:24",
+"title": "Troops of the Joint Task Force (North East), Operation HADIN KAI, have foiled a terrorist attack on Kukawa…",
+"text": "n, Borno State, neutralising at least 26 terrorists and destroying 10 motorcycles during coordinated ground and air operations. The terrorists attacked troops of 101 Special Forces Battalion at about 10:50pm on August 28, 2026, but were repelled by effective ground fire and forced to withdraw towards the Cross Kauwa axis. As the terrorists fled on motorcycles, the Air Component, supported by Multi-National Joint…",
+"country": "NGA",
+"state": "Borno",
+"lga": "Kukawa",
+"village": "Kukawa",
+"lat": 13.06,
+"lon": 13.7188,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00519",
+"kind": "hero",
+"date": "2026-08-29T02:52",
+"title": "2 security officers fell defending Riyom",
+"text": "There's a situation report in Riyom, plateau state. On Sunday 16th August, 2 DSS officers were killed by the Fulani militias and their corps are still in the mortuary. Within three months in Riyom District 44 youths have been unalive without any form of provocation and the killings are still ongoing😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Riyom",
+"village": "",
+"lat": 9.5762,
+"lon": 8.6911,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 2,
+"unit": "Security forces",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00518",
+"kind": "success",
+"date": "2026-08-28T08:33",
+"title": "Bandits took a nasty beating against the security forces in Rabah axis of sokoto, the heavy fighting which…",
+"text": "ted from yesterday night to this morning smoked alot of bandits, some bandits tried to escape through Rabah town but got mob justice..... This captured bandit was cut into parts",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Rabah",
+"village": "Rabah",
+"lat": 13.0006,
+"lon": 5.7544,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "displacement",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00517",
+"kind": "success",
+"date": "2026-08-28T03:50",
+"title": "Troops of the Nigerian Army in a joint operation with a tactical team killed 21 Boko Haram terrorists during…",
+"text": "night raid on their camp around Kopre Mountain, Hong LGA, Adamawa State. The operation, conducted between 1:30 a.m. on Aug. 26 and 4:10 a.m. on Aug. 27 following credible intelligence, saw troops storm the enclave by stealth and launch a coordinated assault. 21 terrorists were neutralized while others fled with gunshot wounds as the entire camp was destroyed",
+"country": "NGA",
+"state": "Adamawa",
+"lga": "Hong",
+"village": "",
+"lat": 10.3072,
+"lon": 12.9285,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00513",
+"kind": "success",
+"date": "2026-08-26T10:56",
+"title": "The bandits who attacked Jaga and Nasarawa communities in Mai Nika Ward, Gwarzo LGA of Kano State, reportedly…",
+"text": "killed one person, injured another, stole a motorcycle and rustled a large number of cattle. As they were withdrawing from the Gwarzo axis, troops ambushed them, killing several bandits. Six bodies were left at the scene, while some others were arrested. Weapons, motorcycles and the rustled livestock were also recovered. Thankfully, no troop casualties were reported.",
+"country": "NGA",
+"state": "Kano",
+"lga": "Gwarzo",
+"village": "",
+"lat": 11.9014,
+"lon": 7.9491,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00512",
+"kind": "success",
+"date": "2026-08-25T05:46",
+"title": "The Nigerian Army have arrested a 30 year old woman identified as Halima Ibrahim for allegedly supplying firearms to bandits",
+"text": "The soldiers reportedly carried out an operation in a forest hideout used by kidnappers in Kisayi, Bassa Local Government Area of Plateau State. where they arrested Halima as she was allegedly attempting to flee, She was reportedly found with an AK-47 rifle.",
+"country": "NGA",
+"state": "Plateau",
+"lga": "Bassa",
+"village": "",
+"lat": 10.0836,
+"lon": 8.7955,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00510",
+"kind": "success",
+"date": "2026-08-24T14:13",
+"title": "Troops have repelled an attack by suspected terrorists on their position at Dekara District in Borgu Local…",
+"text": "ernment Area of Niger State, following an earlier attack on the community that reportedly left several people abducted and others killed. Dekara, located on the fringes of the Kainji Lake National Park and close to the Nigeria–Benin Republic border, is considered a difficult-to-access area and has reportedly been exploited as a mobility corridor by terrorist elements operating within the park’s forest.",
+"country": "NGA",
+"state": "Niger",
+"lga": "Borgu",
+"village": "",
+"lat": 10.2914,
+"lon": 4.1631,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00509",
+"kind": "missing",
+"date": "2026-08-24T04:43",
+"title": "Residents of New Millennium City, Kaduna State, say they feel abandoned as kidnappers continue to pick people…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 107,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00507",
+"kind": "missing",
+"date": "2026-08-22T15:00",
+"title": "Armed bandits have abducted a police academy official from Wudil, Kano, while en route to Kebbi…",
+"text": "",
+"country": "NGA",
+"state": "Kano",
+"lga": "Wudil",
+"village": "",
+"lat": 11.7638,
+"lon": 8.8743,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 109,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00503",
+"kind": "hero",
+"date": "2026-08-20T16:45",
+"title": "24 soldiers fell in the line of duty",
+"text": "JNIM continues to ramp up its attacks across the Sahel. On August 19, dozens of Burkinabe soldiers and VDP fighters were killed in a major attack in Burkina Faso",
+"country": "BFA",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 12.24,
+"lon": -1.56,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 24,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00501",
+"kind": "success",
+"date": "2026-08-17T02:15",
+"title": "TROOPS REPEL ISWAP ATTACK ON FOB MANDARAGIRAU IN BORNO, NEUTRALISE SEVERAL…",
+"text": "",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00497",
+"kind": "missing",
+"date": "2026-08-15T13:36",
+"title": "Hajiya Luba from Sabon Birni is in tears after her pregnant daughter was abducted",
+"text": "",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Sabon Birni",
+"village": "",
+"lat": 13.4917,
+"lon": 6.2635,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 116,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00491",
+"kind": "missing",
+"date": "2026-08-13T02:33",
+"title": "According to reports, Kidnappers were observed operating along Ajaokuta–Anyigba Road in Kogi State",
+"text": "",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Ajaokuta",
+"village": "",
+"lat": 7.5067,
+"lon": 6.5665,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 118,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00488",
+"kind": "missing",
+"date": "2026-08-12T09:37",
+"title": "Ishaka Muhammad from Maru local Government of Zamfara State and sadik Umar among other captives are pleading…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Maru",
+"village": "",
+"lat": 11.531,
+"lon": 6.3627,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 119,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00484",
+"kind": "rescued",
+"date": "2026-08-11T14:40",
+"title": "Operation FANSAN YAMMA troops have rescued 18 abducted persons, including Alhaji Aminu Dayau and his…",
+"text": "after responding to a distress call around Sabon Gari, Kaura Namoda LGA. Efforts continue to rescue the remaining captives.",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Sabon Gari",
+"village": "",
+"lat": 11.1666,
+"lon": 7.7048,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 18,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00483",
+"kind": "rescued",
+"date": "2026-08-11T12:35",
+"title": "How Troops Rescue 16 Kidnap Victims, Including Four Children, in…",
+"text": "",
+"country": "NGA",
+"state": "Kogi",
+"lga": "",
+"village": "",
+"lat": 7.75,
+"lon": 6.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00482",
+"kind": "rescued",
+"date": "2026-08-11T10:34",
+"title": "Catholic Church kidnappers Apprehended as victims Regain freedom",
+"text": "The kidnappers of St Joseph Catholic Church, Inoyi- Affa in Udi LGA of Enugu state,on August 2, 2026, have been apprehended",
+"country": "NGA",
+"state": "Enugu",
+"lga": "Udi",
+"village": "",
+"lat": 6.4838,
+"lon": 7.3515,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00481",
+"kind": "success",
+"date": "2026-08-09T13:50",
+"title": "MILITARY AIRSTRIKES NEUTRALISE SEVERAL TERRORISTS, DESTROY LOGISTICS CARTS IN…",
+"text": "",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00479",
+"kind": "success",
+"date": "2026-08-08T15:25",
+"title": "“Hunger and prolonged hardship pushed me into banditry and kidnapping,” a bandit militant arrested by…",
+"text": "es in Mariga LGA, Niger State, said. The bandit was among those apprehended this week while out on an operation. His claim offers another insight into some of the factors that may contribute to recruitment into criminal networks. But hardship cannot justify kidnapping, banditry or attacks on innocent civilians.",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mariga",
+"village": "",
+"lat": 10.6856,
+"lon": 5.8115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00476",
+"kind": "success",
+"date": "2026-08-07T09:31",
+"title": "Residents of Kajiji in Sokoto State reportedly arrested a young man suspected of being a bandits' informant",
+"text": "According to reports, the suspect allegedly maintained contact with bandits, providing information used to facilitate attacks and spread terror in the area.",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "",
+"village": "",
+"lat": 13.05,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00474",
+"kind": "missing",
+"date": "2026-08-06T09:57",
+"title": "Last night, bandits stormed the home of Muhammad Umar Shema in Suru, Dakingari LGA of Kebbi State, brutally…",
+"text": "",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Suru",
+"village": "",
+"lat": 11.8006,
+"lon": 4.0983,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 125,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "F-kainji-2026-08",
+"kind": "rescued",
+"date": "2026-08-05T12:00",
+"title": "308 kidnapped people freed in a security operation",
+"text": "Nigerian authorities announced that more than 300 people kidnapped in different parts of the country were freed in an intelligence-led operation, many of them from the Kainji Lake National Park forest.",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"lat": 10.0,
+"lon": 4.6,
+"count": 308,
+"sources": [
+{
+"name": "Al Jazeera",
+"url": "https://www.aljazeera.com/news/2026/8/5/nigeria-announces-rescue-of-308-kidnapped-citizens"
+}
+],
+"featured": true,
+"village": "",
+"sensitive": false,
+"image": "https://www.aljazeera.com/wp-content/uploads/2026/08/2026-08-04T193540Z_1306600256_RC2I7LA8H5U7_RTRMADP_3_NIGERIA-MILITARY-1785968014.jpg?resize=1920%2C1440",
+"image_credit": "Al Jazeera"
+},
+{
+"id": "E00466",
+"kind": "success",
+"date": "2026-07-30T13:40",
+"title": "JNIM conducted an attack early this morning against two positions of the Nigerien 🇳🇪 army in Torodi, Tillaberi region in western Niger",
+"text": "According to pro-government sources the attack was successfully repelled and dozens of insurgents neutr@lized, footage showing corpses and captured weapons is circulating.",
+"country": "NER",
+"state": "Tillabéri",
+"lga": "",
+"village": "",
+"lat": 13.12,
+"lon": 1.8,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00465",
+"kind": "missing",
+"date": "2026-07-30T13:12",
+"title": "SAD DEVELOPMENT: Families of three abductees from Gasalodi community in Tambuwal LGA of Sokoto State remain…",
+"text": "",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Tambuwal",
+"village": "Gasalodi",
+"lat": 12.3728,
+"lon": 4.8133,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 5,
+"days": 132,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00464",
+"kind": "success",
+"date": "2026-07-29T14:09",
+"title": "Another bandit has reportedly been identified among those killed during the failed attack on Guga in Bakori LGA, Katsina State",
+"text": "Local sources in Tsafe LGA, Zamfara State, identified him as Babay, who was part of the armed groups operating in the axis. Sources say he joined the retaliatory mission mobilised by Idi Abasu Aiki, but never made it back. Babay becomes the second known member of the group, after Iliya Mai Rasha, to have been killed during the operation, which was repelled by local vigilantes with reinforcement from troops of the 17…",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Bakori",
+"village": "",
+"lat": 11.6444,
+"lon": 7.4303,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00451",
+"kind": "rescued",
+"date": "2026-07-20T05:07",
+"title": "Them come in the dead of night hoping to repeat another tragedy. Instead, our troops gave them the welcome they never expected. 💥",
+"text": "ISWAP terrorists attempted to abduct 46 students in Monguno, but Operation HADIN KAI 🇳🇬 and the Nigeria Police 👮🏾‍♂️ stood their ground, rescued all 46 students ✅, and sent the terrorists fleeing in confusion. 🏃🏾‍♂️💨 Sadly, innocent lives were lost during the attack. 🕊️💔 May the souls of the departed rest in peace, and may God comfort their families. 🙏🏾 To our gallant troops, we salute your courage. 🫡🇳🇬 Nigeria…",
+"country": "NGA",
+"state": "Borno",
+"lga": "Monguno",
+"village": "",
+"lat": 12.5515,
+"lon": 13.6505,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 46,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00449",
+"kind": "missing",
+"date": "2026-07-18T08:02",
+"title": "This bandit received a huge ransom payment yesterday, and shortly after recieving the huge amount of ransom…",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "",
+"village": "",
+"lat": 12.4,
+"lon": 7.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 144,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00445",
+"kind": "rescued",
+"date": "2026-07-17T00:20",
+"title": "DSS, Security Operatives Rescue Two Abducted Children in Kwara, Kill Two…",
+"text": "",
+"country": "NGA",
+"state": "Kwara",
+"lga": "",
+"village": "",
+"lat": 8.9,
+"lon": 4.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00442",
+"kind": "success",
+"date": "2026-07-15T14:37",
+"title": "Today, Alhaji Nuhu Gidan Bara’u was killed by bandits in the Na’ alma axis of Malumfashi LGA",
+"text": "He was a brave man, well known for fighting off and repelling bandit attacks in the Malumfashi area. May Allah (SWT) forgive his shortcomings and grant him the highest level in Paradise. And may Allah (SWT) curse these vile, heartless bandits, may His wrath descend upon them, may their paths be destroyed, and may they taste the fiercest torment in this life and the next. Amin 🙏",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Malumfashi",
+"village": "",
+"lat": 11.8662,
+"lon": 7.6552,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00436",
+"kind": "missing",
+"date": "2026-07-14T05:40",
+"title": "Today marks their 100th day in captivity",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kachia",
+"village": "Ariko",
+"lat": 9.8436,
+"lon": 7.6514,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 37,
+"days": 148,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00432",
+"kind": "missing",
+"date": "2026-07-11T11:55",
+"title": "D way dey treat kidnappers in Gambia…",
+"text": "",
+"country": "GMB",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 13.44,
+"lon": -15.31,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 151,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00431",
+"kind": "missing",
+"date": "2026-07-11T05:13",
+"title": "🇳🇬 Watch these 2 videos 📹 carefully",
+"text": "",
+"country": "NGA",
+"state": "Ekiti",
+"lga": "",
+"village": "",
+"lat": 7.7,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 151,
+"group": null,
+"sensitive": false
+},
+{
+"id": "F-oyo-oriire-2026",
+"pin": true,
+"kind": "rescued",
+"date": "2026-07-10T17:00",
+"title": "Oriire school abduction: pupils and teachers freed after 56 days",
+"text": "Gunmen abducted pupils and teachers from three schools in Oriire LGA, Oyo State, on 15 May 2026. While in captivity the school principal was shown in videos made by the kidnappers, pleading for help. The remaining captives were rescued about 10 July and handed to the state government. Two teachers were killed in captivity. After her release the principal described the ordeal to reporters and thanked the security agencies and everyone who prayed for them.",
+"country": "NGA",
+"state": "Oyo",
+"lga": "Oriire",
+"lat": 8.15,
+"lon": 4.3,
+"count": 44,
+"sources": [
+{
+"name": "Nigerian Tribune",
+"url": "https://tribuneonlineng.com/breaking-kidnapped-oyo-pupils-teachers-regain-freedom/"
+},
+{
+"name": "ThisDay",
+"url": "https://www.thisdaylive.com/2026/07/13/rescued-oyo-school-principal-recounts-ordeal/"
+},
+{
+"name": "The Guardian Nigeria",
+"url": "https://guardian.ng/news/alamu-recounts-oriire-abductees-harrowing-56-day-ordeal-in-captivity/"
+},
+{
+"name": "Daily Trust (her appeal from captivity)",
+"url": "https://dailytrust.com/oyo-principal-speaks-from-kidnappers-den-begs-fg-makinde-for-rescue/"
+}
+],
+"media_note": "The videos of the principal were made by the kidnappers to press for ransom, so End It links to news reports about them instead of showing the videos.",
+"featured": true,
+"village": "",
+"sensitive": false,
+"image": "https://tribuneonlineng.com/wp-content/uploads/2026/07/Oyo-pupils.jpeg",
+"image_credit": "Nigerian Tribune"
+},
+{
+"id": "E00430",
+"kind": "missing",
+"date": "2026-07-10T15:23",
+"title": "Today marks 56 days since 40 Mussa school children were abducted in Askira Uba LGA of Borno State",
+"text": "",
+"country": "NGA",
+"state": "Borno",
+"lga": "Askira Uba",
+"village": "",
+"lat": 10.6626,
+"lon": 12.9422,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 40,
+"days": 152,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00425",
+"kind": "success",
+"date": "2026-07-08T16:24",
+"title": "The terrorists involved in violent attacks may be operating under the influence of drugs",
+"text": "A bandit captured in Anka was said to have taken substances before emerging from a forest hideout and stumbling into town, where residents apprehended him. The security crisis in Northern Nigeria continues to demand urgent action, stronger intelligence and community cooperation. May peace return to the region. But a critical question remains; what will become of these criminals if civilians stop protecting,…",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Anka",
+"village": "",
+"lat": 11.9402,
+"lon": 6.0114,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00422",
+"kind": "success",
+"date": "2026-07-07T09:01",
+"title": "Security forces in Dogon Kade community of Kaura Namoda LGA, Zamfara, repelled terrorists attack and…",
+"text": "ed scores of terrorists, including Tukur, a junior brother to Kachallah Shehu Bagewai. Sadly, one security personnel lost his life.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Kaura Namoda",
+"village": "Dogon Kade",
+"lat": 12.511,
+"lon": 6.6013,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00420",
+"kind": "success",
+"date": "2026-07-06T08:55",
+"title": "Vigilantes in Mariga Local Government Area of Niger State have apprehended a bandit and informant",
+"text": "According to the suspect in the video claimed, he is from Dan Layi community in Bena District, Danko-Wasagu LGA of Kebbi State. He is also alleged to have been among the bandits involved in the attack on Kotonkoro town, during which the village head and his eldest son were abducted.",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mariga",
+"village": "Dan Layi",
+"lat": 10.6856,
+"lon": 5.8115,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00419",
+"kind": "success",
+"date": "2026-07-06T04:06",
+"title": "Three 3days ago a bandit horde loyal to Dogo Gyde travelled from Zamfara - Niger State, where they carried…",
+"text": "an attack against the Lakurawa terrorist in Ibbi forest in Mashegu LGA, Niger State. 2days ago a Tiktoker identified the location where the bandit horde route and commented Wawa which is within Borgu LGA, Niger State and the bandit responded with a video of the area. A confirmation that Kachalla Ali and Dogo Gyde's men are now in Wawa axis which is a buffer zone between Ibbi forest and the Kianji National Park. The…",
+"country": "NGA",
+"state": "Niger",
+"lga": "Mashegu",
+"village": "",
+"lat": 9.8794,
+"lon": 5.2577,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00417",
+"kind": "missing",
+"date": "2026-07-05T13:48",
+"title": "See dem airlifting Bandits😭😭",
+"text": "",
+"country": "NGA",
+"state": "Oyo",
+"lga": "",
+"village": "",
+"lat": 8.1,
+"lon": 3.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 157,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00413",
+"kind": "rescued",
+"date": "2026-07-04T12:33",
+"title": "After weeks in captivity, the kidnapped victims from Eda-Oniyo Ekiti have finally regained freedom",
+"text": "",
+"country": "NGA",
+"state": "Ekiti",
+"lga": "",
+"village": "",
+"lat": 7.7,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00410",
+"kind": "missing",
+"date": "2026-07-03T10:44",
+"title": "Last night, bandits attacked Dauran town in Zurmi LGA of Zamfara State, burning down the home of community…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Zurmi",
+"village": "Dauran",
+"lat": 12.8455,
+"lon": 6.7668,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 159,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00401",
+"kind": "rescued",
+"date": "2026-07-01T09:20",
+"title": "Nana Batula, wife of Sagir Umar, who was abducted alongside her children after bandits unalived her husband…",
+"text": "ring the attack in Tsafe LGA of Zamfara State on d 1st of June 2026, regained her freedom yesterday evening alongside her children",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Tsafe",
+"village": "",
+"lat": 11.8769,
+"lon": 6.9122,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00397",
+"kind": "hero",
+"date": "2026-06-30T13:34",
+"title": "2 community guards fell defending Kankara",
+"text": "One of the two Professional Hunters (Vigilantes), Ibrahim, who were killed during a gun battle with bandits…. Ketare, Kankara Local Government Area, is seen taking part in a parade before his final mission. The two hunters reportedly lost their lives in the line of duty while confronting the attackers. May their souls rest in peace, and may almighty Allah grant strength and comfort to their families and colleagues. W",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Kankara",
+"village": "",
+"lat": 11.9706,
+"lon": 7.398,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 2,
+"unit": "Community guards",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00396",
+"kind": "success",
+"date": "2026-06-30T13:24",
+"title": "“We will not negotiate with bandits",
+"text": "Anyone I catch negotiating with them will be arrested,” says Yahaya Abubakar Yari, chairman of Talata Mafara Local Government Area in Zamfara State, signaling a hardline stance against any local peace deals with bandits.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Talata Mafara",
+"village": "",
+"lat": 12.3622,
+"lon": 6.0572,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00395",
+"kind": "success",
+"date": "2026-06-30T10:47",
+"title": "JNIM conducted an attack early this morning against two positions of the Nigerien army in Torodi, Tillaberi…",
+"text": "gion in western Niger, according to pro-government sources the attack was successfully repelled and dozens of insurgents neutralized, footage showing corpses and captured weapons is circulating.",
+"country": "NER",
+"state": "Tillabéri",
+"lga": "",
+"village": "",
+"lat": 13.12,
+"lon": 1.8,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00393",
+"kind": "rescued",
+"date": "2026-06-29T14:45",
+"title": "Troops Rescue 10 Abducted NECO Candidates, Teachers After ISWAP Attack on Borno School",
+"text": "I swear to God , this whole was scripted. . How did dey pass at first?",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00392",
+"kind": "rescued",
+"date": "2026-06-29T11:31",
+"title": "Good news",
+"text": "The local vigilante men and d military went after d Boko Haram dat kidnapped our school children in Lassa community, askira Uba LGA of Borno State and we can confirm to u dat 7 persons have been rescued. See d community people celebrating 💪",
+"country": "NGA",
+"state": "Borno",
+"lga": "Askira Uba",
+"village": "Lassa",
+"lat": 10.6626,
+"lon": 12.9422,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 7,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00390",
+"kind": "missing",
+"date": "2026-06-28T10:28",
+"title": "Kidnappers killed this man yesterday night in Uduere community ugelli delta state",
+"text": "",
+"country": "NGA",
+"state": "Delta",
+"lga": "",
+"village": "Uduere",
+"lat": 5.7,
+"lon": 6.0,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 14,
+"days": 164,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00383",
+"kind": "rescued",
+"date": "2026-06-26T03:43",
+"title": "Troops of Sector 2, 135 Special Forces Battalion, under Operation HADIN KAI have successfully dismantled a…",
+"text": "/ISWAP terrorists’ roadblock along the Buratai–Kamuya road in Biu Local Government Area of Borno State, rescuing 53 civilians and recovering eight vehicles during a clearance operation conducted on Wednesday, 24 June 2026.",
+"country": "NGA",
+"state": "Borno",
+"lga": "Biu",
+"village": "",
+"lat": 10.8109,
+"lon": 12.1084,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00380",
+"kind": "missing",
+"date": "2026-06-24T17:43",
+"title": "Funeral prayers were conducted today for two people killed in yesterday's bandit attack on Daki Takwas community, Gummi LGA of Zamfara State",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Gummi",
+"village": "Daki Takwas",
+"lat": 12.049,
+"lon": 5.1173,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 168,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00377",
+"kind": "missing",
+"date": "2026-06-23T15:44",
+"title": "Last night, bandits raided Mai Gamji community in Funtua LGA of Katsina State, abducting several residents,…",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Funtua",
+"village": "Mai Gamji",
+"lat": 11.456,
+"lon": 7.3043,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 169,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00376",
+"kind": "missing",
+"date": "2026-06-23T15:38",
+"title": "Alhaji Sabitu Mai Katifu, a well-known businessman in Makarfi LGA of Kaduna State, widely recognized for his…",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Makarfi",
+"village": "Chediya",
+"lat": 11.3029,
+"lon": 7.9426,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 169,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00375",
+"kind": "success",
+"date": "2026-06-23T10:45",
+"title": "This man said his name is Shagari, and he lives in GRA Phase 2 in Kontagora LGA, Niger State",
+"text": "He speaks in Hausa language following an arrest in Kontagora LGA, Niger State. In the video, the person confessed he's into kidnapping activity.",
+"country": "NGA",
+"state": "Niger",
+"lga": "Kontagora",
+"village": "",
+"lat": 10.4075,
+"lon": 5.491,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00370",
+"kind": "success",
+"date": "2026-06-22T15:26",
+"title": "This is Samagi, d terrorist terrorizing Sayaya under matazu lga LGA Katsina State",
+"text": "He was neutralized today💪💪💪💪💪💪",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Matazu",
+"village": "",
+"lat": 12.2437,
+"lon": 7.6388,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00367",
+"kind": "missing",
+"date": "2026-06-22T07:17",
+"title": "4 kidnappers caught in Agurugu, Enugu…",
+"text": "",
+"country": "NGA",
+"state": "Enugu",
+"lga": "",
+"village": "",
+"lat": 6.55,
+"lon": 7.4,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 170,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00359",
+"kind": "rescued",
+"date": "2026-06-20T06:18",
+"title": "People that are with the man recently rescued by troops from kidnappers are appealing for help in identifying…",
+"text": "and reconnecting him with his family. According to those caring for him at the Federal Teaching Hospital in Katsina, the survivor said he is from Matazu, but has been unable to provide further details about his identity or relatives. He is currently receiving medical treatment following his rescue. If you recognize him or have information that could help identify his family, please contact: 08035168269 08139254035",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Matazu",
+"village": "",
+"lat": 12.2437,
+"lon": 7.6388,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00358",
+"kind": "rescued",
+"date": "2026-06-19T17:29",
+"title": "Troops on patrol in Matazu traced the victim’s captors to the hideout of notorious bandit leader Kachalla Muhammadu deep within the forest",
+"text": "During the operation, the hideout was uncovered and destroyed. The rescued victim seen in the earlier post was recovered from the location, while two other captives were sadly found dead.",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Matazu",
+"village": "",
+"lat": 12.2437,
+"lon": 7.6388,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00355",
+"kind": "success",
+"date": "2026-06-19T08:38",
+"title": "🇳🇪Yesterday our Nigerien brother did us all proud",
+"text": "They came out in their droves and apprehended the terrorists that attacked their airport in civilian clothing. They did so with utmost strength and bravery, and we must all commend them fellow Africans.",
+"country": "NER",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 17.61,
+"lon": 8.08,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00354",
+"kind": "missing",
+"date": "2026-06-19T00:46",
+"title": "This are the people kidnapped from Ariko village in kachia lga of kaduna state",
+"text": "",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Kachia",
+"village": "Ariko",
+"lat": 9.8436,
+"lon": 7.6514,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 173,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00352",
+"kind": "missing",
+"date": "2026-06-18T03:02",
+"title": "Guns of the future..... what is happening today in bagega/Anka axis Zamfara is as result of payment of…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Anka",
+"village": "",
+"lat": 11.9402,
+"lon": 6.0114,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 174,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00348",
+"kind": "missing",
+"date": "2026-06-17T01:27",
+"title": "Yesterday June 16, Bandits killed 4 farmers again in Gandi community in Sokoto state, who were simply trying…",
+"text": "",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "",
+"village": "Gandi",
+"lat": 13.05,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 175,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00342",
+"kind": "success",
+"date": "2026-06-16T02:04",
+"title": "Nigerian troops have killed suspected terrorist leader Kachalla Ibrahim Battijo and dismantled parts of his…",
+"text": "twork during a coordinated operation in Kogi State",
+"country": "NGA",
+"state": "Kogi",
+"lga": "",
+"village": "",
+"lat": 7.75,
+"lon": 6.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00338",
+"kind": "hero",
+"date": "2026-06-14T16:52",
+"title": "7 community guards fell defending Niger",
+"text": "7 Vigilante operatives killed in a bandits attack in NIGER STATE…",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 7,
+"unit": "Community guards",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00338",
+"kind": "success",
+"date": "2026-06-14T16:52",
+"title": "7 Vigilante operatives killed in a bandits attack in NIGER STATE…",
+"text": "",
+"country": "NGA",
+"state": "Niger",
+"lga": "",
+"village": "",
+"lat": 9.9,
+"lon": 5.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00337",
+"kind": "missing",
+"date": "2026-06-14T02:44",
+"title": "A woman was held captive at MPAPE ABUJA by her own brother for 4 years after a dispute over cement business",
+"text": "",
+"country": "NGA",
+"state": "FCT",
+"lga": "",
+"village": "",
+"lat": 8.9,
+"lon": 7.2,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 178,
+"group": null,
+"sensitive": false
+},
+{
+"id": "E00336",
+"kind": "missing",
+"date": "2026-06-13T15:51",
+"title": "💔💔Kachalla Maha the notorious b@ndit kingpin was responsible for the abduction of Late Major General Rabe…",
+"text": "",
+"country": "NGA",
+"state": "Katsina",
+"lga": "",
+"village": "",
+"lat": 12.4,
+"lon": 7.6,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"days": 179,
+"group": "bandits",
+"sensitive": false
+},
+{
+"id": "E00318",
+"kind": "rescued",
+"date": "2026-06-07T04:09",
+"title": "Images of release women and children kidnapped by boko haram terrorist in ngoshe, gwoza axis borno state Nigeria",
+"text": "All 416 people were released",
+"country": "NGA",
+"state": "Borno",
+"lga": "Gwoza",
+"village": "",
+"lat": 11.1518,
+"lon": 13.5317,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 416,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00312",
+"kind": "success",
+"date": "2026-06-03T09:48",
+"title": "kudos to Andaha people and security operatives for apprehending two Fulani kidnappers on Monday evening time…",
+"text": "t the andaha market in nasarawa state akwanga Local government",
+"country": "NGA",
+"state": "Nasarawa",
+"lga": "Akwanga",
+"village": "",
+"lat": 9.0007,
+"lon": 8.3439,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00311",
+"kind": "success",
+"date": "2026-06-03T00:12",
+"title": "Nigeria Airforce Uses Drone Intelligence to Arrest Terrorist Logistics Suspect in Lake…",
+"text": "",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 13.35,
+"lon": 13.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00307",
+"kind": "success",
+"date": "2026-06-01T02:11",
+"title": "2025 PAPIRI SCHOOL ABDUCTION: DSS ARRESTS 2 FOREIGNERS, 3 OTHERS IN MAJOR BREAKTHROUGH 🚨🔥🔥",
+"text": "The Department of State Services (DSS) has arrested five persons, including two Nigerien nationals, for their role as arms couriers to the gunmen who attacked St. Mary’s Catholic School in Papiri community, Niger State, on November 21, 2025. Nearly 300 students and staff were abducted in the assault. Recovered from the suspects: ✅ 15 AK‐103 rifles ✅ 15 magazines ✅ 1,434 rounds of 7.62mm live ammunition",
+"country": "NGA",
+"state": "Niger",
+"lga": "Magama",
+"village": "Papiri",
+"lat": 10.3,
+"lon": 4.8,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 5,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00301",
+"kind": "success",
+"date": "2026-05-29T16:03",
+"title": "Situation in ilorin last night 28th-5-2026🌙 at A Division",
+"text": "Some group of northern travelers suspected to be bandit was arrested in ilorin kwara state last night around 11pm in the night ,pls kindly stay safe ,those running business of pickup ,real estate agent ,hookups girls ,business owners ,kindly be careful of calls you received for come over /inspection/pickup and etc 🙏🙏🙏🙏 I do not personally think dey are bandits though 😕.........just stay safe guys🙏🙏",
+"country": "NGA",
+"state": "Kwara",
+"lga": "Ilorin",
+"village": "",
+"lat": 8.478,
+"lon": 4.6368,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00299",
+"kind": "success",
+"date": "2026-05-28T16:30",
+"title": "TROOPS ARREST VIGILANTE MEMBER SPYING FOR ISWAP TeRRoRiST IN YOBE…",
+"text": "",
+"country": "NGA",
+"state": "Yobe",
+"lga": "",
+"village": "",
+"lat": 12.3,
+"lon": 11.45,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00268",
+"kind": "rescued",
+"date": "2026-05-17T11:33",
+"title": "This is how bandits treated an elderly man from Kankara LGA, Katsina State",
+"text": "They held him for months in captivity before eventually collecting ransom for his release. He was later freed and has since returned home to his family.",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Kankara",
+"village": "",
+"lat": 11.9706,
+"lon": 7.398,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00261",
+"kind": "success",
+"date": "2026-05-14T17:41",
+"title": "Boko haram terrorist neutralized in the lake Chad area",
+"text": "Another teenager is amongst the smoked terrorist..",
+"country": "TCD",
+"state": "Lake Chad",
+"lga": "",
+"village": "",
+"lat": 13.3,
+"lon": 14.1,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00250",
+"kind": "hero",
+"date": "2026-05-11T12:24",
+"title": "7 community guards fell defending Gusau",
+"text": "Yesterdays bandits ambush on magami - gusau highway, they ambushed a fully protected massive convoy with…. ts, 7 maiduguri special hunters paid the ultimate price",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Gusau",
+"village": "",
+"lat": 11.9081,
+"lon": 6.657,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": 7,
+"unit": "Community guards",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00247",
+"kind": "hero",
+"date": "2026-05-10T03:58",
+"title": "40 soldiers fell defending Gujba",
+"text": "#ISWAP release footage of Buni Yadi attack. They claimed more dan 40 soldiers were killed, 3 burned vehicles and 45 seized machine gun.😭😭😭😭😭",
+"country": "NGA",
+"state": "Yobe",
+"lga": "Gujba",
+"village": "",
+"lat": 11.3917,
+"lon": 11.971,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 40,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": true,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00239",
+"kind": "success",
+"date": "2026-05-05T12:31",
+"title": "Troops Intensify Offensive in Zamfara, Neutralise Terrorists, Recover Weapons",
+"text": "Troops of Operation FANSAN YAMMA have intensified offensive operations against terrorist elements in Zamfara State, recording fresh gains in ongoing clearance missions. The coordinated operations, carried out on May 4, 2026, targeted several locations including Maikwanuga in Talata Mafara Local Government Area, as well as Aljumma, Gidan Dawa, Magami Didi, and Tungar Magaji in Zamfara State",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Talata Mafara",
+"village": "",
+"lat": 12.3622,
+"lon": 6.0572,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00231",
+"kind": "success",
+"date": "2026-04-30T11:44",
+"title": "Troops of Operation HADIN KAI have neutralised four suspected terrorists and recovered arms and logistics…",
+"text": "s during an ambush operation in the Sambisa forest axis of Borno. Security sources said the operation was conducted in the early hours of April 30 by troops of 21 Special Armoured Brigade in conjunction with local vigilante forces💪💪💪",
+"country": "NGA",
+"state": "Borno",
+"lga": "Gwoza",
+"village": "",
+"lat": 11.25,
+"lon": 13.4,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00215",
+"kind": "success",
+"date": "2026-04-25T10:26",
+"title": "It's happening right now in Mali , terrorists attacks some military bases unfortunately , the Mali militaries…",
+"text": "were well prepared for them and didn't wait for the order from their Minister of defense before doing the work and killed many terrorists and arrested some of them💪💪💪💪💪💪💪",
+"country": "MLI",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 17.57,
+"lon": -3.99,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00210",
+"kind": "success",
+"date": "2026-04-24T16:35",
+"title": "GOOD NEWS: Zamfara Community Protection Guards (ZCPG) have arrested a suspected arms courier linked to…",
+"text": "us bandit leader Bello Turji in Zamfara State. The suspect was intercepted while transporting ammunition concealed in a jerrycan, reportedly sourced from Nasarawa State en route to Zamfara, according to officials💪💪💪💪",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00207",
+"kind": "success",
+"date": "2026-04-23T14:31",
+"title": "GOOD NEWS: Yesterday, residents of Achida community in Wurno LGA of Sokoto State mounted a coordinated…",
+"text": "nce against bandits who attacked their community, confronting them directly in a rare show of collective self-defense. The villagers successfully repelled the assailants and reportedly neutralized one of the attackers💪💪💪",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "Wurno",
+"village": "Achida",
+"lat": 13.2429,
+"lon": 5.5351,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00206",
+"kind": "success",
+"date": "2026-04-22T23:35",
+"title": "A Nigerian Air Force strike in the Lake Chad axis neutralized 30 ISWAP fighters",
+"text": "The precision airstrike followed ISR overflights that spotted 31 boats along the riverbank with ISWAP elements in the vicinity, indicating logistics movement via waterways around the Kaniram Island axis.",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 13.35,
+"lon": 13.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00194",
+"kind": "success",
+"date": "2026-04-16T06:05",
+"title": "Troops have arrested the second-in-command to a notorious bandit kingpin, Kachalla Auta, alongside his wife…",
+"text": "Gombe State following an intelligence-led tracking operation across multiple locations. Sources said the suspects, identified as Bala, popularly known as “Pakapaka,” and his wife, Zulaha Bala, were intercepted after fleeing from Dajin Madam Forest in Plateau State.",
+"country": "NGA",
+"state": "Gombe",
+"lga": "",
+"village": "",
+"lat": 10.3,
+"lon": 11.2,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "displacement",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00182",
+"kind": "success",
+"date": "2026-04-09T06:37",
+"title": "Lakurawa that attacked Kawara and nearby villages in Shanga LGA of Kebbi State, set homes ablaze and destroyed entire communities",
+"text": "Salisu has lost everything in the fire that engulfed his village. While reports say some of the attackers were later neutralized after a clash with security forces and vigilantes in Borgu LGA of Niger State, the pain and loss remain devastating. Please keep Salisu and all affected families in your prayers, and extend any help you can in this moment of urgen",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Shanga",
+"village": "",
+"lat": 11.1242,
+"lon": 4.6187,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00159",
+"kind": "success",
+"date": "2026-03-28T08:49",
+"title": "This bandit, Harande Dikko, had a bet with his friends and boss: if he could go to Anka and return to the…",
+"text": "st without being arrested, he would get N5 million. All agreed that Friday, the market day, was best for the bet. So, he entered the town to buy stuff but was recognised by someone previously kidnapped by his gang, leading to his arrest and to",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Anka",
+"village": "",
+"lat": 11.9402,
+"lon": 6.0114,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00153",
+"kind": "hero",
+"date": "2026-03-25T16:14",
+"title": "9 soldiers fell defending Shanga",
+"text": "At least 9 soldiers were yesterday killed by Lakurawa fighters in Shanga Local Government Area of Kebbi State. In the attached video, the state governor assessed the damage and promised to replace the destroyed vehicle",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Shanga",
+"village": "",
+"lat": 11.1242,
+"lon": 4.6187,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 9,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00150",
+"kind": "success",
+"date": "2026-03-25T02:19",
+"title": "Army, CJTF Arrest Suspected Terrorists Recruiter in Borno",
+"text": "Nigerian troops of 29 Brigade, Operation HADIN KAIin collaboration with the Civilian Joint Task Force (CJTF), have arrested a suspected Boko Haram recruiter in Benesheikh in Borno state. Security sources said the suspect was identified through credible intelligence provided by an informant, linking him to activities involving the recruitment of individuals into terrorist ranks. The suspect was apprehended on March…",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00142",
+"kind": "success",
+"date": "2026-03-19T03:15",
+"title": "This is a bandit apprehended by the CJTF in Funtua LGA, Katsina State",
+"text": "In the video, the suspect, who identified himself as Abubakar, reiterated that their group has been terrorising communities in Funtua and Giwa LGAs, and claimed they are the same group responsible for barricading Funtua roads.",
+"country": "NGA",
+"state": "Katsina",
+"lga": "Funtua",
+"village": "",
+"lat": 11.456,
+"lon": 7.3043,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "report",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00131",
+"kind": "hero",
+"date": "2026-03-14T10:04",
+"title": "14 soldiers fell defending Plateau",
+"text": "Was among d 14 soldiers dat were killed yesterday in Plateau…",
+"country": "NGA",
+"state": "Plateau",
+"lga": "",
+"village": "",
+"lat": 9.2,
+"lon": 9.5,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 14,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00128",
+"kind": "success",
+"date": "2026-03-12T10:39",
+"title": "This is Abubakar Usman popularly known as Siddi. He is a notorious kidnapper. He was seen flaunting money and guns on social media recently",
+"text": "He was arrested weeks ago in Komen _ Massalaci area of Kaiama Local Government area of Kwara state. He was arrested with a motorcycle worth 1.85 million naira and 500,000 naira cash. The 26 year old and his 30 year old counterpart Shehu Muhammad are in the hands of security agencies. He confessed to joining the gangs terrorising Katsina, Zamfara, Niger and Kwara state. May Almighty God continue to expose…",
+"country": "NGA",
+"state": "Kwara",
+"lga": "Kaiama",
+"village": "",
+"lat": 9.4267,
+"lon": 4.1342,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00121",
+"kind": "rescued",
+"date": "2026-03-08T18:28",
+"title": "Enugu Forest Guard reportedly dismantled kidnappers’ camps between Enugu and Kogi forests, kill, collected their AK47s, and freed 9 victims",
+"text": "",
+"country": "NGA",
+"state": "Enugu",
+"lga": "",
+"village": "",
+"lat": 6.55,
+"lon": 7.4,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": 9,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00111",
+"kind": "success",
+"date": "2026-03-01T23:16",
+"title": "U.I Mairiga was the Army Major who was killed by terrorists earlier this morning in Borno State and the NSA…",
+"text": "saying the killing in Northern Nigeria is a \"Family Affair\" crisis, i am highly disappointed in Nuhu Ribadu. May the soul of Major Mairiga rest in peace 😥 💔",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00110",
+"kind": "success",
+"date": "2026-03-01T15:11",
+"title": "TROOPS OF OPERATION HADIN KAI CRUSH MULTIPLE ISWAP ATTACKS IN GAJIRAM, GAJIGANA , MAYANTI, RECOVER HEAVY ARMS AND AMMUNITIONS",
+"text": "Troops of the Joint Task Force (North East) Operation HADIN KAI (OPHK) have once again demonstrated resilience and battlefield dominance by decisively foiling coordinated ISWAP attacks on Forward Operating Bases (FOBs) Mayanti, Gajigana and Gajiram, while intensifying offensive operations across Sector 2. The failed assaults, launched between the late hours of 28 February and early hours of 1 March 2026, underscore…",
+"country": "NGA",
+"state": "Borno",
+"lga": "Nganzai",
+"village": "",
+"lat": 12.4732,
+"lon": 13.1471,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00109",
+"kind": "success",
+"date": "2026-03-01T14:08",
+"title": "OPERATION HADIN KAI TROOPS CRUSH MULTIPLE ISWAP ATTACKS IN GAJIRAM, GAJIGANA AND MAYANTI, RECOVER HEAVY ARMS…",
+"text": "ND MUNITIONS",
+"country": "NGA",
+"state": "Borno",
+"lga": "Nganzai",
+"village": "",
+"lat": 12.4732,
+"lon": 13.1471,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00098",
+"kind": "success",
+"date": "2026-02-20T06:37",
+"title": "Yesterday, security operatives intercepted villagers in Zamfara State who were on their way to pay ₦25M…",
+"text": "for kidnapped wives and children. To raise the money, the victims sold everything including farms, livestock, all their possessions and stuffed it into a sack💔💔💔😭😭😭😭",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00096",
+"kind": "rescued",
+"date": "2026-02-17T16:02",
+"title": "Joint Military Operation Destroys Three Bandit Camps In Kogi, Rescues Kidnap Victims",
+"text": "Things we love to see💪💪💪💪",
+"country": "NGA",
+"state": "Kogi",
+"lga": "",
+"village": "",
+"lat": 7.75,
+"lon": 6.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00081",
+"kind": "success",
+"date": "2026-02-01T13:00",
+"title": "TROOPS STORM NOTORIOUS BANDIT KINGPIN GWASKA DAN KARMI’S STRONGHOLD IN ZAMFARA, NEUTRALISE…",
+"text": "",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "",
+"village": "",
+"lat": 12.15,
+"lon": 6.25,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00080",
+"kind": "success",
+"date": "2026-02-01T04:20",
+"title": "GOODNEWS: Troops of Sector 1, Operation HADIN KAI, alongside CJTF, carried out a night offensive at about…",
+"text": "hrs, Jan 31 in the Komala area of Borno, neutralising 10 terrorists and degrading enemy capability",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00079",
+"kind": "rescued",
+"date": "2026-01-31T16:04",
+"title": "GOOD NEWS: Nigerian troops, in coordination with the Office of the National Security Adviser (ONSA),…",
+"text": "d multiple bandit camps across parts of Kwara State between Jan 23–29, rescuing several abducted victims. Operations targeted key hideouts, including Dandi village in Ifelodun LGA. Kudos to the troops involved in this operation.",
+"country": "NGA",
+"state": "Kwara",
+"lga": "Ifelodun",
+"village": "Dandi",
+"lat": 7.9375,
+"lon": 4.6646,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00078",
+"kind": "success",
+"date": "2026-01-31T08:19",
+"title": "*JUST IN: Udenu Joint Security Team Neutralises Four Additional Suspected Kidnappers, Bringing Total to Five*",
+"text": "*_Viewer discretion advised._* The Udenu Joint Security Team, comprising personnel of the Nigerian Army, the Nigeria Police Force, the Neighbourhood Watch Outfit, and Forest Guards, has neutralised four additional suspected kidnappers in a coordinated security operation within Udenu Local Government Area of Enugu State. The operation, carried out this evening under the directive of the Chairman of Udenu Local…",
+"country": "NGA",
+"state": "Enugu",
+"lga": "Udenu",
+"village": "",
+"lat": 6.8693,
+"lon": 7.5559,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00074",
+"kind": "success",
+"date": "2026-01-25T05:16",
+"title": "Good news: Troops of Operation HADIN KAI bust Boko Haram drug supply chain in Borno, arrest a key dealer and…",
+"text": "eize 30kg of cannabis meant to fuel terror as criminal lifelines are cut.",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00073",
+"kind": "success",
+"date": "2026-01-25T04:50",
+"title": "Troops of Operation FANSAN YAMMA have sustained heavy pressure on bandits in Sububu Forest, engaging them in…",
+"text": "ierce battles around Indulumu and Ruduno villages of Sokoto State. Several bandits were neutralized during the clashes, while troops recovered two AK-47 rifles, a loaded magazine with 28 rounds and woodland camouflage uniforms. The operation also saw the destruction of two motorcycles used by the bandits for mobility and attacks",
+"country": "NGA",
+"state": "Sokoto",
+"lga": "",
+"village": "",
+"lat": 13.05,
+"lon": 5.3,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00072",
+"kind": "success",
+"date": "2026-01-24T14:14",
+"title": "GOOD NEWS: Troops under Operation",
+"text": "FANSAN YAMMA have successfully foiled an attempted attack by armed bandits and neutralized one suspected terrorist during a targeted raid. The operation was carried out in Maraban Rido community, located in Chikun Local Government Area of Kaduna State. Security sources confirm the raid disrupted the bandits plans and restored calm to the area. Kudos to the Nigerian Army",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "Chikun",
+"village": "Maraban\nRido",
+"lat": 10.3796,
+"lon": 7.2147,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "attack",
+"count": null,
+"label": "Attack foiled or repelled",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00071",
+"kind": "rescued",
+"date": "2026-01-21T14:11",
+"title": "Several civilians abducted by bandits in Dan Jibga, Tsafe Local Government Area of Zamfara State, have been rescued",
+"text": "The victims were received by the Chairman of Tsafe LGA alongside security personnel and immediately evacuated to a medical facility for urgent and continued care.",
+"country": "NGA",
+"state": "Zamfara",
+"lga": "Tsafe",
+"village": "",
+"lat": 11.8769,
+"lon": 6.9122,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00067",
+"kind": "rescued",
+"date": "2026-01-13T13:31",
+"title": "Good news as kidnaped victims regain freedom in Olo in ezeagu local government of enugu…",
+"text": "",
+"country": "NGA",
+"state": "Enugu",
+"lga": "Ezeagu",
+"village": "",
+"lat": 6.4072,
+"lon": 7.2283,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00060",
+"kind": "hero",
+"date": "2026-01-04T20:26",
+"title": "8 soldiers fell defending Mobbar",
+"text": "8 soldiers were killed and 5 injured yesterday d 4th of January 2026 when their convoy hit an IED most likely…. planted by ISWAP in Damasak, Borno State",
+"country": "NGA",
+"state": "Borno",
+"lga": "Mobbar",
+"village": "",
+"lat": 13.0975,
+"lon": 12.703,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "bombing",
+"count": 8,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00054",
+"kind": "rescued",
+"date": "2026-01-01T12:06",
+"title": "*Viewers discretion is strongly advised*",
+"text": "*INNA LILLAHI WA INNA ILAIHI RAJI’UN (Indeed, to Allah we belong and to Him we shall return) 😭😭😭* In Tungan Giwa, a village in Shanga Local Government Area of Kebbi State, bandits went on a killing spree — slaughtering people mercilessly. They attacked silently and viciously, and according to reports, the massacre lasted for about four hours. It was like a blood-soaked festival of cruelty. Shanga LGA, Kebbi State,…",
+"country": "NGA",
+"state": "Kebbi",
+"lga": "Shanga",
+"village": "",
+"lat": 11.1242,
+"lon": 4.6187,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Victims rescued or freed",
+"sensitive": false,
+"image": null
+},
+{
+"id": "F-papiri-2025-12",
+"kind": "rescued",
+"date": "2025-12-21T12:00",
+"title": "Kidnapped schoolchildren from Papiri, Niger State, freed",
+"text": "130 pupils abducted from a Catholic boarding school in Niger State in November 2025 were freed in December, after about 100 others were released earlier in the month and some escaped.",
+"country": "NGA",
+"state": "Niger",
+"lga": "Agwara",
+"lat": 10.7372,
+"lon": 4.5097,
+"count": 130,
+"sources": [
+{
+"name": "Al Jazeera",
+"url": "https://www.aljazeera.com/news/2025/12/21/nigeria-says-130-kidnapped-catholic-schoolchildren-freed"
+}
+],
+"featured": true,
+"village": "",
+"sensitive": false,
+"image": "https://www.aljazeera.com/wp-content/uploads/2025/11/afp_69231b93107e-1763908499.jpg?resize=1920%2C1440",
+"image_credit": "Al Jazeera"
+},
+{
+"id": "E00040",
+"kind": "success",
+"date": "2025-12-21T07:18",
+"title": "The Nigerian army reportedly killed 21 ISWAP terrorists near Damboa, Borno State, last night, the troops…",
+"text": "red large amounts of garlic and cleaning products from the suspected militants.",
+"country": "NGA",
+"state": "Borno",
+"lga": "Damboa",
+"village": "",
+"lat": 11.1104,
+"lon": 12.6788,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00037",
+"kind": "success",
+"date": "2025-12-20T02:21",
+"title": "TROOPS INTERCEPT ISWAP LOGISTICS CONSIGNMENT, RECOVER VEHICLES, CASH IN BORNO",
+"text": "Troops of Sector 2, Joint Task Force North East Operation HADIN KAI (OPHK), working in close coordination with the Civilian Joint Task Force (CJTF), have successfully intercepted two pick-up vans conveying logistics supplies suspected to be intended for Islamic State West Africa Province (ISWAP) terrorists in Borno State.",
+"country": "NGA",
+"state": "Borno",
+"lga": "",
+"village": "",
+"lat": 11.88,
+"lon": 13.15,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00034",
+"kind": "success",
+"date": "2025-12-17T12:10",
+"title": "Kidnappers neutralized by Naval Personels along Inele/Inabe road, Olamaboro Local Government overnight with…",
+"text": "yeti Nallah Identity card",
+"country": "NGA",
+"state": "Kogi",
+"lga": "Olamaboro",
+"village": "",
+"lat": 7.1969,
+"lon": 7.5331,
+"verification": "repeated",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "kidnapping",
+"count": null,
+"label": "Attackers stopped",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00030",
+"kind": "success",
+"date": "2025-12-14T04:54",
+"title": "Bandits Arrested By Army In Ifelodun Council Say They Got AK-47 Rifles From 'Kwara Government 0fficials'",
+"text": "December 13, 2025 The suspects were intercepted by troops during an 0peration in the area and taken into custody. Nigerian soldiers have arrested a group of suspected bandits found patrolling with AK-47 rifles in a local security patrol vehicle in Ifelodun Local Government Area of Kwara State. The suspects were intercepted by troops during an operation in the area and taken into custody.",
+"country": "NGA",
+"state": "Kwara",
+"lga": "Ifelodun",
+"village": "",
+"lat": 7.9375,
+"lon": 4.6646,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+},
+{
+"id": "E00010",
+"kind": "hero",
+"date": "2025-09-29T08:20",
+"title": "12 security officers fell defending Ifelodun",
+"text": "12 security operatives killed in okeode ifelodun local government, kwara state",
+"country": "NGA",
+"state": "Kwara",
+"lga": "Ifelodun",
+"village": "",
+"lat": 7.9375,
+"lon": 4.6646,
+"verification": "single report",
+"sources": [
+{
+"name": "Telegram channel D English Alhaji",
+"url": null
+}
+],
+"attack_type": "killing",
+"count": 12,
+"unit": "Security forces",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00006",
+"kind": "hero",
+"date": "2023-10-31T02:51",
+"title": "120 soldiers fell in the line of duty",
+"text": "🇳🇪 Islamic State finally publishes photos from a massive spree of ambushes on Nigerien army at the beginning…. f October, where Niger suffered disastrous casualties with over 120 soldiers killed. Hundreds of jihadists on pick-ups and motorcycles in action. This is only the prelude to the war in Sahel that is unfolding. Both AQ and IS exploit the vacuum that Wagner and voluntary militias armed by juntas simply cannot ",
+"country": "NER",
+"state": "",
+"lga": "",
+"village": "",
+"lat": 17.61,
+"lon": 8.08,
+"verification": "single report",
+"sources": [
+{
+"name": "Sahel Intel (Telegram)",
+"url": "https://t.me/sahelintel2/598"
+}
+],
+"attack_type": "killing",
+"count": 120,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": false,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00004",
+"kind": "hero",
+"date": "2023-10-28T16:12",
+"title": "100 soldiers fell defending Anambra",
+"text": "This same account claims that three days ago, a major battle took place between Nigerian and Biafran forces…. Orsumoghu in Anambra state, in which 100 Nigerian troops were killed. The Nigerian Army has neither confirmed nor denied this",
+"country": "NGA",
+"state": "Anambra",
+"lga": "",
+"village": "",
+"lat": 6.22,
+"lon": 6.95,
+"verification": "single report",
+"sources": [
+{
+"name": "Sahel Intel (Telegram)",
+"url": "https://t.me/sahelintel2/594"
+}
+],
+"attack_type": "killing",
+"count": 100,
+"unit": "Army",
+"names": [],
+"claimed_by_attackers": true,
+"sensitive": true,
+"image": null
+},
+{
+"id": "E00001",
+"kind": "success",
+"date": "2023-10-27T06:10",
+"title": "🇳🇬 Nigerian troops report the arrest of two gun runners supplying terrorist groups in Kaduna state",
+"text": "The troops recovered a quantity of ammunition and automatic rifles, including one locally crafted AK-47.",
+"country": "NGA",
+"state": "Kaduna",
+"lga": "",
+"village": "",
+"lat": 10.4,
+"lon": 7.7,
+"verification": "single report",
+"sources": [
+{
+"name": "Sahel Intel (Telegram)",
+"url": "https://t.me/sahelintel2/590"
+}
+],
+"attack_type": "military_op",
+"count": null,
+"label": "Suspects arrested",
+"sensitive": false,
+"image": null
+}
+]
+}

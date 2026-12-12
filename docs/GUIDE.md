@@ -61,6 +61,22 @@ computer.
 All three are in the situation report and EndIt can answer questions about them.
 Built by `pipeline/outcomes.py` into `data/outcomes.json`.
 
+## Stories page
+
+`stories.html` (the **📰 Stories** button on the map) is a scrollable feed: Fallen Defenders, people rescued, attacks
+stopped, kidnappings with no release reported, and the latest attack news. Every card links to the news article or
+Telegram post it came from, and has a **📍 Map** link. Built by `pipeline/feed.py` into `app/feed.js`.
+
+- Pictures are the preview image each news outlet publishes with its article (looked up when End It starts with
+  internet), shown from the outlet's own site with credit. Nothing is copied. Telegram posts have no pictures:
+  the export has no media and channel pictures are often graphic. Pictures on stories about killings or bombings
+  stay blurred until tapped.
+- Links inside posts of the main Telegram channel are not used: almost all are adverts.
+- Hand-picked stories with checked news links go in `data/featured.json` (title, text, place, sources).
+  The top one is shown large at the head of the page.
+- Videos that kidnappers make of their captives (for example a teacher pleading for help) are not shown or
+  rehosted: they are made to pressure families and government for ransom. The card links to news reports instead.
+
 ## Machine learning and AI
 
 - **Prediction (machine learning):** two models are trained on past attacks and tested on the last
@@ -151,6 +167,10 @@ To keep it updated, run `python3 run_pipeline.py --news --alerts` on a schedule 
 - Reports are **held for review**. Nothing goes on the map until you open `http://localhost:8765/review.html` on the
   computer running End It, check it, fix the place or numbers if needed, and press Approve. The map shows a
   reminder when reports are waiting. Approved reports appear after the next update (start End It again).
+- **Approve and alert people nearby** (on the review page) also warns subscribers who cover that place at once, by
+  Telegram or SMS if alerts are set up (otherwise the message goes to `data/outbox/`). The alert says the report came
+  from a community member and was checked by a reviewer. Rescue reports and reports older than 48 hours never alert,
+  and the next `alerts.py` run does not warn people a second time about the same report.
 - Phone numbers stay in `private/community_reports.json` on your computer and never go on the map.
 - **Install on phone**: in the phone browser use "Add to Home screen". When opened from `localhost` or an https
   address, the map keeps its last data and map pictures when the network drops. Over plain Wi-Fi sharing
@@ -161,7 +181,7 @@ To keep it updated, run `python3 run_pipeline.py --news --alerts` on a schedule 
 Double-click **`Share Map on WiFi.command`** instead of Start. The Terminal window shows an address
 like `http://192.168.1.20:8765`: type it in the browser of any phone on the same Wi-Fi. It shares the
 public map and EndIt only; the trusted map is never shared this way. The layout adapts to phones
-(menu bar at the top: Map, Risk, Good news, Missing, Fallen, Ask).
+(menu bar at the bottom: Map, Risk, Report, Stories, Missing, Fallen, Ask).
 
 ## Alerts
 

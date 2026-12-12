@@ -1,0 +1,22 @@
+[
+ {"id": "F-oyo-oriire-2026", "pin": true, "kind": "rescued", "date": "2026-07-10T17:00",
+  "title": "Oriire school abduction: pupils and teachers freed after 56 days",
+  "text": "Gunmen abducted pupils and teachers from three schools in Oriire LGA, Oyo State, on 15 May 2026. While in captivity the school principal was shown in videos made by the kidnappers, pleading for help. The remaining captives were rescued about 10 July and handed to the state government. Two teachers were killed in captivity. After her release the principal described the ordeal to reporters and thanked the security agencies and everyone who prayed for them.",
+  "country": "NGA", "state": "Oyo", "lga": "Oriire", "lat": 8.15, "lon": 4.3, "count": 44,
+  "sources": [
+   {"name": "Nigerian Tribune", "url": "https://tribuneonlineng.com/breaking-kidnapped-oyo-pupils-teachers-regain-freedom/"},
+   {"name": "ThisDay", "url": "https://www.thisdaylive.com/2026/07/13/rescued-oyo-school-principal-recounts-ordeal/"},
+   {"name": "The Guardian Nigeria", "url": "https://guardian.ng/news/alamu-recounts-oriire-abductees-harrowing-56-day-ordeal-in-captivity/"},
+   {"name": "Daily Trust (her appeal from captivity)", "url": "https://dailytrust.com/oyo-principal-speaks-from-kidnappers-den-begs-fg-makinde-for-rescue/"}],
+  "media_note": "The videos of the principal were made by the kidnappers to press for ransom, so End It links to news reports about them instead of showing the videos."},
+ {"id": "F-kainji-2026-08", "kind": "rescued", "date": "2026-08-05T12:00",
+  "title": "308 kidnapped people freed in a security operation",
+  "text": "Nigerian authorities announced that more than 300 people kidnapped in different parts of the country were freed in an intelligence-led operation, many of them from the Kainji Lake National Park forest.",
+  "country": "NGA", "state": "Niger", "lga": "", "lat": 10.0, "lon": 4.6, "count": 308,
+  "sources": [{"name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/8/5/nigeria-announces-rescue-of-308-kidnapped-citizens"}]},
+ {"id": "F-papiri-2025-12", "kind": "rescued", "date": "2025-12-21T12:00",
+  "title": "Kidnapped schoolchildren from Papiri, Niger State, freed",
+  "text": "130 pupils abducted from a Catholic boarding school in Niger State in November 2025 were freed in December, after about 100 others were released earlier in the month and some escaped.",
+  "country": "NGA", "state": "Niger", "lga": "Agwara", "lat": 10.7372, "lon": 4.5097, "count": 130,
+  "sources": [{"name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2025/12/21/nigeria-says-130-kidnapped-catholic-schoolchildren-freed"}]}
+]
