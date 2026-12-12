@@ -26,6 +26,9 @@ mkdir -p data/state
 ( while sleep $((REFRESH_MIN * 60)); do
     echo "[$(date '+%H:%M')] refreshing" >> data/state/refresh.log
     python3 run_pipeline.py --news >> data/state/refresh.log 2>&1
+    # post new attacks to the public End It Telegram channel, once it is set up
+    grep -qE '^TELEGRAM_ALERT_CHANNEL=.+' private/alerts.env 2>/dev/null &&
+      python3 alerts/alerts.py --send --channel-only >> data/state/refresh.log 2>&1
   done ) &
 REFRESH_PID=$!
 trap 'pkill -P $REFRESH_PID 2>/dev/null; kill $REFRESH_PID 2>/dev/null' EXIT HUP INT TERM
