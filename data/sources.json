@@ -601,6 +601,15 @@
  },
  "telegram_channels": [
   {
+   "key": "source-channel",
+   "title_from_export": true,
+   "api_only": true,
+   "source": "telegram:source-channel",
+   "link_posts": false,
+   "start_after_id": 9334,
+   "note": "The channel the HTML export came from (its title is read from the local ChatExport_ folder name, so it is never written here). Read with your own Telegram login; its links are adverts, so posts are never linked. The export ends at message 9334."
+  },
+  {
    "username": "HumAngleMedia",
    "name": "HumAngle",
    "verified": true,
@@ -647,13 +656,6 @@
    "name": "Sahara Reporters",
    "verified": false,
    "note": "Username guessed."
-  },
-  {
-   "username": "",
-   "name": "D English Alhaji",
-   "verified": false,
-   "enabled": false,
-   "note": "The channel our original export came from. Username not found publicly - open the channel in Telegram, copy the @username here and remove \"enabled\": false."
   }
  ]
 }

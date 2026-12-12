@@ -8,7 +8,7 @@ import os
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -22,7 +22,8 @@ from sources.nairaland import NairalandSource, parse_nairaland_date, parse_topic
 from sources.reddit import RedditSource, search_url  # noqa: E402
 from sources.reliefweb import ReliefWebSource, build_url, parse_reports  # noqa: E402
 from sources.rss_news import RssNewsSource, google_news_url  # noqa: E402
-from sources.telegram_live import TelegramLiveSource, channel_list, parse_preview  # noqa: E402
+from sources import telegram_live  # noqa: E402
+from sources.telegram_live import TelegramLiveSource, api_channels, channel_list, parse_preview  # noqa: E402
 
 RSS2 = b"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Daily Trust</title>
@@ -342,6 +343,98 @@ class TestTelegram(_TempState):
             self.assertNotIn("msg_id", posts[0])
             self.assertEqual(TelegramLiveSource(self.CFG).fetch(), [])   # cursor per channel
 
+
+
+class _FakeMsg:
+    def __init__(self, mid, text):
+        self.id, self.message = mid, text
+        self.date = datetime(2026, 12, 10, 8, 0, tzinfo=timezone.utc)
+
+
+class _FakeDialog:
+    def __init__(self, name, entity, is_channel=True):
+        self.name, self.entity, self.is_channel = name, entity, is_channel
+
+
+def fake_telethon(authorized=True, history=None):
+    """A stand-in for telethon.sync: channel -> list of message ids (newest first, like Telegram)."""
+    history = history or {}
+
+    class Client:
+        calls = []
+
+        def __init__(self, session, api_id, api_hash):
+            self.session = session
+
+        def connect(self):
+            pass
+
+        def disconnect(self):
+            pass
+
+        def is_user_authorized(self):
+            return authorized
+
+        def iter_dialogs(self):
+            return [_FakeDialog("Some Chat", "chat", is_channel=False), _FakeDialog("My Source Channel ", "src")]
+
+        def iter_messages(self, peer, min_id=0, limit=None):
+            Client.calls.append((peer, min_id, limit))
+            return [_FakeMsg(i, f"gunmen attacked village {i}") for i in history.get(peer, []) if i > min_id]
+
+    return mock.patch.dict(sys.modules, {"telethon": mock.MagicMock(), "telethon.sync": mock.MagicMock(TelegramClient=Client)}), Client
+
+
+class TestTelegramApi(_TempState):
+    CFG = {"telegram_web_preview": {"enabled": True},
+           "telegram_channels": [{"username": "HumAngleMedia"},
+                                 {"key": "source-channel", "title_from_export": True, "api_only": True, "source": "telegram:source-channel",
+                                  "link_posts": False, "start_after_id": 9334}]}
+    KEYS = {"TELEGRAM_CHANNELS": "", "TELEGRAM_API_ID": "123", "TELEGRAM_API_HASH": "abc"}
+
+    def setUp(self):
+        super().setUp()
+        (Path(self.tmp.name) / "ChatExport_my source channel").mkdir()
+        for p in (mock.patch.object(telegram_live, "KEYS_FILE", Path(self.tmp.name) / "none.env"),
+                  mock.patch.object(telegram_live, "ROOT", Path(self.tmp.name))):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_api_only_channels_are_not_read_from_the_web(self):
+        with mock.patch.dict(os.environ, {"TELEGRAM_CHANNELS": ""}):
+            self.assertEqual(channel_list(self.CFG), ["HumAngleMedia"])
+            self.assertEqual([c["key"] for c in api_channels(self.CFG)], ["HumAngleMedia", "source-channel"])
+            self.assertEqual(api_channels(self.CFG)[1]["title"], "my source channel")
+
+    def test_catches_up_after_the_export_then_only_new_posts(self):
+        patch, client = fake_telethon(history={"HumAngleMedia": [811, 810], "src": [9336, 9335, 9334, 9000]})
+        with patch, mock.patch.dict(os.environ, self.KEYS):
+            src = TelegramLiveSource(self.CFG)
+            posts = src.fetch()
+            self.assertEqual(src.mode, "api")
+            own = [p for p in posts if p["source"] == "telegram:source-channel"]
+            self.assertEqual(sorted(p["id"] for p in own), ["source-channel/9335", "source-channel/9336"])
+            self.assertTrue(all("url" not in p for p in own))       # adverts channel: never linked
+            self.assertEqual(posts[0]["url"], "https://t.me/HumAngleMedia/811")
+            self.assertIn(("src", 9334, None), client.calls)
+            self.assertEqual(TelegramLiveSource(self.CFG).fetch(), [])   # cursor saved per channel
+            self.assertIn(("src", 9336, None), client.calls)
+
+    def test_not_logged_in_falls_back_to_web_without_prompting(self):
+        self.pages = {"t.me/s/HumAngleMedia": TG_PREVIEW.encode()}
+        patch, _ = fake_telethon(authorized=False)
+        with patch, mock.patch.dict(os.environ, self.KEYS):
+            src = TelegramLiveSource(self.CFG)
+            self.assertEqual(len(src.fetch()), 2)
+            self.assertEqual(src.mode, "web")
+            self.assertIn("Connect Telegram", src.summary())
+
+    def test_keys_file(self):
+        f = Path(self.tmp.name) / "telegram.env"
+        f.write_text("# comment\nTELEGRAM_API_ID=42\nTELEGRAM_API_HASH='beef'\n")
+        with mock.patch.dict(os.environ, {"TELEGRAM_API_ID": "", "TELEGRAM_API_HASH": ""}):
+            del os.environ["TELEGRAM_API_ID"], os.environ["TELEGRAM_API_HASH"]
+            self.assertEqual(telegram_live.load_keys(f), ("42", "beef"))
 
 class TestConfigFile(unittest.TestCase):
     def test_shipped_sources_json_is_valid(self):

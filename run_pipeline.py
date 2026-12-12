@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-EXPORT = ROOT / "ChatExport_D English Alhaji"   # Kwame's original export, read-only
+# the original Telegram export folder ("ChatExport_<channel>"), read-only and never committed
+EXPORT = next((d for d in sorted(ROOT.glob("ChatExport*")) if d.is_dir()), ROOT / "ChatExport")
 
 
 def step(title, *args, optional=False):
