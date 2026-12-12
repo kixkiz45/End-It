@@ -5,7 +5,7 @@ Cameroon, Chad) and the conflict-relevant towns/regions in places_wa.csv. Every
 result carries an ISO3 "country" (NGA for Nigerian matches).
 
 Coordinates in data/gazetteer/*.csv are APPROXIMATE (LGA headquarters / state
-centres, ~10-25 km). Swap in official LGA polygons later (see README.md).
+centres, ~10-25 km). Swap in official LGA polygons later (see docs/GUIDE.md).
 Unknown villages are kept as text in `village_mentions` so they can be geocoded
 later with geocode_villages.py.
 """
