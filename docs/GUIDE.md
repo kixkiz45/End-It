@@ -110,7 +110,7 @@ attack about 22% of the time for "today", 48% for 3 days, 80% for 7 days and 97%
 
 | Folder | What it does |
 |---|---|
-| `ChatExport_D English Alhaji/` | Your original Telegram export. Never modified. |
+| `ChatExport_<channel>/` | Your original Telegram export. Never modified. |
 | `pipeline/parse_export.py` | Reads the export into `data/posts.json` (8,379 posts). |
 | `pipeline/classify.py` | Filters out betting/porn/spam ads; tags security reports with type (killing, kidnapping, bombing...), group (bandits, Boko Haram/ISWAP, Lakurawa...), and stated killed/kidnapped counts. |
 | `pipeline/geocode.py` + `data/gazetteer/` | Finds the state, LGA or known town in each report. Coordinates are **approximate** LGA headquarters (about 10-25 km). |

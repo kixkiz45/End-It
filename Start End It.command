@@ -20,4 +20,14 @@ echo
 echo "Opening the map at http://localhost:$PORT  (keep this window open; close it to stop)"
 echo "Ask EndIt (bottom-left of the map) about attacks, risk and news. It uses your local Ollama models if Ollama is open."
 ( sleep 2; open "http://localhost:$PORT/" ) &
+# keep the map fresh: new Telegram posts and news every 30 minutes while this window is open
+REFRESH_MIN=${END_IT_REFRESH_MIN:-30}
+mkdir -p data/state
+( while sleep $((REFRESH_MIN * 60)); do
+    echo "[$(date '+%H:%M')] refreshing" >> data/state/refresh.log
+    python3 run_pipeline.py --news >> data/state/refresh.log 2>&1
+  done ) &
+REFRESH_PID=$!
+trap 'pkill -P $REFRESH_PID 2>/dev/null; kill $REFRESH_PID 2>/dev/null' EXIT HUP INT TERM
+echo "The map refreshes itself every $REFRESH_MIN minutes (log: data/state/refresh.log)."
 python3 server.py --port "$PORT" ${BB_LAN:+--lan}

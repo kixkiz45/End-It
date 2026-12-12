@@ -47,7 +47,7 @@ OUTLETS = {"premiumtimesng.com": "Premium Times", "dailytrust.com": "Daily Trust
            "tribuneonlineng.com": "Nigerian Tribune", "thisdaylive.com": "ThisDay", "guardian.ng": "The Guardian Nigeria",
            "punchng.com": "Punch", "thecable.ng": "TheCable", "sunnewsonline.com": "The Sun", "thesun.ng": "The Sun"}
 TELEGRAM = {"HumAngleMedia": "HumAngle (Telegram)", "sahelintel2": "Sahel Intel (Telegram)", "BellumActaNews": "Bellum Acta (Telegram)"}
-PRETTY_SRC = {"telegram:D English Alhaji": "Telegram channel D English Alhaji", "community": "Community report (checked by a reviewer)"}
+PRETTY_SRC = {"telegram:source-channel": "Source Telegram channel", "community": "Community report (checked by a reviewer)"}
 
 
 def title_and_body(text, limit=420):

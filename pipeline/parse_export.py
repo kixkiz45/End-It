@@ -7,6 +7,8 @@ import json
 import re
 import sys
 from datetime import datetime
+
+SOURCE = "telegram:source-channel"   # the channel is never named in the app or the repo
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -83,7 +85,7 @@ def parse_folder(folder):
         p.feed(f.read_text(encoding="utf-8"))
         for post in p.posts:
             post["date"] = _iso(post["date"])
-            post["source"] = "telegram:D English Alhaji"
+            post["source"] = SOURCE
             post["file"] = f.name
             posts.append(post)
     return posts

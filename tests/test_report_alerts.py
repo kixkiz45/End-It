@@ -72,8 +72,8 @@ class TestFeed(unittest.TestCase):
 
     def test_sources_keep_links_and_name_outlets(self):
         s = feed.sources_of({"urls": "https://dailypost.ng/2026/12/09/a|https://t.me/HumAngleMedia/2691",
-                             "sources": "news:dailypost.ng|telegram:HumAngleMedia|telegram:D English Alhaji"})
-        self.assertEqual([x["name"] for x in s], ["Daily Post", "HumAngle (Telegram)", "Telegram channel D English Alhaji"])
+                             "sources": "news:dailypost.ng|telegram:HumAngleMedia|telegram:source-channel"})
+        self.assertEqual([x["name"] for x in s], ["Daily Post", "HumAngle (Telegram)", "Source Telegram channel"])
         self.assertIsNone(s[-1]["url"])
 
 
