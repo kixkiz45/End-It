@@ -1,6 +1,6 @@
 {
  "_readme": [
-  "Every source BADbandit reads, in one place. Edit freely: add a feed, a search or a Telegram channel and the next run picks it up.",
+  "Every source End It reads, in one place. Edit freely: add a feed, a search or a Telegram channel and the next run picks it up.",
   "Set \"enabled\": false on any entry (or section) to turn it off. \"verified\": true means the URL/channel was confirmed to exist when added; false means it is a best guess.",
   "Feeds: RSS 2.0, RSS 1.0/RDF and Atom all work. lang 'fr' / 'ha' reports get an English keyword gloss so the rule-based filter understands them.",
   "Run: python3 agents/news_agent.py --no-llm   (add --max-seconds 120 for a longer budget)"

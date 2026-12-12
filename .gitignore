@@ -8,3 +8,5 @@ __pycache__/
 private/resources_osm.geojson
 private/community_reports.json
 private/alerts.env
+.DS_Store
+ChatExport_D English Alhaji/

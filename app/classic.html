@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BADbandit · Classic 2D map</title>
+<title>End It · Classic 2D map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
@@ -48,7 +48,7 @@
 </head>
 <body>
 <div id="side">
-  <h1>BADbandit</h1>
+  <h1>End It</h1>
   <div class="sub">Attacks reported in northern Nigeria and West Africa, and where risk looks highest next.</div>
   <div class="warn">Reports come from unverified social media. Risk levels are estimates, not certainties. No reports for an area does <b>not</b> mean it is safe.</div>
   <div id="trusted"></div>
@@ -300,7 +300,7 @@ bCsv.onclick = () => {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const csv = [cols.join(',')].concat(filtered().map(f => cols.map(c => q(f[c])).join(','))).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
-  a.download = `badbandit_events_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  a.download = `endit_events_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 };
 fDays.oninput = () => { updDays(); drawIncidents(); };
 fState.addEventListener('change', () => {

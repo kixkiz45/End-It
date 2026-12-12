@@ -88,10 +88,10 @@ def check_subscribers():
 if __name__ == "__main__":
     args = sys.argv[1:]
     if "--test-telegram" in args:
-        alerts.send_telegram(args[args.index("--test-telegram") + 1], "✅ BADbandit test message. Alerts are working. / Gwaji ne kawai.")
+        alerts.send_telegram(args[args.index("--test-telegram") + 1], "✅ End It test message. Alerts are working. / Gwaji ne kawai.")
         print("Test message sent.")
     elif "--test-sms" in args:
-        alerts.send_sms(args[args.index("--test-sms") + 1], "BADbandit test message. Alerts are working. Gwaji ne kawai.")
+        alerts.send_sms(args[args.index("--test-sms") + 1], "End It test message. Alerts are working. Gwaji ne kawai.")
         print("Test SMS sent.")
     else:
         check_telegram()

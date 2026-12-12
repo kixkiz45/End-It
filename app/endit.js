@@ -44,7 +44,7 @@
   function brain() { return store.get('brain') || 'auto'; }
   function describe() {
     const b = brain();
-    if (!info) return 'EndIt needs the BADbandit launcher (server.py) to answer.';
+    if (!info) return 'EndIt needs the End It launcher (server.py) to answer.';
     if (b === 'claude') return `Using Claude (${info.claude_model}). Questions are sent to Anthropic.`;
     if (b === 'rules') return 'Answering straight from the data (no AI model).';
     if (!info.ollama_running) return 'Ollama is not running: answering from the data only. Open Ollama for smarter answers.';
@@ -87,7 +87,7 @@
         + `<div class="meta">${esc(who)}${out.tools && out.tools.length ? ' · looked at: ' + esc([...new Set(out.tools)].join(', ').replace(/_/g, ' ')) : ''}</div>`;
     } catch (e) {
       history.pop();
-      wait.innerHTML = 'EndIt could not be reached. Start the map with <b>Start BADbandit.command</b> (it runs EndIt), then reload this page.';
+      wait.innerHTML = 'EndIt could not be reached. Start the map with <b>Start End It.command</b> (it runs EndIt), then reload this page.';
     }
     busy = false; $('enditSend').disabled = false; $('enditMsgs').scrollTop = 1e9; $('enditIn').focus();
   }

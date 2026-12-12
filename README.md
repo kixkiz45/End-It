@@ -1,4 +1,4 @@
-# BADbandit
+# End It
 
 An early-warning tool for villages in northern Nigeria and West Africa. It turns
 reports of bandit and terrorist attacks into a map, estimates which LGAs are most
@@ -9,12 +9,12 @@ at risk in the coming weeks, and can send alerts by Telegram or SMS.
 
 ## Quick start (Mac)
 
-Double-click **`Start BADbandit.command`**. It updates the data, downloads the
+Double-click **`Start End It.command`**. It updates the data, downloads the
 official LGA boundaries the first time, and opens the map in your browser at
 http://localhost:8765. Keep the Terminal window open while you use the map.
 
 (If macOS says it can't open it: right-click the file, choose Open, then Open.
-Or in Terminal: `cd ~/Desktop/bandittrack && ./"Start BADbandit.command"`.)
+Or in Terminal: `cd ~/Desktop/bandittrack && ./"Start End It.command"`.)
 
 For the private version with police, clinics, water and safe places, double-click
 **`Start Trusted Map.command`** (http://localhost:8766).
@@ -149,8 +149,8 @@ To keep it updated, run `python3 run_pipeline.py --news --alerts` on a schedule 
 - **Report an attack**: the big red button opens a short form (what happened, where, when, how many killed or taken,
   optional phone number). Anyone using the map can send one, at most 10 an hour from one phone.
 - Reports are **held for review**. Nothing goes on the map until you open `http://localhost:8765/review.html` on the
-  computer running BADbandit, check it, fix the place or numbers if needed, and press Approve. The map shows a
-  reminder when reports are waiting. Approved reports appear after the next update (start BADbandit again).
+  computer running End It, check it, fix the place or numbers if needed, and press Approve. The map shows a
+  reminder when reports are waiting. Approved reports appear after the next update (start End It again).
 - Phone numbers stay in `private/community_reports.json` on your computer and never go on the map.
 - **Install on phone**: in the phone browser use "Add to Home screen". When opened from `localhost` or an https
   address, the map keeps its last data and map pictures when the network drops. Over plain Wi-Fi sharing

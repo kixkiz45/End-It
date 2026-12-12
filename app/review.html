@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("bb.theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BADbandit: review community reports</title>
+<title>End It: review community reports</title>
 <style>
 
   :root { --bg:#0a0d12; --surface:#11151c; --surface-2:#171c25; --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.14); --text:#eef1f6; --text-2:#a6afbd;
@@ -42,7 +42,7 @@
   <button class="ghost" id="reload">Refresh</button><a href="index.html">Back to the map</a></header>
 <main>
   <div class="note">Reports from villagers stay hidden until you approve them here. Check the place and numbers, fix them if needed, then approve.
-    Approved reports appear on the map after the next update (double-click <b>Start BADbandit</b> again).
+    Approved reports appear on the map after the next update (double-click <b>Start End It</b> again).
     The phone number or contact is only shown on this computer and is never put on the map.</div>
   <div id="err"></div>
   <div id="pending"></div>
@@ -62,7 +62,7 @@ async function load() {
     data = await r.json();
     if (!r.ok) throw new Error(data.error || r.status);
   } catch (e) {
-    document.getElementById('err').textContent = 'Could not load reports: ' + e.message + '. Open this page on the computer running BADbandit (http://localhost:8765/review.html).';
+    document.getElementById('err').textContent = 'Could not load reports: ' + e.message + '. Open this page on the computer running End It (http://localhost:8765/review.html).';
     return;
   }
   const pending = data.reports.filter(r => r.status === 'pending');
@@ -96,7 +96,7 @@ document.addEventListener('click', async e => {
   b.disabled = true;
   const r = await fetch(`/api/reports/${encodeURIComponent(c.dataset.id)}/${b.dataset.act}`,
     { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify(edits) }).catch(() => null);
-  if (!r || !r.ok) { b.disabled = false; document.getElementById('err').textContent = 'That did not work. Is BADbandit still running?'; return; }
+  if (!r || !r.ok) { b.disabled = false; document.getElementById('err').textContent = 'That did not work. Is End It still running?'; return; }
   load();
 });
 document.getElementById('reload').onclick = load;

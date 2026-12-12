@@ -78,10 +78,10 @@
         ['rType', 'rPlace', 'rKilled', 'rKid', 'rText', 'rContact'].forEach(id => $(id).value = ''); picked = null; $('rPicked').textContent = '';
         setTimeout(() => $('rep').classList.remove('open'), 2500);
       } else $('rMsg').textContent = out.message || T('Could not send. Try again.', 'Ba a iya aikawa ba. Sake gwadawa.');
-    } catch (e) { $('rMsg').textContent = T('Could not reach BADbandit. Open the map with the launcher, then try again.', 'Ba a sami BADbandit ba. Buɗe taswira da launcher, sannan a sake gwadawa.'); }
+    } catch (e) { $('rMsg').textContent = T('Could not reach End It. Open the map with the launcher, then try again.', 'Ba a sami End It ba. Buɗe taswira da launcher, sannan a sake gwadawa.'); }
     $('rSend').disabled = false;
   };
-  // reminder for the person running BADbandit: reports waiting for review
+  // reminder for the person running End It: reports waiting for review
   fetch('/api/models').then(r => r.ok ? r.json() : null).then(info => {
     if (info && info.pending_reports && $('reviewNote'))
       $('reviewNote').innerHTML = `<p style="margin:8px 0 0"><a href="review.html">📝 ${info.pending_reports} ${T('community report(s) waiting for your review', 'rahoto(n) al’umma suna jiran dubawa')}</a></p>`;

@@ -70,7 +70,7 @@ def main():
     oc = json.loads(ocf.read_text(encoding="utf-8")) if ocf.exists() else {"success": [], "captivity": [], "fallen": [], "summary": {}}
     week_ok = [x for x in oc["success"] if datetime.fromisoformat(x["date"]) >= end - timedelta(days=7)]
     place = lambda x: ", ".join(v for v in (x.get("village"), x.get("lga"), x.get("state")) if v) or COUNTRY.get(x.get("country"), "")  # noqa: E731
-    hausa = [f"Rahoton tsaro na BADbandit, kwanaki 7 zuwa {end:%d/%m/%Y}:",
+    hausa = [f"Rahoton tsaro na End It, kwanaki 7 zuwa {end:%d/%m/%Y}:",
              f"an ba da rahoton hare-hare {len(wk)}, an kashe mutane {kill}, an yi garkuwa da mutane {kid} (bisa rahotanni, ba a tabbatar ba).",
              "Jihohin da abin ya fi shafa: " + (", ".join(f"{s_} ({n})" for s_, n in states[:4]) or "babu") + ".",
              "Wuraren da ake fargabar hari cikin kwanaki 3 masu zuwa: "
@@ -84,14 +84,14 @@ def main():
 
     e = html.escape
     body = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BADbandit situation report {end:%d %b %Y}</title>
+<title>End It situation report {end:%d %b %Y}</title>
 <style>body{{font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1b1d21}}
 h1{{font-size:22px;margin:0}}h2{{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:#555;border-bottom:2px solid #c62828;padding-bottom:3px;margin-top:26px}}
 .sub{{color:#666}}.warn{{background:#fff4e5;border:1px solid #f0c987;padding:8px 10px;border-radius:6px;font-size:13px}}
 .kpi{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}}.kpi div{{background:#f4f5f7;border-radius:6px;padding:10px}}.kpi b{{display:block;font-size:22px}}
 table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{border-bottom:1px solid #ddd;padding:5px 4px;text-align:left;vertical-align:top}}th{{color:#666;font-weight:600}}
 @media print{{.noprint{{display:none}}body{{margin:0}}}}</style></head><body>
-<h1>BADbandit situation report</h1>
+<h1>End It situation report</h1>
 <div class="sub">Nigeria and West Africa · 7 days to {end:%d %B %Y, %H:%M} · generated {datetime.now():%d %b %Y %H:%M}</div>
 <p class="warn">Based on unverified social-media and news reports, merged so that one attack posted several times counts once.
 Casualty figures are as stated in reports. Risk figures are estimates, not certainties; no reports does not mean safe.</p>
@@ -147,7 +147,7 @@ Tested on the past 6 months, the 15 highest-risk LGAs caught {run['hit_rate_top_
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "sitrep_latest.html").write_text(body, encoding="utf-8")
     (OUT / f"sitrep_{end:%Y-%m-%d}.html").write_text(body, encoding="utf-8")
-    txt = [f"BADbandit situation report, 7 days to {end:%d %b %Y}",
+    txt = [f"End It situation report, 7 days to {end:%d %b %Y}",
            f"{len(wk)} attacks ({delta(len(wk), len(prev))}), {kill} killed, {kid} kidnapped (as reported, unverified).",
            "Most affected: " + (", ".join(f"{s} ({n})" for s, n in states) or "none"),
            f"Last 24 hours: {len(day)} attack(s).",

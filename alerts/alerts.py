@@ -90,19 +90,19 @@ def incident_msg(inc, lang="en"):
     where = _where(inc.get("lga"), inc.get("state"))
     when = f"{datetime.fromisoformat(inc['date']):%d/%m %H:%M}"
     typ = inc.get("attack_type") or "attack"
-    en = (f"⚠️ BADbandit ALERT: {typ.replace('_', ' ')} reported near {where} ({when}). "
+    en = (f"⚠️ End It ALERT: {typ.replace('_', ' ')} reported near {where} ({when}). "
           f"Unverified report. Stay alert, avoid travel on bush roads, follow local leaders.")
-    ha = (f"⚠️ GARGAƊI (BADbandit): An ba da rahoton {HA_TYPE.get(typ, 'hari')} kusa da {where} ({when}). "
+    ha = (f"⚠️ GARGAƊI (End It): An ba da rahoton {HA_TYPE.get(typ, 'hari')} kusa da {where} ({when}). "
           f"Ba a tabbatar ba tukuna. Ku yi hattara, ku guji tafiya ta hanyoyin daji, ku bi umarnin shugabanninku.")
     return _pick(en, ha, lang) + (f"\n\"{inc['text'][:200]}\"" if lang == "en" else "")
 
 
 def risk_msg(l, lang="en"):
     pct = f"{l['prob_14d']:.0%}" if l.get("prob_14d") is not None else "?"
-    en = (f"🔺 BADbandit RISK UPDATE: {l['lga']} LGA ({l['state']}) is now {l['level'].upper()} risk: "
+    en = (f"🔺 End It RISK UPDATE: {l['lga']} LGA ({l['state']}) is now {l['level'].upper()} risk: "
           f"about {pct} chance of an attack being reported in the next 2 weeks "
           f"({l['incidents_30d']} attack(s) in the last 30 days). This is an estimate, not a certainty.")
-    ha = (f"🔺 BADbandit: Haɗarin hari a ƙaramar hukumar {l['lga']} ({l['state']}) ya kai {HA_LEVEL.get(l['level'], '')}. "
+    ha = (f"🔺 End It: Haɗarin hari a ƙaramar hukumar {l['lga']} ({l['state']}) ya kai {HA_LEVEL.get(l['level'], '')}. "
           f"Hare-hare {l['incidents_30d']} cikin kwanaki 30. Ƙiyasi ne, ba tabbaci ba.")
     return _pick(en, ha, lang)
 
@@ -111,9 +111,9 @@ def brief_msg(lgas, lang="en"):
     """Morning brief: the places in the subscriber's area most at risk today and in the next 3 days."""
     def line(l):
         return f"{l['lga']} ({l['state']}): {l['prob']['1']:.0%} / {l['prob']['3']:.0%}"
-    en = ("🗓 BADbandit daily brief. Chance of an attack being reported today / in 3 days in your area: "
+    en = ("🗓 End It daily brief. Chance of an attack being reported today / in 3 days in your area: "
           + "; ".join(line(l) for l in lgas) + ". Estimates only. No reports does not mean safe. Emergency: 112.")
-    ha = ("🗓 BADbandit, bayanin yau. Yiwuwar samun rahoton hari yau / cikin kwanaki 3 a yankinku: "
+    ha = ("🗓 End It, bayanin yau. Yiwuwar samun rahoton hari yau / cikin kwanaki 3 a yankinku: "
           + "; ".join(line(l) for l in lgas) + ". Ƙiyasi ne, ba tabbaci ba. Gaggawa: 112.")
     return _pick(en, ha, lang)
 

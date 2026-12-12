@@ -1,4 +1,4 @@
-"""Local web server for BADbandit: serves the map and runs the EndIt assistant.
+"""Local web server for End It: serves the map and runs the EndIt assistant.
 
     python3 server.py                 -> public map on http://localhost:8765
     python3 server.py --trusted       -> trusted map (private/trusted_app) on http://localhost:8766
@@ -65,10 +65,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/reports"):
             if not self._local_reviewer():
-                return self._json({"error": "review is only possible on the computer running BADbandit"}, 403)
+                return self._json({"error": "review is only possible on the computer running End It"}, 403)
             return self._json({"reports": community.listing()})
         if self.path.startswith("/review.html") and self.client_address[0] not in ("127.0.0.1", "::1"):
-            return self._json({"error": "review is only possible on the computer running BADbandit"}, 403)
+            return self._json({"error": "review is only possible on the computer running End It"}, 403)
         if self.path.startswith("/api/models"):
             names = providers.ollama_models()
             ok, why = providers.claude_ready()
@@ -84,7 +84,7 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/report"):
             if self.path.startswith("/api/reports/"):          # /api/reports/<id>/approve|reject
                 if not self._local_reviewer():
-                    return self._json({"error": "review is only possible on the computer running BADbandit"}, 403)
+                    return self._json({"error": "review is only possible on the computer running End It"}, 403)
                 parts = self.path.strip("/").split("/")
                 if len(parts) != 4 or parts[3] not in ("approve", "reject"):
                     return self._json({"error": "not found"}, 404)

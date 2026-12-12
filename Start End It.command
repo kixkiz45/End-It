@@ -3,7 +3,7 @@
 # Public version: incidents, risk, hotspots. No sensitive layers.
 cd "$(dirname "$0")" || exit 1
 PORT=8765
-# stop an older BADbandit server still running on this port
+# stop an older End It server still running on this port
 for pid in $(lsof -ti tcp:$PORT -sTCP:LISTEN 2>/dev/null); do
   ps -p "$pid" -o command= | grep -qE "http.server|server.py" && kill "$pid" 2>/dev/null
 done

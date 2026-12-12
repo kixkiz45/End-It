@@ -289,8 +289,8 @@ class TestReliefWeb(_TempState):
         self.assertEqual(posts[1]["url"], "https://reliefweb.int/node/4123457")
 
     def test_url_has_appname_and_countries(self):
-        u = build_url("badbandit-test", ["Nigeria", "Mali"], "2026-12-01T00:00:00+00:00")
-        self.assertIn("appname=badbandit-test", u)
+        u = build_url("endit-test", ["Nigeria", "Mali"], "2026-12-01T00:00:00+00:00")
+        self.assertIn("appname=endit-test", u)
         self.assertIn("Nigeria", u)
         self.assertIn("Mali", u)
 

@@ -1,4 +1,4 @@
-"""Run the whole BADbandit pipeline in one go.
+"""Run the whole End It pipeline in one go.
 
     python3 run_pipeline.py                  # export -> incidents -> risk -> map
     python3 run_pipeline.py --news           # also run the news agent first (needs internet)

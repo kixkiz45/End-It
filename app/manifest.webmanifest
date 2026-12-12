@@ -1,6 +1,6 @@
 {
-  "name": "BADbandit early warning",
-  "short_name": "BADbandit",
+  "name": "End It early warning",
+  "short_name": "End It",
   "description": "Map of bandit attacks and risk forecast for northern Nigeria and West Africa",
   "start_url": "index.html",
   "scope": "./",

@@ -3,7 +3,7 @@ Python is missing SSL certificates)."""
 import subprocess
 import urllib.request
 
-UA = "BADbandit/0.2 (humanitarian early-warning map)"
+UA = "EndIt/0.2 (humanitarian early-warning map)"
 
 
 def get(url, data=None, timeout=180):

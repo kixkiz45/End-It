@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("bb.theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BADbandit · West Africa attack tracker and risk map</title>
+<title>End It · West Africa attack tracker and risk map</title>
 <!-- MapLibre: local copy first (works offline, saved by pipeline/get_assets.py), internet copy as fallback -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -711,7 +711,7 @@ $('bCsv').onclick = () => {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const csv = [cols.join(',')].concat(filtered().map(f => cols.map(c => q(f[c])).join(','))).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
-  a.download = `badbandit_attacks_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  a.download = `endit_attacks_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 };
 if (D.trusted) $('trusted').innerHTML = '<div class="trusted-badge">🔒 Trusted map: includes police, clinics, water and safe places. Do not share publicly.</div>';
 const srcCount = {}; feats.forEach(f => (f.sources || f.source || '').split('|').forEach(s => { const k = s.split(':')[0]; if (k) srcCount[k] = (srcCount[k] || 0) + 1; }));
