@@ -16,6 +16,11 @@ today and in the next 3 days.
 Put the keys in private/alerts.env (copy private/alerts.env.example). Check everything with
     python3 alerts/check_setup.py
 
+Public End It channel: set TELEGRAM_ALERT_CHANNEL=@YourChannel in private/alerts.env and make
+the bot an admin of that channel. It gets clean alerts for the whole region (attacks only, no
+quoted post text or links) and a daily brief. Only that channel:
+    python3 alerts/alerts.py --send --channel-only
+
 Channels:
   telegram  TELEGRAM_BOT_TOKEN (create a bot with @BotFather; add it to a group/channel)
   sms       AT_USERNAME + AT_API_KEY (Africa's Talking, works across Nigeria)
@@ -34,6 +39,8 @@ DATA, PRIV = ROOT / "data", ROOT / "private"
 STATE = DATA / "state" / "alerts.json"
 LEVELS = ["low", "elevated", "high", "very high"]
 FRESH_HOURS = 48   # only alert on incidents reported in the last 2 days
+# the public channel only hears about attacks on people, never troop movements or vague news
+CHANNEL_TYPES = {"killing", "kidnapping", "attack", "bombing", "gunfire", "cattle_rustling", "arson", "sighting", "displacement"}
 
 
 def load_env(path=PRIV / "alerts.env"):
@@ -87,19 +94,27 @@ def _where(lga, state):
     return ", ".join(x for x in (lga and f"{lga} LGA", state and f"{state} State") if x)
 
 
-def incident_msg(inc, lang="en"):
+def _toll(inc):
+    k, n = inc.get("killed"), inc.get("kidnapped")
+    parts = [f"{k} reported killed" if k not in (None, "", 0, "0") else "",
+             f"{n} reported kidnapped" if n not in (None, "", 0, "0") else ""]
+    return ", ".join(x for x in parts if x)
+
+
+def incident_msg(inc, lang="en", quote=True):
     where = _where(inc.get("lga"), inc.get("state"))
     when = f"{datetime.fromisoformat(inc['date']):%d/%m %H:%M}"
     typ = inc.get("attack_type") or "attack"
     what = "armed men seen moving" if typ == "sighting" else typ.replace("_", " ")
     checked = inc.get("community")   # a villager's report that a reviewer has checked
-    en = (f"⚠️ End It ALERT: {what} reported near {where} ({when}). "
+    toll = _toll(inc)
+    en = (f"⚠️ End It ALERT: {what} reported near {where} ({when}). " + (f"{toll}. " if toll else "")
           + ("Reported by a community member and checked by an End It reviewer. " if checked else "Unverified report. ")
           + "Stay alert, avoid travel on bush roads, follow local leaders.")
     ha = (f"⚠️ GARGAƊI (End It): An ba da rahoton {HA_TYPE.get(typ, 'hari')} kusa da {where} ({when}). "
           + ("Wani daga cikin al'umma ne ya kawo rahoton, kuma an duba shi. " if checked else "Ba a tabbatar ba tukuna. ")
           + "Ku yi hattara, ku guji tafiya ta hanyoyin daji, ku bi umarnin shugabanninku.")
-    return _pick(en, ha, lang) + (f"\n\"{inc['text'][:200]}\"" if lang == "en" else "")
+    return _pick(en, ha, lang) + (f"\n\"{inc['text'][:200]}\"" if quote and lang == "en" else "")
 
 
 def risk_msg(l, lang="en"):
@@ -112,13 +127,15 @@ def risk_msg(l, lang="en"):
     return _pick(en, ha, lang)
 
 
-def brief_msg(lgas, lang="en"):
+def brief_msg(lgas, lang="en", region=False):
     """Morning brief: the places in the subscriber's area most at risk today and in the next 3 days."""
     def line(l):
         return f"{l['lga']} ({l['state']}): {l['prob']['1']:.0%} / {l['prob']['3']:.0%}"
-    en = ("🗓 End It daily brief. Chance of an attack being reported today / in 3 days in your area: "
+    en = ("🗓 End It daily brief. Chance of an attack being reported today / in 3 days in "
+          + ("the places most at risk: " if region else "your area: ")
           + "; ".join(line(l) for l in lgas) + ". Estimates only. No reports does not mean safe. Emergency: 112.")
-    ha = ("🗓 End It, bayanin yau. Yiwuwar samun rahoton hari yau / cikin kwanaki 3 a yankinku: "
+    ha = ("🗓 End It, bayanin yau. Yiwuwar samun rahoton hari yau / cikin kwanaki 3 "
+          + ("a wuraren da suka fi haɗari: " if region else "a yankinku: ")
           + "; ".join(line(l) for l in lgas) + ". Ƙiyasi ne, ba tabbaci ba. Gaggawa: 112.")
     return _pick(en, ha, lang)
 
@@ -127,7 +144,19 @@ def _pick(en, ha, lang):
     return {"en": en, "ha": ha}.get(lang, f"{ha}\n\n{en}")
 
 
+def alert_channel():
+    """The public End It Telegram channel as a subscriber, if TELEGRAM_ALERT_CHANNEL is set."""
+    chat = os.environ.get("TELEGRAM_ALERT_CHANNEL", "").strip()
+    if not chat:
+        return None
+    return {"name": "End It alert channel", "channel": "telegram", "chat_id": chat, "everywhere": True, "public": True,
+            "language": os.environ.get("TELEGRAM_ALERT_LANGUAGE", "both").strip() or "both",
+            "min_level": "very high", "daily_brief": True}
+
+
 def matches(sub, lat, lon, lga, state):
+    if sub.get("everywhere"):
+        return True
     if lga and lga in sub.get("lgas", []):
         return True
     if state and state in sub.get("states", []):
@@ -187,9 +216,11 @@ def alert_community_report(rep, send=False, now=None):
     if when < now - timedelta(hours=FRESH_HOURS):
         return f"No alert: it happened more than {FRESH_HOURS} hours ago. It will show on the map after the next update."
     subs_path = PRIV / "subscribers.json"
-    if not subs_path.exists():
+    subs = json.loads(subs_path.read_text(encoding="utf-8")) if subs_path.exists() else []
+    if alert_channel():
+        subs.append(alert_channel())
+    if not subs:
         return "No alert sent: nobody has signed up yet (private/subscribers.json)."
-    subs = json.loads(subs_path.read_text(encoding="utf-8"))
     risk = json.loads((DATA / "risk.json").read_text(encoding="utf-8"))
     lga = next((l for l in risk["lgas"] if l["lga"].lower() == (rep.get("lga") or "").lower()
                 and (not rep.get("state") or l["state"].lower() == rep["state"].lower())), None)
@@ -202,12 +233,12 @@ def alert_community_report(rep, send=False, now=None):
     sent = dry = 0
     for s in subs:
         s.setdefault("centres", []).extend(lga_pos[n] for n in s.get("lgas", []) if n in lga_pos)
-        if lat is None and not (inc["lga"] in s.get("lgas", []) or inc["state"] in s.get("states", [])):
+        if lat is None and not (s.get("everywhere") or inc["lga"] in s.get("lgas", []) or inc["state"] in s.get("states", [])):
             continue
         if lat is not None and not matches(s, lat, lon, inc["lga"], inc["state"]):
             continue
         real = send and can_send(s["channel"])
-        if _deliver(s, incident_msg(inc, s.get("language", "en")), real, now):
+        if _deliver(s, incident_msg(inc, s.get("language", "en"), quote=not s.get("public")), real, now):
             sent += 1
         elif not real:
             dry += 1
@@ -220,12 +251,15 @@ def alert_community_report(rep, send=False, now=None):
         (f" {dry} message(s) written to data/outbox only (alerts are not set up to send yet, see private/alerts.env)." if dry else "")
 
 
-def main(send=False):
+def main(send=False, channel_only=False):
     subs_path = PRIV / "subscribers.json"
-    if not subs_path.exists():
-        print("No private/subscribers.json yet. Copy private/subscribers.example.json to get started.")
+    subs = json.loads(subs_path.read_text(encoding="utf-8")) if subs_path.exists() and not channel_only else []
+    if alert_channel():
+        subs.append(alert_channel())
+    if not subs:
+        print("No subscribers yet: copy private/subscribers.example.json to private/subscribers.json,"
+              " or set TELEGRAM_ALERT_CHANNEL in private/alerts.env.")
         return
-    subs = json.loads(subs_path.read_text(encoding="utf-8"))
     incidents = json.loads((DATA / "events.geojson").read_text(encoding="utf-8"))["features"]
     risk = json.loads((DATA / "risk.json").read_text(encoding="utf-8"))
     lga_pos = {l["lga"]: (l["lat"], l["lon"]) for l in risk["lgas"]}
@@ -254,8 +288,10 @@ def main(send=False):
             continue
         lon, lat = f["geometry"]["coordinates"]
         for s in subs:
+            if s.get("public") and p.get("attack_type") not in CHANNEL_TYPES:
+                continue
             if matches(s, lat, lon, p.get("lga"), p.get("state")):
-                outbox.append((s, incident_msg(p, s.get("language", "en"))))
+                outbox.append((s, incident_msg(p, s.get("language", "en"), quote=not s.get("public"))))
         sent.add(p["id"])
 
     for l in risk["lgas"]:
@@ -276,7 +312,7 @@ def main(send=False):
             area = [l for l in risk["lgas"] if matches({**s, "radius_km": s.get("radius_km", 30) * 2}, l["lat"], l["lon"], l["lga"], l["state"])]
             area = sorted(area, key=lambda l: -l.get("prob", {}).get("3", 0))[:3]
             if area and "prob" in area[0]:
-                outbox.append((s, brief_msg(area, s.get("language", "en"))))
+                outbox.append((s, brief_msg(area, s.get("language", "en"), region=s.get("everywhere", False))))
         state["last_brief"] = today
 
     for s, text in outbox:
@@ -287,4 +323,4 @@ def main(send=False):
 
 
 if __name__ == "__main__":
-    main(send="--send" in sys.argv)
+    main(send="--send" in sys.argv, channel_only="--channel-only" in sys.argv)
