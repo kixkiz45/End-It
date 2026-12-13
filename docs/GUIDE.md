@@ -7,6 +7,8 @@ at risk in the coming weeks, and can send alerts by Telegram or SMS.
 > Reports are unverified social-media posts. Risk scores are estimates, not
 > certainties. An area with no reports is **not** necessarily safe.
 
+Built by kixkiz45 with the help of [Claude Code](https://claude.com/claude-code).
+
 ## Quick start (Mac)
 
 Double-click **`Start End It.command`**. It updates the data, downloads the
